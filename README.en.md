@@ -18,11 +18,7 @@ Personal collection of operational notes, testing methodologies, and write-ups f
 - [08 - User ID controlled by request parameter with password disclosure](en/access-control/08-user-id-controlled-by-request-parameter-in-post.md)
 - [09 - Insecure direct object references in chat transcripts](en/access-control/09-idor-chat-transcripts.md)
 
-### Access Control — Practitioner (In Progress)
-
-- [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
-
-### Final Retrospective – Apprentice Module (Access Control)
+#### Final Retrospective – Apprentice Module (Access Control)
 
 I completed all 9 Apprentice-level labs. Overall, the progression went smoothly, with the only two real slowdowns occurring in **Lab 05** and **Lab 08**: in both cases, the attack logic was right from the start, but I got stuck due to minor spelling mistakes in parameters and input values (such as typing `admin` instead of `administrator`).
 
@@ -30,3 +26,9 @@ From this first phase, I take away two concrete lessons:
 
 - **Technical precision and formal syntax:** always verify the exact syntax expected by the application (usernames, parameters, paths) before forming complex hypotheses or changing strategy in Burp Repeater.
 - **Lateral thinking:** never stop at the visible UI—always inspect indirect clues in server responses, such as sequential numbers in file URLs (`2.txt` hinting at the existence of `1.txt`), redirects, or pre-populated fields in the source code.
+
+---
+
+### Access Control — Practitioner (In Progress)
+
+- [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
