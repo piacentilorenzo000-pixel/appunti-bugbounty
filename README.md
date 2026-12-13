@@ -1,3 +1,5 @@
+🇬🇧 [English version](README.en.md)
+
 # Appunti Bug Bounty & Web Security
 
 Raccolta personale di note operative, metodologie di test e write-up dei laboratori PortSwigger Web Security Academy.
@@ -12,7 +14,7 @@ Raccolta personale di note operative, metodologie di test e write-up dei laborat
 - [05 - User ID controlled by request parameter](access-control/05-user-id-controlled-by-request-parameter.md)
 - [06 - User ID controlled by request parameter, with unpredictable user IDs](access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md)
 - [07 - User ID controlled by request parameter with data leakage in redirect](access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md)
-- [08 - User ID controlled by request parameter with password disclosure](access-control/08-user-id-controlled-by-request-parameter-with-password-disclosure.md)
+- [08 - User ID controlled by request parameter with password disclosure](access-control/08-user-id-controlled-by-request-parameter-in-post.md)
 - [09 - Insecure direct object references in chat transcripts](access-control/09-idor-chat-transcripts.md)
 
 ### Bilancio finale – Modulo Apprentice (Access Control)
