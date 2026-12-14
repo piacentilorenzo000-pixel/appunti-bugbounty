@@ -7,6 +7,7 @@ Personal collection of operational notes, testing methodologies, and write-ups f
 ## Resources & Cheatsheets
 
 - [HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md)
+- [Technical Glossary: Web Security & HTTP Protocol](en/cheatsheets/technical-glossary.md)
 
 ---
 
