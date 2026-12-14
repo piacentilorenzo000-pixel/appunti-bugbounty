@@ -55,3 +55,4 @@
 
 - [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
 - [11 - Method-based access control can be circumvented](en/access-control/11-method-based-access-control.md)
+- [12 - Multi-step process with no access control on one step](en/access-control/12-multi-step-process-no-access-control-on-one-step.md)
