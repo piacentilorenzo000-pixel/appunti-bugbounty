@@ -4,6 +4,12 @@
 
 Personal collection of operational notes, testing methodologies, and write-ups for PortSwigger Web Security Academy labs.
 
+## Resources & Cheatsheets
+
+- [HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md)
+
+---
+
 ## Table of Contents
 
 ### Access Control — Apprentice (Completed)
