@@ -5,7 +5,7 @@
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-11-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-12-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -16,7 +16,7 @@
 | Module | Level | Status | Progress |
 | :--- | :--- | :---: | :---: |
 | **Access Control** | Apprentice | ✅ Completed | `9 / 9` |
-| **Access Control** | Practitioner | 🔄 In Progress | `2 / 4` |
+| **Access Control** | Practitioner | 🔄 In Progress | `3 / 4` |
 
 ---
 
