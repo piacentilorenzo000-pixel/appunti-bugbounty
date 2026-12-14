@@ -39,3 +39,4 @@ From this first phase, I take away two concrete lessons:
 ### Access Control — Practitioner (In Progress)
 
 - [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
+- [11 - Method-based access control can be circumvented](en/access-control/11-method-based-access-control.md)

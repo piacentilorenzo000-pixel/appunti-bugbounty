@@ -39,3 +39,4 @@ Da questa prima fase porto a casa due lezioni concrete:
 ### Access Control — Practitioner (In corso)
 
 - [10 - Il controllo d'accesso basato su URL può essere aggirato](access-control/10-url-based-access-control-can-be-circumvented.md)
+- [11 - Il controllo d'accesso basato sul metodo può essere aggirato](access-control/11-controllo-accesso-metodo.md)
