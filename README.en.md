@@ -55,9 +55,10 @@
 
 - [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
 - [11 - Method-based access control can be circumvented](en/access-control/11-method-based-access-control.md)
+- [12 - Multi-step process with no access control on one step](en/access-control/12-multi-step-process-no-access-control-on-one-step.md)
 - [13 - Referer-based access control](en/access-control/13-referer-based-access-control.md)
 
 > 📝 **Final summary — Practitioner Module (Access Control)**
 > I also wrapped up the Practitioner labs to round out the Access Control module.
 > Through these labs, I learned to better understand and leverage Access Control technical terminology and developed the ability to automatically spot, solve, and abuse simpler, recurring patterns—giving me bonus time to dig deeper into how things work under the hood.
-- [12 - Multi-step process with no access control on one step](en/access-control/12-multi-step-process-no-access-control-on-one-step.md)
+
