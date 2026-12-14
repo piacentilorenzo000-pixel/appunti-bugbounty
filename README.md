@@ -55,4 +55,9 @@
 
 - [10 - Il controllo d'accesso basato su URL può essere aggirato](access-control/10-url-based-access-control-can-be-circumvented.md)
 - [11 - Il controllo d'accesso basato sul metodo può essere aggirato](access-control/11-controllo-accesso-metodo.md)
+- [13 - Controllo d'accesso basato sul Referer](access-control/13-referer-based-access-control.md)
+
+> 📝 **Bilancio finale — Modulo Practitioner (Access Control)**
+> Ho completato anche i laboratori di livello Practitioner chiudendo il cerchio su Access Control.
+> In questi lab ho imparato a sfruttare e capire meglio i termini tecnici dell'Access Control e sono riuscito a sviluppare l'abilità di risolvere automaticamente i problemi più semplici e già visti e abusarne, lasciandomi così tempo extra per approfondire meglio i meccanismi sottostanti.
 - [12 - Processo multi-step senza controllo d'accesso su uno step](access-control/12-multi-step-process-no-access-control-on-one-step.md)
