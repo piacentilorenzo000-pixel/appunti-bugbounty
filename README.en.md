@@ -1,17 +1,33 @@
-🇮🇹 [Versione italiana](README.md)
+[🇮🇹 Versione Italiana](README.md) · 🇬🇧 **English**
 
-# Bug Bounty & Web Security Notes
+# 🛡️ Bug Bounty & Web Security Notes
 
-Personal collection of operational notes, testing methodologies, and write-ups for PortSwigger Web Security Academy labs.
+> Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
-## Resources & Cheatsheets
-
-- [HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md)
-- [Technical Glossary: Web Security & HTTP Protocol](en/cheatsheets/technical-glossary.md)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-11-2ea44f?style=flat-square)
+![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
 ---
 
-## Table of Contents
+## 📊 Learning Progress
+
+| Module | Level | Status | Progress |
+| :--- | :--- | :---: | :---: |
+| **Access Control** | Apprentice | ✅ Completed |  |
+| **Access Control** | Practitioner | 🔄 In Progress |  |
+
+---
+
+## 📚 Resources & Cheatsheets
+
+* 📘 **[HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md)** — Complete breakdown of properties (*Safe*, *Idempotency*), Burp Repeater tips, and override headers.
+* 📖 **[Technical Glossary: Web Security & HTTP Protocol](en/cheatsheets/technical-glossary.md)** — Practical definitions of *Endpoint*, *Framework*, *Stateless*, *Parameter-agnostic*, AuthN/AuthZ, and fragile access controls.
+
+---
+
+## 🗂️ Table of Contents
 
 ### Access Control — Apprentice (Completed)
 
@@ -25,14 +41,13 @@ Personal collection of operational notes, testing methodologies, and write-ups f
 - [08 - User ID controlled by request parameter with password disclosure](en/access-control/08-user-id-controlled-by-request-parameter-in-post.md)
 - [09 - Insecure direct object references in chat transcripts](en/access-control/09-idor-chat-transcripts.md)
 
-#### Final Retrospective – Apprentice Module (Access Control)
-
-I completed all 9 Apprentice-level labs. Overall, the progression went smoothly, with the only two real slowdowns occurring in **Lab 05** and **Lab 08**: in both cases, the attack logic was right from the start, but I got stuck due to minor spelling mistakes in parameters and input values (such as typing `admin` instead of `administrator`).
-
-From this first phase, I take away two concrete lessons:
-
-- **Technical precision and formal syntax:** always verify the exact syntax expected by the application (usernames, parameters, paths) before forming complex hypotheses or changing strategy in Burp Repeater.
-- **Lateral thinking:** never stop at the visible UI—always inspect indirect clues in server responses, such as sequential numbers in file URLs (`2.txt` hinting at the existence of `1.txt`), redirects, or pre-populated fields in the source code.
+> **📝 Final Retrospective – Apprentice Module (Access Control)**
+>
+> I completed all 9 Apprentice-level labs. Overall, the progression went smoothly, with the only two real slowdowns in **Lab 05** and **Lab 08**: in both cases, my attack logic was right from the start, but I got stuck due to simple spelling mistakes in parameter names and values (such as typing `admin` instead of `administrator`).
+>
+> From this first phase, I take away two concrete lessons:
+> * **Technical precision and formal syntax:** always verify the exact syntax expected by the application (usernames, parameters, paths) before building complex hypotheses or switching strategies in Burp Repeater.
+> * **Lateral thinking:** never stop at the visible UI; observe indirect clues in server responses — such as sequential numbers in file URLs (`2.txt` hinting at `1.txt`), redirects, or pre-filled fields in the source code.
 
 ---
 
