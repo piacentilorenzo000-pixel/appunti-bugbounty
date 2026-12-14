@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-12-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-13-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -16,7 +16,7 @@
 | Modulo | Livello | Stato | Progresso |
 | :--- | :--- | :---: | :---: |
 | **Access Control** | Apprentice | ✅ Completato | `9 / 9` |
-| **Access Control** | Practitioner | 🔄 In corso | `3 / 4` |
+| **Access Control** | Practitioner | 🔄 In corso | `4 / 4` |
 
 ---
 
