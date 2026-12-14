@@ -1,17 +1,33 @@
-🇬🇧 [English version](README.en.md)
+🇮🇹 **Italiano** · [🇬🇧 English Version](README.en.md)
 
-# Appunti Bug Bounty & Web Security
+# 🛡️ Appunti Bug Bounty & Web Security
 
-Raccolta personale di note operative, metodologie di test e write-up dei laboratori PortSwigger Web Security Academy.
+> Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
-## Risorse & Cheatsheet
-
-- [Metodi (Verbi) HTTP e Funzioni](cheatsheets/metodi-http.md)
-- [Glossario Tecnico: Web Security & Protocollo HTTP](cheatsheets/glossario-tecnico.md)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-11-2ea44f?style=flat-square)
+![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
 ---
 
-## Indice degli argomenti
+## 📊 Avanzamento Percorso
+
+| Modulo | Livello | Stato | Progresso |
+| :--- | :--- | :---: | :---: |
+| **Access Control** | Apprentice | ✅ Completato |  |
+| **Access Control** | Practitioner | 🔄 In corso |  |
+
+---
+
+## 📚 Risorse & Cheatsheet
+
+* 📘 **[Metodi (Verbi) HTTP e Funzioni](cheatsheets/metodi-http.md)** — Tabella completa di proprietà (*Safe*, *Idempotenza*), trucchi per Burp Repeater e header di override.
+* 📖 **[Glossario Tecnico: Web Security & Protocollo HTTP](cheatsheets/glossario-tecnico.md)** — Definizioni pratiche di *Endpoint*, *Framework*, *Stateless*, *Parameter-agnostic*, AuthN/AuthZ e controlli fragili.
+
+---
+
+## 🗂️ Indice degli Argomenti
 
 ### Access Control — Apprentice (Completato)
 
@@ -25,14 +41,13 @@ Raccolta personale di note operative, metodologie di test e write-up dei laborat
 - [08 - User ID controllato tramite parametro della richiesta in POST](access-control/08-user-id-controlled-by-request-parameter-in-post.md)
 - [09 - Insecure direct object references nelle trascrizioni delle chat](access-control/09-idor-chat-transcripts.md)
 
-#### Bilancio finale – Modulo Apprentice (Access Control)
-
-Ho completato tutti e 9 i laboratori di livello Apprentice. Nel complesso il percorso è filato liscio, con gli unici due veri rallentamenti nei **Lab 05** e **Lab 08**: in entrambi i casi la logica d'attacco era corretta fin da subito, ma sono rimasto bloccato per banali sviste di ortografia nei parametri e nei valori inseriti (ad esempio scrivere `admin` al posto di `administrator`).
-
-Da questa prima fase porto a casa due lezioni concrete:
-
-- **Precisione tecnica e linguaggio formale:** verificare sempre la sintassi esatta attesa dall'applicazione (nomi utente, parametri, percorsi) prima di fare ipotesi complesse o cambiare strategia su Burp Repeater.
-- **Pensiero laterale:** non fermarsi all'interfaccia visibile, ma osservare i dettagli indiretti delle risposte del server — come numeri sequenziali negli URL dei file (`2.txt` che suggerisce l'esistenza di `1.txt`), redirect o campi precompilati nel codice sorgente.
+> **📝 Bilancio finale – Modulo Apprentice (Access Control)**
+>
+> Ho completato tutti e 9 i laboratori di livello Apprentice. Nel complesso il percorso è filato liscio, con gli unici due veri rallentamenti nei **Lab 05** e **Lab 08**: in entrambi i casi la logica d'attacco era corretta fin da subito, ma sono rimasto bloccato per banali sviste di ortografia nei parametri e nei valori inseriti (ad esempio scrivere `admin` al posto di `administrator`).
+>
+> Da questa prima fase porto a casa due lezioni concrete:
+> * **Precisione tecnica e linguaggio formale:** verificare sempre la sintassi esatta attesa dall'applicazione (nomi utente, parametri, percorsi) prima di fare ipotesi complesse o cambiare strategia su Burp Repeater.
+> * **Pensiero laterale:** non fermarsi all'interfaccia visibile, ma osservare i dettagli indiretti delle risposte del server — come numeri sequenziali negli URL dei file (`2.txt` che suggerisce l'esistenza di `1.txt`), redirect o campi precompilati nel codice sorgente.
 
 ---
 
