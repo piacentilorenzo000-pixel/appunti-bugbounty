@@ -7,6 +7,7 @@ Raccolta personale di note operative, metodologie di test e write-up dei laborat
 ## Risorse & Cheatsheet
 
 - [Metodi (Verbi) HTTP e Funzioni](cheatsheets/metodi-http.md)
+- [Glossario Tecnico: Web Security & Protocollo HTTP](cheatsheets/glossario-tecnico.md)
 
 ---
 
