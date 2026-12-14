@@ -15,8 +15,8 @@
 
 | Module | Level | Status | Progress |
 | :--- | :--- | :---: | :---: |
-| **Access Control** | Apprentice | ✅ Completed |  |
-| **Access Control** | Practitioner | 🔄 In Progress |  |
+| **Access Control** | Apprentice | ✅ Completed | `9 / 9` |
+| **Access Control** | Practitioner | 🔄 In Progress | `2 / 4` |
 
 ---
 
@@ -41,7 +41,7 @@
 - [08 - User ID controlled by request parameter with password disclosure](en/access-control/08-user-id-controlled-by-request-parameter-in-post.md)
 - [09 - Insecure direct object references in chat transcripts](en/access-control/09-idor-chat-transcripts.md)
 
-> **📝 Final Retrospective – Apprentice Module (Access Control)**
+> 📝 **Final Retrospective – Apprentice Module (Access Control)**
 >
 > I completed all 9 Apprentice-level labs. Overall, the progression went smoothly, with the only two real slowdowns in **Lab 05** and **Lab 08**: in both cases, my attack logic was right from the start, but I got stuck due to simple spelling mistakes in parameter names and values (such as typing `admin` instead of `administrator`).
 >
