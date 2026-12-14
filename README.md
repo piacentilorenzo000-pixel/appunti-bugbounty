@@ -15,8 +15,8 @@
 
 | Modulo | Livello | Stato | Progresso |
 | :--- | :--- | :---: | :---: |
-| **Access Control** | Apprentice | ✅ Completato |  |
-| **Access Control** | Practitioner | 🔄 In corso |  |
+| **Access Control** | Apprentice | ✅ Completato | `9 / 9` |
+| **Access Control** | Practitioner | 🔄 In corso | `2 / 4` |
 
 ---
 
@@ -41,7 +41,7 @@
 - [08 - User ID controllato tramite parametro della richiesta in POST](access-control/08-user-id-controlled-by-request-parameter-in-post.md)
 - [09 - Insecure direct object references nelle trascrizioni delle chat](access-control/09-idor-chat-transcripts.md)
 
-> **📝 Bilancio finale – Modulo Apprentice (Access Control)**
+> 📝 **Bilancio finale – Modulo Apprentice (Access Control)**
 >
 > Ho completato tutti e 9 i laboratori di livello Apprentice. Nel complesso il percorso è filato liscio, con gli unici due veri rallentamenti nei **Lab 05** e **Lab 08**: in entrambi i casi la logica d'attacco era corretta fin da subito, ma sono rimasto bloccato per banali sviste di ortografia nei parametri e nei valori inseriti (ad esempio scrivere `admin` al posto di `administrator`).
 >
