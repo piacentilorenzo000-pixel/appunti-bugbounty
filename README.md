@@ -25,8 +25,10 @@
 
 ## 📚 Risorse & Cheatsheet
 
+
 * 📘 **[Metodi (Verbi) HTTP e Funzioni](cheatsheets/metodi-http.md)** — Tabella completa di proprietà (*Safe*, *Idempotenza*), trucchi per Burp Repeater e header di override.
 * 📖 **[Glossario Tecnico: Web Security & Protocollo HTTP](cheatsheets/glossario-tecnico.md)** — Definizioni pratiche di *Endpoint*, *Framework*, *Stateless*, *Parameter-agnostic*, AuthN/AuthZ e controlli fragili.
+* 🧩 [Server-Side Parameter Pollution (SSPP) & Mappatura API](cheatsheets/server-side-parameter-pollution.md) — Tabella caratteri URL-encoded (`%26`, `%23`), flusso interno e playbook errori in Burp Repeater.
 
 ---
 
