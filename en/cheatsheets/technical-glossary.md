@@ -1,20 +1,25 @@
-# Technical Glossary: Web Security & HTTP Protocol
+# 📖 Technical Glossary: Web Security & HTTP Protocol
 
-> **Why this file:** practical reference of core web architecture, HTTP, access control, and API testing concepts explained directly, keeping clear what happens between client, proxy, and server while testing a target.
+> [!NOTE]
+> **Why this file:** practical reference of core web architecture, HTTP, access control, and API testing concepts explained directly and operationally, keeping clear what happens between client, proxy, and server while testing a target.
+
+**Quick navigation:** [1. Architecture & HTTP](#1--web-architecture--http-anatomy) · [2. Verbs & Headers](#2--http-verbs--control-headers) · [3. Access Control](#3--access-control--authentication) · [4. API Testing](#4--api-testing--application-vulnerabilities)
 
 ---
 
-## 1. Web Architecture & HTTP Anatomy
+## 1. 🏗️ Web Architecture & HTTP Anatomy
 
 ### Anatomy of an HTTP Request
-An HTTP request is divided into **three zones** separated by a blank line:
+An HTTP request is divided into **three distinct zones** separated by a blank line:
 
-    GET /api/orders?status=active HTTP/2   <-- 1. Request Line (Method + Path + Query String)
-    Host: example.com                     <-- 2. Headers (Metadata, Cookies, Content-Type)
-    Cookie: session=xyz123
+```http
+GET /api/orders?status=active HTTP/2   <-- 1. Request Line (Method + Path + Query String)
+Host: example.com                     <-- 2. Headers (Metadata, Cookies, Content-Type)
+Cookie: session=xyz123
 
-                                          <-- (Mandatory blank line)
-    {"note": "fast delivery"}             <-- 3. Body (Mainly used in POST, PUT, PATCH)
+                                      <-- (Mandatory blank line)
+{"note": "fast delivery"}             <-- 3. Body (Mainly used in POST, PUT, PATCH)
+```
 
 ### Core Components
 | Term | What it means in practice | Security risk or operational detail |
@@ -28,7 +33,7 @@ An HTTP request is divided into **three zones** separated by a blank line:
 
 ---
 
-## 2. HTTP Verbs & Control Headers
+## 2. ⚙️ HTTP Verbs & Control Headers
 
 ### HTTP Method Properties
 * **Safe Method:** designed to retrieve data without altering server state (`GET`, `HEAD`, `OPTIONS`). In practice, poorly built apps sometimes modify state even via `GET`.
@@ -53,13 +58,13 @@ An HTTP request is divided into **three zones** separated by a blank line:
 
 ---
 
-## 3. Access Control & Authentication
+## 3. 🛡️ Access Control & Authentication
 
 ### Authentication vs Authorization
 | Concept | Key Question | Practical Example |
 | :--- | :--- | :--- |
-| **Authentication (AuthN)** | *Who are you?* | Logging in with credentials and receiving a session cookie or token. |
-| **Authorization (AuthZ)** | *What are you allowed to do?* | An authenticated user can read their own profile, but cannot delete another user's account. |
+| **Authentication (`AuthN`)** | *Who are you?* | Logging in with credentials and receiving a session cookie or token. |
+| **Authorization (`AuthZ`)** | *What are you allowed to do?* | An authenticated user can read their own profile, but cannot delete another user's account. |
 
 ### Escalation & Fragile Defenses
 * **Vertical Privilege Escalation:** a standard user accesses functionality reserved for a higher-privileged role (e.g., `admin` panel).
@@ -74,14 +79,15 @@ An HTTP request is divided into **three zones** separated by a blank line:
 
 ---
 
-## 4. API Testing & Application Vulnerabilities
+## 4. 🔌 API Testing & Application Vulnerabilities
 
 | Term | Scope | What it is & how to spot it | Practical Example |
 | :--- | :--- | :--- | :--- |
-| **Mass Assignment (Auto-binding)** | API Testing | Framework automatically binds request body fields (e.g., JSON) to internal object properties without filtering. | Sending `"isAdmin": true` in a `PATCH`/`POST` |
-| **Allowlist** | API Testing / AuthZ | Explicit list of the only fields or values permitted on input; primary defense against *Mass Assignment*. | `allowed_fields = ["bio", "timezone"]` |
-| **Hidden Parameters** | API Testing | Fields present in the server-side data model (or internal API query) omitted from the UI but accepted by the back-end. | `"is_featured": true` |
-| **RESTful API** | API Testing | Architecture built around resource URLs where the operation depends on the HTTP verb (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`). | `PATCH /api/products/1/price` |
-| **Server-Side Parameter Pollution (SSPP)** | API Testing | Injecting unvalidated syntax or parameters into user input that gets embedded into an internal back-end API request. | `username=administrator%26field=reset_token%23` |
+| **Mass Assignment (Auto-binding)** | `API Testing` | Framework automatically binds request body fields (e.g., JSON) to internal object properties without filtering. | Sending `"isAdmin": true` in a `PATCH`/`POST` |
+| **Allowlist** | `API Testing` / `AuthZ` | Explicit list of the only fields or values permitted on input; primary defense against *Mass Assignment*. | `allowed_fields = ["bio", "timezone"]` |
+| **Hidden Parameters** | `API Testing` | Fields present in the server-side data model (or internal API query) omitted from the UI but accepted by the back-end. | `"is_featured": true` |
+| **RESTful API** | `API Testing` | Architecture built around resource URLs where the operation depends on the HTTP verb (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`). | `PATCH /api/products/1/price` |
+| **Server-Side Parameter Pollution (SSPP)** | `API Testing` | Injecting unvalidated syntax or parameters into user input that gets embedded into an internal back-end API request. | `username=administrator%26field=reset_token%23` |
 
+> [!TIP]
 > **Operational rule:** never trust what the UI hides or disables. Always verify what the endpoint actually accepts in **Burp Repeater**.
