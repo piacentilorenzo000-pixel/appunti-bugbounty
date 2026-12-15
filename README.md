@@ -15,11 +15,11 @@
 
 | Modulo | Livello | Stato | Progresso |
 | :--- | :--- | :---: | :---: |
-| **Access Control** | Apprentice | ✅ Completato | `9 / 9` |
-| **Access Control** | Practitioner | ✅ Completato | `4 / 4` |
-| **API Testing** | Apprentice | 🔄 In corso | `1 / 3` |
-| **API Testing** | Practitioner | ⏳ Da iniziare | `0 / 1` |
-| **API Testing** | Expert | ⏳ Da iniziare | `0 / 1` |
+| 🔐 **Access Control** | Apprentice | ✅ Completato | `9 / 9` |
+| 🔐 **Access Control** | Practitioner | ✅ Completato | `4 / 4` |
+| 🔌 **API Testing** | Apprentice | 🔄 In corso | `1 / 3` |
+| 🔌 **API Testing** | Practitioner | ⏳ Da iniziare | `0 / 1` |
+| 🔌 **API Testing** | Expert | ⏳ Da iniziare | `0 / 1` |
 
 ---
 
@@ -32,7 +32,9 @@
 
 ## 🗂️ Indice degli Argomenti
 
-### Access Control — Apprentice (Completato)
+### 🔐 Access Control
+
+#### 🟢 Apprentice — Completato (`9 / 9`)
 
 - [01 - Funzionalità admin non protetta](access-control/01-unprotected-admin.md)
 - [02 - Funzionalità admin non protetta con URL imprevedibile](access-control/02-unpredictable-admin-url.md)
@@ -52,9 +54,7 @@
 > * **Precisione tecnica e linguaggio formale:** verificare sempre la sintassi esatta attesa dall'applicazione (nomi utente, parametri, percorsi) prima di fare ipotesi complesse o cambiare strategia su Burp Repeater.
 > * **Pensiero laterale:** non fermarsi all'interfaccia visibile, ma osservare i dettagli indiretti delle risposte del server — come numeri sequenziali negli URL dei file (`2.txt` che suggerisce l'esistenza di `1.txt`), redirect o campi precompilati nel codice sorgente.
 
----
-
-### Access Control — Practitioner (Completato)
+#### 🟡 Practitioner — Completato (`4 / 4`)
 
 - [10 - Il controllo d'accesso basato su URL può essere aggirato](access-control/10-url-based-access-control-can-be-circumvented.md)
 - [11 - Il controllo d'accesso basato sul metodo può essere aggirato](access-control/11-controllo-accesso-metodo.md)
@@ -67,18 +67,16 @@
 
 ---
 
-### API Testing — Apprentice (In corso)
+### 🔌 API Testing
+
+#### 🟢 Apprentice — In corso (`1 / 3`)
 
 * [01 - Sfruttamento di un endpoint API tramite la documentazione](api-testing/01-exploiting-api-endpoint-using-documentation.md)
 
----
-
-### API Testing — Practitioner (Da iniziare)
+#### 🟡 Practitioner — Da iniziare (`0 / 1`)
 
 *In attesa del completamento del livello Apprentice.*
 
----
-
-### API Testing — Expert (Da iniziare)
+#### 🔴 Expert — Da iniziare (`0 / 1`)
 
 *In attesa del completamento del livello Practitioner.*
