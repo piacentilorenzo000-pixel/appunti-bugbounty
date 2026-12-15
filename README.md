@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-16-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-17-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -18,7 +18,7 @@
 | 🔐 **Access Control** | Apprentice | ✅ Completato | `9 / 9` |
 | 🔐 **Access Control** | Practitioner | ✅ Completato | `4 / 4` |
 | 🔌 **API Testing** | Apprentice | ✅ Completato | `1 / 1` |
-| 🔌 **API Testing** | Practitioner | 🔄 In corso | `2 / 3` |
+| 🔌 **API Testing** | Practitioner | ✅ Completato | `3 / 3` |
 | 🔌 **API Testing** | Expert | ⏳ Da iniziare | `0 / 1` |
 
 ---
@@ -74,10 +74,13 @@
 
 * [01 - Sfruttamento di un endpoint API tramite la documentazione](api-testing/01-exploiting-api-endpoint-using-documentation.md)
 
-#### 🟡 Practitioner — In corso (`2 / 3`)
+#### 🟡 Practitioner — Completato (`3 / 3`)
 
 * [02 - Server-Side Parameter Pollution nella query string](api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
 * [03 - Individuazione e sfruttamento di un endpoint API inutilizzato](api-testing/03-finding-and-exploiting-unused-api-endpoint.md)
+* [04 - Sfruttamento di una vulnerabilità di mass assignment](api-testing/04-exploiting-a-mass-assignment-vulnerability.md)
+
+> 📄 **Bilancio finale — Modulo Practitioner (API Testing)** Ho completato tutti e 3 i laboratori Practitioner (SSPP nella query string, method switching su endpoint inutilizzati e Mass Assignment nel checkout), consolidando la lettura delle risposte API e la precisione nella costruzione dei payload JSON in Burp Repeater.
 
 #### 🔴 Expert — Da iniziare (`0 / 1`)
 
