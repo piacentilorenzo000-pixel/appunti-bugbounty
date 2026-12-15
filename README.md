@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-13-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-14-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -17,7 +17,7 @@
 | :--- | :--- | :---: | :---: |
 | **Access Control** | Apprentice | ✅ Completato | `9 / 9` |
 | **Access Control** | Practitioner | ✅ Completato | `4 / 4` |
-| **API Testing** | Apprentice | 🔄 In corso | `0 / 3` |
+| **API Testing** | Apprentice | 🔄 In corso | `1 / 3` |
 | **API Testing** | Practitioner | ⏳ Da iniziare | `0 / 1` |
 | **API Testing** | Expert | ⏳ Da iniziare | `0 / 1` |
 
@@ -69,7 +69,7 @@
 
 ### API Testing — Apprentice (In corso)
 
-*Nessun laboratorio ancora pubblicato — modulo avviato.*
+* [01 - Sfruttamento di un endpoint API tramite la documentazione](api-testing/01-exploiting-api-endpoint-using-documentation.md)
 
 ---
 
