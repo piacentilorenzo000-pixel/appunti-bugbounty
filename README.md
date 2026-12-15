@@ -16,7 +16,10 @@
 | Modulo | Livello | Stato | Progresso |
 | :--- | :--- | :---: | :---: |
 | **Access Control** | Apprentice | ✅ Completato | `9 / 9` |
-| **Access Control** | Practitioner | 🔄 In corso | `4 / 4` |
+| **Access Control** | Practitioner | ✅ Completato | `4 / 4` |
+| **API Testing** | Apprentice | 🔄 In corso | `0 / 3` |
+| **API Testing** | Practitioner | ⏳ Da iniziare | `0 / 1` |
+| **API Testing** | Expert | ⏳ Da iniziare | `0 / 1` |
 
 ---
 
@@ -62,3 +65,20 @@
 > Ho completato anche i laboratori di livello Practitioner chiudendo il cerchio su Access Control.
 > In questi lab ho imparato a sfruttare e capire meglio i termini tecnici dell'Access Control e sono riuscito a sviluppare l'abilità di risolvere automaticamente i problemi più semplici e già visti e abusarne, lasciandomi così tempo extra per approfondire meglio i meccanismi sottostanti.
 
+---
+
+### API Testing — Apprentice (In corso)
+
+*Nessun laboratorio ancora pubblicato — modulo avviato.*
+
+---
+
+### API Testing — Practitioner (Da iniziare)
+
+*In attesa del completamento del livello Apprentice.*
+
+---
+
+### API Testing — Expert (Da iniziare)
+
+*In attesa del completamento del livello Practitioner.*

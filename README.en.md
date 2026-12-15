@@ -16,7 +16,10 @@
 | Module | Level | Status | Progress |
 | :--- | :--- | :---: | :---: |
 | **Access Control** | Apprentice | ✅ Completed | `9 / 9` |
-| **Access Control** | Practitioner | 🔄 In Progress | `4 / 4` |
+| **Access Control** | Practitioner | ✅ Completed | `4 / 4` |
+| **API Testing** | Apprentice | 🔄 In progress | `0 / 3` |
+| **API Testing** | Practitioner | ⏳ Not started | `0 / 1` |
+| **API Testing** | Expert | ⏳ Not started | `0 / 1` |
 
 ---
 
@@ -62,3 +65,20 @@
 > I also wrapped up the Practitioner labs to round out the Access Control module.
 > Through these labs, I learned to better understand and leverage Access Control technical terminology and developed the ability to automatically spot, solve, and abuse simpler, recurring patterns—giving me bonus time to dig deeper into how things work under the hood.
 
+---
+
+### API Testing — Apprentice (In progress)
+
+*No labs published yet — module started.*
+
+---
+
+### API Testing — Practitioner (Not started)
+
+*Waiting for Apprentice level completion.*
+
+---
+
+### API Testing — Expert (Not started)
+
+*Waiting for Practitioner level completion.*
