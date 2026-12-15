@@ -1,86 +1,87 @@
-# 📖 Technical Glossary: Web Security & HTTP Protocol
+# Technical Glossary: Web Security & HTTP Protocol
 
-> [!NOTE]
-> **Why this file:** a practical reference covering core web architecture, HTTP protocol mechanics, and access control concepts in direct operational language, making it clear what happens between client, proxy, and back-end during target analysis.
+> **Why this file:** practical reference of core web architecture, HTTP, access control, and API testing concepts explained directly, keeping clear what happens between client, proxy, and server while testing a target.
 
 ---
 
-## 1. 🏗️ Web Architecture & HTTP Anatomy
+## 1. Web Architecture & HTTP Anatomy
 
 ### Anatomy of an HTTP Request
-An HTTP request is divided into **three distinct sections** separated by a blank line:
+An HTTP request is divided into **three zones** separated by a blank line:
 
-    GET /api/orders?status=active HTTP/2       <-- 1. Request Line (Method + Path + Query String)
-    Host: example.com                          <-- 2. Headers (Metadata, Cookies, Content-Type)
+    GET /api/orders?status=active HTTP/2   <-- 1. Request Line (Method + Path + Query String)
+    Host: example.com                     <-- 2. Headers (Metadata, Cookies, Content-Type)
     Cookie: session=xyz123
-                                               <-- (Mandatory blank line)
-    {"note": "express delivery"}               <-- 3. Body (Used mainly with POST, PUT, PATCH)
 
-### Front-End / Reverse Proxy vs Back-End
+                                          <-- (Mandatory blank line)
+    {"note": "fast delivery"}             <-- 3. Body (Mainly used in POST, PUT, PATCH)
 
-| Layer | Architectural Role | Security Risk |
+### Core Components
+| Term | What it means in practice | Security risk or operational detail |
 | :--- | :--- | :--- |
-| **Front-End / Reverse Proxy / WAF** | Receives internet traffic, load-balances requests, and enforces perimeter URL rules. | May parse paths, encodings, or headers differently than the back-end (*parsing discrepancy*). |
-| **Application Server (Back-End)** | Executes business logic, queries the database, and handles permissions and APIs. | Trusting front-end filters or internal headers blindly leaves direct authorization gaps. |
-
-### Core Concepts
-* **Endpoint:** exact URL path (e.g., `/login`, `/profile`, `/api/user/carlos`) where the server exposes a specific feature or resource.
-* **Framework (Back-End):** server-side software scaffold (e.g., *Express*, *Spring*, *Django*, *Laravel*) that handles routing, sessions, JSON parsing, and HTTP requests.
-* **Stateless Protocol:** HTTP retains no memory between consecutive requests; user identity is reconstructed on every call via session cookies or tokens (`Authorization`). In *multi-step* flows, if the final step fails to verify prior state, intermediate steps can be skipped.
-* **Auto-Binding (Mass Assignment):** framework behavior that automatically maps JSON fields sent by the client onto internal database object properties (e.g., `role`, `is_admin`).
+| **Front-End / Reverse Proxy / WAF** | Receives internet traffic, balances load, and applies perimeter URL filters. | May parse paths, encodings, or headers differently from the back-end (*parsing discrepancy*). |
+| **Application Server (Back-End)** | Runs business logic, queries the database, and enforces permissions and APIs. | Blindly trusting front-end filters or internal headers exposes direct vulnerabilities. |
+| **Endpoint** | Specific URL path (e.g., `/login`, `/profile`, `/api/user/carlos`) exposing a resource or function. | Always check how it responds to different HTTP methods and path variations. |
+| **Framework (Back-End)** | Server-side software structure (e.g., *Express*, *Spring*, *Django*, *Laravel*) handling routing, sessions, and JSON parsing. | Default auto-binding and parameter handling behaviors often create edge cases. |
+| **Stateless Protocol** | HTTP keeps no memory between requests; identity is sent on every call via session cookies or tokens (`Authorization`). | In *multi-step* flows, if the final step fails to verify prior steps, you can skip them. |
+| **Front-end JS Bundle Analysis** | Inspecting `.js` files loaded by the browser in *HTTP history* to find API routes, internal fields, and client-built URLs. | Example: `data.result -> /forgot-password?reset_token=`. |
 
 ---
 
-## 2. ⚙️ Properties & Behavior of HTTP Verbs
+## 2. HTTP Verbs & Control Headers
 
-* **Safe Method:** an HTTP method is *safe* if, by specification, it only retrieves data without altering server state (`GET`, `HEAD`, `OPTIONS`). In practice, poorly built applications sometimes trigger state changes even via plain `GET` requests.
-* **Parameter-Agnostic:** framework behavior that merges all incoming parameters (from both *query string* and *body*) into a single unified collection, allowing different verbs (`GET` instead of `POST`) to trigger the exact same handler.
+### HTTP Method Properties
+* **Safe Method:** designed to retrieve data without altering server state (`GET`, `HEAD`, `OPTIONS`). In practice, poorly built apps sometimes modify state even via `GET`.
+* **Parameter-Agnostic:** framework behavior that merges *query string* and *body* parameters into one unified container, allowing different verbs (e.g., `GET` instead of `POST`) to trigger the same logic.
+* **HTTP Method Switching:** changing the HTTP verb on a known route (e.g., `GET -> PATCH` or `DELETE`) to uncover functionality not exposed by the front-end.
 
 ### Idempotency in Practice
-
-| Request | Idempotent? | Effect of Repeating the Call Multiple Times |
+| Request | Idempotent? | Effect of repeating the call multiple times |
 | :--- | :---: | :--- |
 | `DELETE /api/users/42` | ✅ Yes | The first call deletes user `42`; subsequent calls leave the final state unchanged. |
-| `PUT /api/users/42` (`name=Luca`) | ✅ Yes | Setting the name to `Luca` once or five times produces the exact same end state. |
+| `PUT /api/users/42` (`name=Luke`) | ✅ Yes | Setting the name to `Luke` once or five times produces the exact same state. |
 | `POST /api/orders` | ❌ No | Sending the request twice creates two separate orders in the database. |
 
-### Override Headers
-
-| Category | Common Headers | Effect on the Back-End |
+### Useful Headers & Status Codes
+| Term | Usage / Meaning | Practical Example |
 | :--- | :--- | :--- |
-| **Routing Override** | `X-Original-URL`, `X-Rewrite-URL` | Overrides the URL path read by the application compared to the *Request Line*. |
-| **Method Override** | `X-HTTP-Method-Override`, `X-HTTP-Method`, `X-Method-Override` | Changes the HTTP verb interpreted by the framework (e.g., from `POST` to `DELETE`). |
+| **Routing Override** | Headers that overwrite the URL path read by the application compared to the *Request Line*. | `X-Original-URL`, `X-Rewrite-URL` |
+| **Method Override** | Headers that alter the HTTP verb interpreted by the back-end framework. | `X-HTTP-Method-Override`, `X-HTTP-Method`, `X-Method-Override` |
+| **405 Method Not Allowed & `Allow`** | Indicates the route exists but rejects the submitted verb; the `Allow` header often lists accepted methods. | `Allow: GET, PATCH, OPTIONS` |
+| **415 Unsupported Media Type & `Content-Type`** | The HTTP method is active, but the parser requires a specific body format declared via `Content-Type`. | `Content-Type: application/json` |
+| **URL Encoding (`%26` and `%23`)** | Percent-encoding reserved characters (`%26` for `&`, `%23` for `#`) so the front-end parser forwards them intact to the back-end. | `username=admin%26field=reset_token%23` |
 
 ---
 
-## 3. 🛡️ Access Control & Vulnerabilities
+## 3. Access Control & Authentication
 
 ### Authentication vs Authorization
-
-| Concept | Core Question | Practical Example |
+| Concept | Key Question | Practical Example |
 | :--- | :--- | :--- |
-| **Authentication (`AuthN`)** | *Who are you?* | Logging in with username and password and receiving a session cookie. |
-| **Authorization (`AuthZ`)** | *What are you allowed to do?* | An authenticated user can view their own profile, but cannot delete other accounts. |
+| **Authentication (AuthN)** | *Who are you?* | Logging in with credentials and receiving a session cookie or token. |
+| **Authorization (AuthZ)** | *What are you allowed to do?* | An authenticated user can read their own profile, but cannot delete another user's account. |
 
-### Escalation & Fragile Controls
-* **Vertical Privilege Escalation:** a standard user accesses functionality reserved for a higher role (e.g., an `admin` panel).
-* **Horizontal Privilege Escalation:** a user accesses or modifies data belonging to another user at the same privilege level.
-* **IDOR (*Insecure Direct Object Reference*):** vulnerability where an API uses a direct identifier (numeric ID, username, filename) to fetch a resource without checking whether the caller owns it.
+### Escalation & Fragile Defenses
+* **Vertical Privilege Escalation:** a standard user accesses functionality reserved for a higher-privileged role (e.g., `admin` panel).
+* **Horizontal Privilege Escalation:** a user reads or modifies resources belonging to another user at the same privilege level.
+* **IDOR (*Insecure Direct Object Reference*):** using a direct identifier (numeric ID, username, filename) to access a resource without ownership verification.
 
-| Fragile Defense | How It Works | Why It Fails |
+| Fragile Defense | How it works | Why it fails |
 | :--- | :--- | :--- |
-| **URL-based** | Blocks a path solely at the front-end proxy. | Bypassable via rewrite headers (`X-Original-URL`) or path variations. |
-| **Method-based** | Protects an endpoint only on a specific verb (e.g., `POST`). | Exposed on other methods (`GET`, `HEAD`, `PATCH`, `DELETE`) or via method override. |
-| **Referer-based** | Checks the `Referer` header sent by the browser. | Any HTTP client or proxy can arbitrarily spoof headers in a request. |
-| **Allowlist** | API Testing / AuthZ | Explicit list of the only fields, parameters, or values permitted to be accepted and modified by an endpoint; primary defense against Mass Assignment. *(e.g., `allowed_fields = ["bio", "timezone"]`)* |
-| **Hidden Parameters** | API Testing | Attributes present in the server-side data model (or internal API query) that are omitted from the UI but can still be modified or injected in requests. *(e.g., `"is_featured": true`)* |
-| **RESTful API** | API Testing | API architecture built around resources identified by uniform URL paths where the performed operation depends on the HTTP verb (GET, POST, PUT, PATCH, DELETE). *(e.g., `PATCH /api/products/1/price`)* |
-| **HTTP Method Switching** | API Testing | Technique of changing the HTTP verb on a known API route (e.g., from GET to PATCH or DELETE) to uncover functionality not exposed by the front-end. *(e.g., `GET -> PATCH`)* |
-| **405 Method Not Allowed & Allow Header** | HTTP / API Testing | Status code indicating that the route exists but does not support the submitted verb; the Allow response header often lists the accepted HTTP methods. *(e.g., `Allow: GET, PATCH, OPTIONS`)* |
-| **415 Unsupported Media Type & Content-Type** | HTTP / API Testing | Status code returned when the HTTP method is active but the back-end parser expects a specific request body format declared via Content-Type. *(e.g., `Content-Type: application/json`)* |
-| **Server-Side Parameter Pollution (SSPP)** | API Testing | Injection of unsanitized syntax or parameters into user input that gets embedded into an internal server-to-server API request. *(e.g., `username=administrator%26field=reset_token%23`)* |
-| **URL Encoding (%26 and %23)** | HTTP / SSPP | Percent-encoding of reserved characters (%26 for &, %23 for #) so the front-end parser forwards them intact into the internal back-end query. *(e.g., `%26 / %23`)* |
-| **Front-end JS Bundle Analysis** | Recon / API Testing | Inspecting client-side .js files in HTTP history to uncover hidden API routes, internal field names, and client-built redirect URLs. *(e.g., `data.result -> /forgot-password?reset_token=`)* |
+| **URL-based** | Blocks a path only at the front-end proxy. | Bypassed using rewrite headers (`X-Original-URL`) or path variations. |
+| **Method-based** | Protects an endpoint only on one verb (e.g., `POST`). | Exposed on alternative methods (`GET`, `HEAD`, `PATCH`, `DELETE`) or via *method override*. |
+| **Referer-based** | Checks the `Referer` header sent by the browser. | Any client or proxy can freely spoof the header in the request. |
 
-> [!TIP]
+---
+
+## 4. API Testing & Application Vulnerabilities
+
+| Term | Scope | What it is & how to spot it | Practical Example |
+| :--- | :--- | :--- | :--- |
+| **Mass Assignment (Auto-binding)** | API Testing | Framework automatically binds request body fields (e.g., JSON) to internal object properties without filtering. | Sending `"isAdmin": true` in a `PATCH`/`POST` |
+| **Allowlist** | API Testing / AuthZ | Explicit list of the only fields or values permitted on input; primary defense against *Mass Assignment*. | `allowed_fields = ["bio", "timezone"]` |
+| **Hidden Parameters** | API Testing | Fields present in the server-side data model (or internal API query) omitted from the UI but accepted by the back-end. | `"is_featured": true` |
+| **RESTful API** | API Testing | Architecture built around resource URLs where the operation depends on the HTTP verb (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`). | `PATCH /api/products/1/price` |
+| **Server-Side Parameter Pollution (SSPP)** | API Testing | Injecting unvalidated syntax or parameters into user input that gets embedded into an internal back-end API request. | `username=administrator%26field=reset_token%23` |
+
 > **Operational rule:** never trust what the UI hides or disables. Always verify what the endpoint actually accepts in **Burp Repeater**.
