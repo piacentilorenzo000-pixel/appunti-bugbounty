@@ -72,6 +72,15 @@ An HTTP request is divided into **three distinct sections** separated by a blank
 | **URL-based** | Blocks a path solely at the front-end proxy. | Bypassable via rewrite headers (`X-Original-URL`) or path variations. |
 | **Method-based** | Protects an endpoint only on a specific verb (e.g., `POST`). | Exposed on other methods (`GET`, `HEAD`, `PATCH`, `DELETE`) or via method override. |
 | **Referer-based** | Checks the `Referer` header sent by the browser. | Any HTTP client or proxy can arbitrarily spoof headers in a request. |
+| **Allowlist** | API Testing / AuthZ | Explicit list of the only fields, parameters, or values permitted to be accepted and modified by an endpoint; primary defense against Mass Assignment. *(e.g., `allowed_fields = ["bio", "timezone"]`)* |
+| **Hidden Parameters** | API Testing | Attributes present in the server-side data model (or internal API query) that are omitted from the UI but can still be modified or injected in requests. *(e.g., `"is_featured": true`)* |
+| **RESTful API** | API Testing | API architecture built around resources identified by uniform URL paths where the performed operation depends on the HTTP verb (GET, POST, PUT, PATCH, DELETE). *(e.g., `PATCH /api/products/1/price`)* |
+| **HTTP Method Switching** | API Testing | Technique of changing the HTTP verb on a known API route (e.g., from GET to PATCH or DELETE) to uncover functionality not exposed by the front-end. *(e.g., `GET -> PATCH`)* |
+| **405 Method Not Allowed & Allow Header** | HTTP / API Testing | Status code indicating that the route exists but does not support the submitted verb; the Allow response header often lists the accepted HTTP methods. *(e.g., `Allow: GET, PATCH, OPTIONS`)* |
+| **415 Unsupported Media Type & Content-Type** | HTTP / API Testing | Status code returned when the HTTP method is active but the back-end parser expects a specific request body format declared via Content-Type. *(e.g., `Content-Type: application/json`)* |
+| **Server-Side Parameter Pollution (SSPP)** | API Testing | Injection of unsanitized syntax or parameters into user input that gets embedded into an internal server-to-server API request. *(e.g., `username=administrator%26field=reset_token%23`)* |
+| **URL Encoding (%26 and %23)** | HTTP / SSPP | Percent-encoding of reserved characters (%26 for &, %23 for #) so the front-end parser forwards them intact into the internal back-end query. *(e.g., `%26 / %23`)* |
+| **Front-end JS Bundle Analysis** | Recon / API Testing | Inspecting client-side .js files in HTTP history to uncover hidden API routes, internal field names, and client-built redirect URLs. *(e.g., `data.result -> /forgot-password?reset_token=`)* |
 
 > [!TIP]
 > **Operational rule:** never trust what the UI hides or disables. Always verify what the endpoint actually accepts in **Burp Repeater**.
