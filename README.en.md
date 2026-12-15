@@ -5,7 +5,7 @@
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-17-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-18-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -19,7 +19,7 @@
 | 🔐 **Access Control** | Practitioner | ✅ Completed | `4 / 4` |
 | 🔌 **API Testing** | Apprentice | ✅ Completed | `1 / 1` |
 | 🔌 **API Testing** | Practitioner | ✅ Completed | `3 / 3` |
-| 🔌 **API Testing** | Expert | ⏳ Not started | `0 / 1` |
+| 🔌 **API Testing** | Expert | ✅ Completed | `1 / 1` |
 
 ---
 
@@ -82,6 +82,8 @@
 
 > 📄 **Final Review — Practitioner Module (API Testing)** Completed all 3 Practitioner labs (query-string SSPP, HTTP method switching on unused endpoints, and checkout Mass Assignment), sharpening API response inspection and clean JSON payload construction in Burp Repeater.
 
-#### 🔴 Expert — Not started (`0 / 1`)
+#### 🔴 Expert — Completed (`1 / 1`)
 
-*Waiting for Practitioner level completion.*
+* [05 - Exploiting server-side parameter pollution in a REST URL](en/api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md)
+
+> 📄 **Final Review — Expert Module (API Testing)** I also completed the Expert lab on Server-Side Parameter Pollution in RESTful paths, though with extreme difficulty: combining path traversal (`../../`) to step out of `v2` and pivot into the legacy `v1` exposed via `openapi.json` took significant effort. Because of how demanding this lab was, I will revisit internal path normalization and routing across API versions with a fresh mind to solidify the mechanics.
