@@ -1,46 +1,77 @@
-# Technical Glossary: Web Security & HTTP Protocol
+# 📖 Technical Glossary: Web Security & HTTP Protocol
 
-> **Why this file exists:** When studying web security and inspecting HTTP traffic, technical terms are often explained in overly abstract textbook language. I put together these definitions with practical examples and plain English so it's always crystal clear what is actually happening behind the scenes between client, proxy, and server.
-
----
-
-## 1. Web Architecture & HTTP Anatomy
-
-* **Endpoint:** The specific URL path (e.g., `/login`, `/profile`, `/api/orders`) behind which a server exposes a given functionality. Think of it as a specific service window inside a large building (`https://example.com`): depending on which window you knock on and what data you submit, the server performs a different action.
-* **Framework (Back-End):** The software scaffolding used to build the server side of an application (e.g., *Express* for Node.js, *Spring* for Java, *Django* for Python, *Laravel* for PHP). It provides built-in tools to handle routing, cookies, sessions, and HTTP parsing, acting as a switchboard operator between the network and the developer's business logic.
-* **Stateless Protocol:** HTTP has no built-in memory—every request travels completely independently from the ones before and after it. To recognize who you are across pages, servers rely on external mechanisms like session cookies or tokens. In *multi-step* workflows, this matters greatly: if the final confirmation step doesn't re-verify your permissions on its own, it blindly assumes you legitimately passed the earlier steps.
-* **Front-End / Reverse Proxy vs Back-End:** Many modern applications use a two-tier setup. In front sits a **reverse proxy / WAF** (front-end) that receives internet traffic, filters URLs, or balances load; behind it sits the **application server** (back-end) running the core code. Whenever the two layers parse the same request differently (*parsing discrepancy*), security gaps appear.
-* **Request Line, Query String, and Body:** The three primary areas of an HTTP request:
-  * **Request Line (first line):** contains the HTTP verb, path, and optional query string (e.g., `GET /products?id=10 HTTP/2`).
-  * **Query String:** key-value parameters appended to the URL after a question mark (`?key=value&other=1`), sitting directly on the first line.
-  * **Body:** the payload section at the bottom of the request (separated from headers by a blank line), primarily used by `POST`, `PUT`, and `PATCH` to send structured data or form fields.
+> [!NOTE]
+> **Why this file:** a practical reference covering core web architecture, HTTP protocol mechanics, and access control concepts in direct operational language, making it clear what happens between client, proxy, and back-end during target analysis.
 
 ---
 
-## 2. HTTP Verb Properties & Behavior
+## 1. 🏗️ Web Architecture & HTTP Anatomy
 
-* **Safe Method:** An HTTP method is considered *safe* if, by specification, it is strictly read-only and does not alter server state (e.g., `GET`, `HEAD`, `OPTIONS`). In practice, poorly built applications frequently trigger state changes even on plain `GET` requests.
-* **Idempotent:** An operation is *idempotent* if repeating it 10 times in a row with the exact same parameters leaves the server in the exact same state as running it once:
-  * `DELETE /users/42` is **idempotent**: the first request deletes user `42`; every subsequent identical request leaves the user deleted.
-  * `PUT /users/42` (with `name=Luca`) is **idempotent**: setting the name to `Luca` once or five times yields the exact same final state.
-  * `POST /orders` is **not** idempotent: sending it twice creates two separate orders.
-* **Parameter-Agnostic:** Refers to backend frameworks that, for developer convenience, pull incoming parameters from both the *query string* and the *request body* into a single unified object without checking which HTTP verb carried them. This allows different verbs (e.g., `GET` instead of `POST`) to trigger the exact same backend handler.
-* **Override Headers (Routing & Method Override):** Non-standard HTTP headers honored by certain frameworks or reverse proxies to overwrite the path or verb declared on the request line:
-  * *Routing override:* `X-Original-URL`, `X-Rewrite-URL` (rewrites the internal path processed by the backend).
-  * *Method override:* `X-HTTP-Method-Override`, `X-HTTP-Method`, `X-Method-Override` (overrides the HTTP verb interpreted by the server).
+### Anatomy of an HTTP Request
+An HTTP request is divided into **three distinct sections** separated by a blank line:
+
+    GET /api/orders?status=active HTTP/2       <-- 1. Request Line (Method + Path + Query String)
+    Host: example.com                          <-- 2. Headers (Metadata, Cookies, Content-Type)
+    Cookie: session=xyz123
+                                               <-- (Mandatory blank line)
+    {"note": "express delivery"}               <-- 3. Body (Used mainly with POST, PUT, PATCH)
+
+### Front-End / Reverse Proxy vs Back-End
+
+| Layer | Architectural Role | Security Risk |
+| :--- | :--- | :--- |
+| **Front-End / Reverse Proxy / WAF** | Receives internet traffic, load-balances requests, and enforces perimeter URL rules. | May parse paths, encodings, or headers differently than the back-end (*parsing discrepancy*). |
+| **Application Server (Back-End)** | Executes business logic, queries the database, and handles permissions and APIs. | Trusting front-end filters or internal headers blindly leaves direct authorization gaps. |
+
+### Core Concepts
+* **Endpoint:** exact URL path (e.g., `/login`, `/profile`, `/api/user/carlos`) where the server exposes a specific feature or resource.
+* **Framework (Back-End):** server-side software scaffold (e.g., *Express*, *Spring*, *Django*, *Laravel*) that handles routing, sessions, JSON parsing, and HTTP requests.
+* **Stateless Protocol:** HTTP retains no memory between consecutive requests; user identity is reconstructed on every call via session cookies or tokens (`Authorization`). In *multi-step* flows, if the final step fails to verify prior state, intermediate steps can be skipped.
+* **Auto-Binding (Mass Assignment):** framework behavior that automatically maps JSON fields sent by the client onto internal database object properties (e.g., `role`, `is_admin`).
 
 ---
 
-## 3. Access Control & Vulnerabilities
+## 2. ⚙️ Properties & Behavior of HTTP Verbs
 
-* **Authentication (AuthN) vs Authorization (AuthZ):**
-  * **Authentication:** verifies *who you are* (e.g., logging in with username and password to receive a session cookie).
-  * **Authorization:** verifies *what you are allowed to do* once authenticated (e.g., a standard user can view their own profile, but cannot access the admin panel).
-* **Privilege Escalation (Vertical vs Horizontal):**
-  * **Vertical:** a lower-privileged user manages to perform actions or access features reserved for a higher role (e.g., standard user escalating to administrator).
-  * **Horizontal:** a user accesses or modifies data belonging to another user at the same privilege level (e.g., reading another customer's invoices or chat logs).
-* **IDOR (Insecure Direct Object Reference):** A common form of horizontal (or vertical) privilege escalation where an application uses a direct identifier (a numeric ID, username, or filename) to fetch a resource without verifying server-side that the logged-in user is authorized to access it.
-* **Fragile Access Controls (URL-based, Method-based, Referer-based):** Server-side defenses that tie access restrictions to easily bypassed request attributes rather than verifying the session's actual role and ownership:
-  * *URL-based:* blocks a path only at the front-end proxy while ignoring backend routing override headers.
-  * *Method-based:* enforces authorization only on one specific HTTP verb (e.g., `POST`), leaving the same endpoint exposed via other verbs (`GET`, `HEAD`, etc.).
-  * *Referer-based:* inspects the browser's `Referer` header to check which page the request originated from, overlooking the fact that any client-supplied header can be freely forged.
+* **Safe Method:** an HTTP method is *safe* if, by specification, it only retrieves data without altering server state (`GET`, `HEAD`, `OPTIONS`). In practice, poorly built applications sometimes trigger state changes even via plain `GET` requests.
+* **Parameter-Agnostic:** framework behavior that merges all incoming parameters (from both *query string* and *body*) into a single unified collection, allowing different verbs (`GET` instead of `POST`) to trigger the exact same handler.
+
+### Idempotency in Practice
+
+| Request | Idempotent? | Effect of Repeating the Call Multiple Times |
+| :--- | :---: | :--- |
+| `DELETE /api/users/42` | ✅ Yes | The first call deletes user `42`; subsequent calls leave the final state unchanged. |
+| `PUT /api/users/42` (`name=Luca`) | ✅ Yes | Setting the name to `Luca` once or five times produces the exact same end state. |
+| `POST /api/orders` | ❌ No | Sending the request twice creates two separate orders in the database. |
+
+### Override Headers
+
+| Category | Common Headers | Effect on the Back-End |
+| :--- | :--- | :--- |
+| **Routing Override** | `X-Original-URL`, `X-Rewrite-URL` | Overrides the URL path read by the application compared to the *Request Line*. |
+| **Method Override** | `X-HTTP-Method-Override`, `X-HTTP-Method`, `X-Method-Override` | Changes the HTTP verb interpreted by the framework (e.g., from `POST` to `DELETE`). |
+
+---
+
+## 3. 🛡️ Access Control & Vulnerabilities
+
+### Authentication vs Authorization
+
+| Concept | Core Question | Practical Example |
+| :--- | :--- | :--- |
+| **Authentication (`AuthN`)** | *Who are you?* | Logging in with username and password and receiving a session cookie. |
+| **Authorization (`AuthZ`)** | *What are you allowed to do?* | An authenticated user can view their own profile, but cannot delete other accounts. |
+
+### Escalation & Fragile Controls
+* **Vertical Privilege Escalation:** a standard user accesses functionality reserved for a higher role (e.g., an `admin` panel).
+* **Horizontal Privilege Escalation:** a user accesses or modifies data belonging to another user at the same privilege level.
+* **IDOR (*Insecure Direct Object Reference*):** vulnerability where an API uses a direct identifier (numeric ID, username, filename) to fetch a resource without checking whether the caller owns it.
+
+| Fragile Defense | How It Works | Why It Fails |
+| :--- | :--- | :--- |
+| **URL-based** | Blocks a path solely at the front-end proxy. | Bypassable via rewrite headers (`X-Original-URL`) or path variations. |
+| **Method-based** | Protects an endpoint only on a specific verb (e.g., `POST`). | Exposed on other methods (`GET`, `HEAD`, `PATCH`, `DELETE`) or via method override. |
+| **Referer-based** | Checks the `Referer` header sent by the browser. | Any HTTP client or proxy can arbitrarily spoof headers in a request. |
+
+> [!TIP]
+> **Operational rule:** never trust what the UI hides or disables. Always verify what the endpoint actually accepts in **Burp Repeater**.
