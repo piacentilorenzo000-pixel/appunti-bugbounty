@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-14-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-15-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -17,7 +17,7 @@
 | :--- | :--- | :---: | :---: |
 | 🔐 **Access Control** | Apprentice | ✅ Completato | `9 / 9` |
 | 🔐 **Access Control** | Practitioner | ✅ Completato | `4 / 4` |
-| 🔌 **API Testing** | Apprentice | 🔄 In corso | `1 / 3` |
+| 🔌 **API Testing** | Apprentice | 🔄 In corso | `2 / 3` |
 | 🔌 **API Testing** | Practitioner | ⏳ Da iniziare | `0 / 1` |
 | 🔌 **API Testing** | Expert | ⏳ Da iniziare | `0 / 1` |
 
@@ -38,6 +38,7 @@
 
 #### 🟢 Apprentice — Completato (`9 / 9`)
 
+
 - [01 - Funzionalità admin non protetta](access-control/01-unprotected-admin.md)
 - [02 - Funzionalità admin non protetta con URL imprevedibile](access-control/02-unpredictable-admin-url.md)
 - [03 - Ruolo utente controllato tramite parametro della richiesta](access-control/03-user-role-request-parameter.md)
@@ -55,6 +56,7 @@
 > Da questa prima fase porto a casa due lezioni concrete:
 > * **Precisione tecnica e linguaggio formale:** verificare sempre la sintassi esatta attesa dall'applicazione (nomi utente, parametri, percorsi) prima di fare ipotesi complesse o cambiare strategia su Burp Repeater.
 > * **Pensiero laterale:** non fermarsi all'interfaccia visibile, ma osservare i dettagli indiretti delle risposte del server — come numeri sequenziali negli URL dei file (`2.txt` che suggerisce l'esistenza di `1.txt`), redirect o campi precompilati nel codice sorgente.
+* [02 - Server-Side Parameter Pollution nella query string](api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
 
 #### 🟡 Practitioner — Completato (`4 / 4`)
 
@@ -71,7 +73,7 @@
 
 ### 🔌 API Testing
 
-#### 🟢 Apprentice — In corso (`1 / 3`)
+#### 🟢 Apprentice — In corso (`2 / 3`)
 
 * [01 - Sfruttamento di un endpoint API tramite la documentazione](api-testing/01-exploiting-api-endpoint-using-documentation.md)
 
