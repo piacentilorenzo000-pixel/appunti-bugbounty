@@ -15,11 +15,11 @@
 
 | Module | Level | Status | Progress |
 | :--- | :--- | :---: | :---: |
-| **Access Control** | Apprentice | ✅ Completed | `9 / 9` |
-| **Access Control** | Practitioner | ✅ Completed | `4 / 4` |
-| **API Testing** | Apprentice | 🔄 In progress | `1 / 3` |
-| **API Testing** | Practitioner | ⏳ Not started | `0 / 1` |
-| **API Testing** | Expert | ⏳ Not started | `0 / 1` |
+| 🔐 **Access Control** | Apprentice | ✅ Completed | `9 / 9` |
+| 🔐 **Access Control** | Practitioner | ✅ Completed | `4 / 4` |
+| 🔌 **API Testing** | Apprentice | 🔄 In progress | `1 / 3` |
+| 🔌 **API Testing** | Practitioner | ⏳ Not started | `0 / 1` |
+| 🔌 **API Testing** | Expert | ⏳ Not started | `0 / 1` |
 
 ---
 
@@ -32,7 +32,9 @@
 
 ## 🗂️ Table of Contents
 
-### Access Control — Apprentice (Completed)
+### 🔐 Access Control
+
+#### 🟢 Apprentice — Completed (`9 / 9`)
 
 - [01 - Unprotected admin functionality](en/access-control/01-unprotected-admin.md)
 - [02 - Unprotected admin functionality with unpredictable URL](en/access-control/02-unpredictable-admin-url.md)
@@ -52,9 +54,7 @@
 > * **Technical precision and formal syntax:** always verify the exact syntax expected by the application (usernames, parameters, paths) before building complex hypotheses or switching strategies in Burp Repeater.
 > * **Lateral thinking:** never stop at the visible UI; observe indirect clues in server responses — such as sequential numbers in file URLs (`2.txt` hinting at `1.txt`), redirects, or pre-filled fields in the source code.
 
----
-
-### Access Control — Practitioner (In Progress)
+#### 🟡 Practitioner — Completed (`4 / 4`)
 
 - [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
 - [11 - Method-based access control can be circumvented](en/access-control/11-method-based-access-control.md)
@@ -67,18 +67,16 @@
 
 ---
 
-### API Testing — Apprentice (In progress)
+### 🔌 API Testing
+
+#### 🟢 Apprentice — In progress (`1 / 3`)
 
 * [01 - Exploiting an API endpoint using documentation](en/api-testing/01-exploiting-api-endpoint-using-documentation.md)
 
----
-
-### API Testing — Practitioner (Not started)
+#### 🟡 Practitioner — Not started (`0 / 1`)
 
 *Waiting for Apprentice level completion.*
 
----
-
-### API Testing — Expert (Not started)
+#### 🔴 Expert — Not started (`0 / 1`)
 
 *Waiting for Practitioner level completion.*
