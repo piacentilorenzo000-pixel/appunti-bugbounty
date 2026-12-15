@@ -25,8 +25,10 @@
 
 ## 📚 Resources & Cheatsheets
 
+
 * 📘 **[HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md)** — Complete breakdown of properties (*Safe*, *Idempotency*), Burp Repeater tips, and override headers.
 * 📖 **[Technical Glossary: Web Security & HTTP Protocol](en/cheatsheets/technical-glossary.md)** — Practical definitions of *Endpoint*, *Framework*, *Stateless*, *Parameter-agnostic*, AuthN/AuthZ, and fragile access controls.
+* 🧩 [Server-Side Parameter Pollution (SSPP) & API Mapping](en/cheatsheets/server-side-parameter-pollution.md) — URL-encoded syntax table (`%26`, `%23`), internal flow diagram, and verbose error playbook in Burp Repeater.
 
 ---
 
