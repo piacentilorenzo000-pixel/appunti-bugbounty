@@ -25,7 +25,6 @@
 
 ## 📚 Resources & Cheatsheets
 
-
 * 📘 **[HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md)** — Complete breakdown of properties (*Safe*, *Idempotency*), Burp Repeater tips, and override headers.
 * 📖 **[Technical Glossary: Web Security & HTTP Protocol](en/cheatsheets/technical-glossary.md)** — Practical definitions of *Endpoint*, *Framework*, *Stateless*, *Parameter-agnostic*, AuthN/AuthZ, and fragile access controls.
 * 🧩 [Server-Side Parameter Pollution (SSPP) & API Mapping](en/cheatsheets/server-side-parameter-pollution.md) — URL-encoded syntax table (`%26`, `%23`), internal flow diagram, and verbose error playbook in Burp Repeater.
@@ -37,7 +36,6 @@
 ### 🔐 Access Control
 
 #### 🟢 Apprentice — Completed (`9 / 9`)
-
 
 - [01 - Unprotected admin functionality](en/access-control/01-unprotected-admin.md)
 - [02 - Unprotected admin functionality with unpredictable URL](en/access-control/02-unpredictable-admin-url.md)
@@ -56,7 +54,6 @@
 > From this first phase, I take away two concrete lessons:
 > * **Technical precision and formal syntax:** always verify the exact syntax expected by the application (usernames, parameters, paths) before building complex hypotheses or switching strategies in Burp Repeater.
 > * **Lateral thinking:** never stop at the visible UI; observe indirect clues in server responses — such as sequential numbers in file URLs (`2.txt` hinting at `1.txt`), redirects, or pre-filled fields in the source code.
-* [02 - Exploiting server-side parameter pollution in a query string](en/api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
 
 #### 🟡 Practitioner — Completed (`4 / 4`)
 
@@ -76,6 +73,7 @@
 #### 🟢 Apprentice — In progress (`2 / 3`)
 
 * [01 - Exploiting an API endpoint using documentation](en/api-testing/01-exploiting-api-endpoint-using-documentation.md)
+* [02 - Exploiting server-side parameter pollution in a query string](en/api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
 
 #### 🟡 Practitioner — Not started (`0 / 1`)
 
