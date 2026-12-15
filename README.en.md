@@ -17,8 +17,8 @@
 | :--- | :--- | :---: | :---: |
 | 🔐 **Access Control** | Apprentice | ✅ Completed | `9 / 9` |
 | 🔐 **Access Control** | Practitioner | ✅ Completed | `4 / 4` |
-| 🔌 **API Testing** | Apprentice | 🔄 In progress | `2 / 3` |
-| 🔌 **API Testing** | Practitioner | ⏳ Not started | `0 / 1` |
+| 🔌 **API Testing** | Apprentice | ✅ Completed | `1 / 1` |
+| 🔌 **API Testing** | Practitioner | 🔄 In progress | `1 / 3` |
 | 🔌 **API Testing** | Expert | ⏳ Not started | `0 / 1` |
 
 ---
@@ -70,14 +70,13 @@
 
 ### 🔌 API Testing
 
-#### 🟢 Apprentice — In progress (`2 / 3`)
+#### 🟢 Apprentice — Completed (`1 / 1`)
 
 * [01 - Exploiting an API endpoint using documentation](en/api-testing/01-exploiting-api-endpoint-using-documentation.md)
+
+#### 🟡 Practitioner — In progress (`1 / 3`)
+
 * [02 - Exploiting server-side parameter pollution in a query string](en/api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
-
-#### 🟡 Practitioner — Not started (`0 / 1`)
-
-*Waiting for Apprentice level completion.*
 
 #### 🔴 Expert — Not started (`0 / 1`)
 
