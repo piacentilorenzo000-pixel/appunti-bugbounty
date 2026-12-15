@@ -72,6 +72,15 @@ Una richiesta HTTP è divisa in **tre zone distinte** separate da una riga vuota
 | **URL-based** | Blocca un path solo sul proxy front-end. | Aggirabile tramite header di riscrittura (`X-Original-URL`) o variazioni di path. |
 | **Method-based** | Protegge un endpoint solo su un verbo (es. `POST`). | Esposto su altri metodi (`GET`, `HEAD`, `PATCH`, `DELETE`) o tramite method override. |
 | **Referer-based** | Controlla l'header `Referer` inviato dal browser. | Qualsiasi client o proxy può falsificare liberamente l'header nella richiesta. |
+| **Allowlist** | API Testing / AuthZ | Lista esplicita degli unici campi, parametri o valori autorizzati a essere accettati e modificati da un endpoint; difesa principale contro il Mass Assignment. *(Es. `allowed_fields = ["bio", "timezone"]`)* |
+| **Hidden Parameters (Parametri nascosti)** | API Testing | Attributi presenti nel modello dati interno del back-end (o nella query interna verso un'API) non visibili nella UI ma modificabili o iniettabili nella richiesta. *(Es. `"is_featured": true`)* |
+| **RESTful API** | API Testing | Architettura API basata su risorse identificate da percorsi URL uniformi dove l'azione dipende dal verbo HTTP inviato (GET, POST, PUT, PATCH, DELETE). *(Es. `PATCH /api/products/1/price`)* |
+| **HTTP Method Switching** | API Testing | Tecnica che consiste nel cambiare il verbo HTTP su una rotta API nota (es. da GET a PATCH o DELETE) per scoprire funzionalità non esposte dal front-end. *(Es. `GET -> PATCH`)* |
+| **405 Method Not Allowed & Header Allow** | HTTP / API Testing | Status code che indica che la rotta esiste ma non supporta il verbo inviato; l'header di risposta Allow elenca spesso i metodi accettati dall'endpoint. *(Es. `Allow: GET, PATCH, OPTIONS`)* |
+| **415 Unsupported Media Type & Content-Type** | HTTP / API Testing | Status code restituito quando il metodo HTTP è attivo ma il parser richiede un formato specifico del body tramite l'header Content-Type. *(Es. `Content-Type: application/json`)* |
+| **Server-Side Parameter Pollution (SSPP)** | API Testing | Iniezione di sintassi o parametri non sanificati nell'input utente che vengono inoltrati in una richiesta interna server-to-server verso un'API di back-end. *(Es. `username=administrator%26field=reset_token%23`)* |
+| **URL Encoding (%26 e %23)** | HTTP / SSPP | Codifica percentuale dei caratteri riservati (%26 per &, %23 per #) per evitare che il parser front-end li interpreti prima dell'inoltro al back-end. *(Es. `%26 / %23`)* |
+| **Front-end JS Bundle Analysis** | Recon / API Testing | Ispezione dei file .js caricati dal client nella HTTP history per ricavare rotte API, nomi esatti di campi interni e percorsi di redirect. *(Es. `data.result -> /forgot-password?reset_token=`)* |
 
 > [!TIP]
 > **Regola operativa:** non fidarti mai di ciò che l'interfaccia grafica nasconde o disabilita. Controlla sempre cosa accetta realmente l'endpoint in **Burp Repeater**.
