@@ -45,3 +45,35 @@ In **Burp Repeater**, follow three structured steps while monitoring status code
 
 > [!TIP]
 > In Burp Repeater, highlight `&` or `#` and press **`Ctrl + U`** to URL-encode it cleanly without syntax mistakes.
+
+---
+
+## 🛣️ SSPP in URL Path vs Query String
+
+When you submit input to the front-end, it often gets forwarded into an internal API request. Your first step is figuring out **where** your input lands in that server-to-server call: after the `?` (query string) or directly inside the route itself (URL path).
+
+### 1. Identifying Where Your Input Lands
+| Probe in Repeater | What you are testing | How to read the response |
+| :--- | :--- | :--- |
+| Append `%23` (`#`) to the value (e.g., `wiener%23`) | **Suffix truncation** | If the response differs from `wiener`, the server was appending a fixed suffix after your input (e.g., `/api/users/<input>/profile`). |
+| Append `%26key=val` (`&`) | **Internal query string** | If the server accepts it without breaking the base lookup, your input sits inside a query string (`?user=wiener&key=val`). |
+| `%26` returns *Not found* / *Invalid user* | **Internal URL path** | The back-end treats `%26` as part of the resource name rather than a parameter separator. Try `%3f` (`?`) to open a query string yourself. |
+
+### 2. Navigating the Internal API via Path Traversal (`../`)
+Once you confirm that your input is embedded in the internal **URL path** (e.g., `/api/private/users/<input>`), you can use `../` sequences to climb directories and reach other back-end routes:
+
+* **Climb path levels:** sending `wiener/../../other_endpoint` shifts the internal request to `/api/private/other_endpoint`.
+* **Strip trailing suffixes:** if the server always appends a fixed tail (e.g., `/details`), terminate your payload with `%23` (e.g., `wiener/../../other_endpoint%23`) to avoid `404` errors.
+* **Bypass front-end normalization:** if the front-end proxy blocks or resolves plain `../`, try partial or full URL encoding (`%2e%2e/` or `%2e%2e%2f`).
+
+### 3. Discovering Internal API Documentation
+When you can traverse internal routes with `../`, point the path toward common locations where frameworks expose OpenAPI / Swagger definitions (often ending with `%23`):
+
+| Path to probe | What it typically exposes |
+| :--- | :--- |
+| `/openapi.json` · `/swagger.json` | Full API specification listing routes, HTTP methods, and expected parameters. |
+| `/api-docs` · `/v1/api-docs` | JSON or HTML documentation of active endpoints on the internal API. |
+| `/swagger/v1/swagger.json` · `/docs` | Interactive schemas or versioned API definitions. |
+
+> [!TIP]
+> **Quick Repeater workflow:** also inspect front-end `.js` bundles for version prefixes (such as `/api/v1/`) and watch how status codes (`404`, `400`, `405`, `500`) shift as you step upward with `../`—they immediately tell you when you hit the API root.
