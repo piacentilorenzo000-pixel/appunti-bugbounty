@@ -5,7 +5,7 @@
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-15-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-16-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -18,7 +18,7 @@
 | 🔐 **Access Control** | Apprentice | ✅ Completed | `9 / 9` |
 | 🔐 **Access Control** | Practitioner | ✅ Completed | `4 / 4` |
 | 🔌 **API Testing** | Apprentice | ✅ Completed | `1 / 1` |
-| 🔌 **API Testing** | Practitioner | 🔄 In progress | `1 / 3` |
+| 🔌 **API Testing** | Practitioner | 🔄 In progress | `2 / 3` |
 | 🔌 **API Testing** | Expert | ⏳ Not started | `0 / 1` |
 
 ---
@@ -74,9 +74,10 @@
 
 * [01 - Exploiting an API endpoint using documentation](en/api-testing/01-exploiting-api-endpoint-using-documentation.md)
 
-#### 🟡 Practitioner — In progress (`1 / 3`)
+#### 🟡 Practitioner — In progress (`2 / 3`)
 
 * [02 - Exploiting server-side parameter pollution in a query string](en/api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
+* [03 - Finding and exploiting an unused API endpoint](en/api-testing/03-finding-and-exploiting-unused-api-endpoint.md)
 
 #### 🔴 Expert — Not started (`0 / 1`)
 
