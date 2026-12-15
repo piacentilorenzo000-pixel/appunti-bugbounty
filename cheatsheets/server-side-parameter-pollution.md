@@ -45,3 +45,35 @@ In **Burp Repeater**, procedi in tre step ordinati osservando come cambiano stat
 
 > [!TIP]
 > In Burp Repeater seleziona il carattere (`&` o `#`) e premi **`Ctrl + U`** per applicare subito l'URL-encoding senza errori di battitura.
+
+---
+
+## 🛣️ SSPP nel Path URL vs Query String
+
+Quando invii un dato al server, il front-end lo inoltra spesso a un'API interna. Per capire come muoverti, il primo passo è scoprire **dove** finisce il tuo input nella chiamata interna: dopo il `?` (query string) oppure dentro il percorso vero e proprio (path URL).
+
+### 1. Capire dove finisce l'input
+| Segnale in Repeater | Cosa stai testando | Come interpretare la risposta |
+| :--- | :--- | :--- |
+| Aggiungi `%23` (`#`) al valore (es. `wiener%23`) | **Troncamento di un suffisso** | Se la risposta cambia rispetto a `wiener`, il server stava appendendo qualcosa dopo il tuo input (es. `/api/users/<input>/profile`). |
+| Aggiungi `%26chiave=val` (`&`) | **Query string interna** | Se il server lo accetta senza rompere la chiamata base, sei dentro una query string (`?user=wiener&chiave=val`). |
+| `%26` dà *Not found* / *Invalid user* | **Path URL interno** | Il server legge `%26` come parte del nome risorsa invece che come separatore. Prova `%3f` (`?`) per aprire tu una query string. |
+
+### 2. Spostarsi nell'API interna con il Path Traversal (`../`)
+Una volta capito che l'input entra nel **path** della richiesta interna (es. `/api/private/users/<input>`), puoi usare `../` per risalire i livelli e raggiungere altre rotte del back-end:
+
+* **Risalire i livelli:** inviare `wiener/../../altro_endpoint` sposta la chiamata interna su `/api/private/altro_endpoint`.
+* **Tagliare la coda fissa:** se il server aggiunge sempre un suffisso finale (es. `/details`), chiudi il payload con `%23` (es. `wiener/../../altro_endpoint%23`) per evitare errori `404`.
+* **Bypassare i filtri front-end:** se il proxy normalizza o blocca `../` in chiaro, prova a codificarlo parzialmente o per intero (`%2e%2e/` oppure `%2e%2e%2f`).
+
+### 3. Scoprire la documentazione API interna
+Quando riesci a navigare le rotte interne con `../`, punta verso i percorsi standard in cui i framework espongono la documentazione OpenAPI / Swagger (spesso chiudendo con `%23`):
+
+| Percorso da testare | Cosa espone di solito |
+| :--- | :--- |
+| `/openapi.json` · `/swagger.json` | Specifica completa con tutte le rotte, i metodi HTTP e i parametri attesi. |
+| `/api-docs` · `/v1/api-docs` | Documentazione JSON/HTML degli endpoint attivi sull'API interna. |
+| `/swagger/v1/swagger.json` · `/docs` | Schemi interattivi o definizioni di versione dell'API. |
+
+> [!TIP]
+> **Metodo rapido in Repeater:** controlla anche i file `.js` caricati dal front-end per vedere prefissi di versione (es. `/api/v1/`) e osserva come cambiano gli status code (`404`, `400`, `405`, `500`) mentre sali di livello con `../`: ti dicono subito quando hai raggiunto la radice dell'API.
