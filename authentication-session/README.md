@@ -2,17 +2,17 @@
 
 > 🇬🇧 **[English Version](../en/authentication-session/README.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Indice](../README.md)**
 
-Appunti essenziali dei laboratori **Apprentice (`0 / 4`)** e **Practitioner (`0 / 8`)** — formato rapido: `Endpoint` -> `Difetto` -> `Payload / Bypass`.
+Appunti essenziali dei laboratori **Apprentice (`2 / 4`)** e **Practitioner (`0 / 8`)** — formato rapido: `Endpoint` -> `Difetto` -> `Payload / Bypass`.
 
 ---
 
-## 🟢 Apprentice (`0 / 4`)
+## 🟢 Apprentice (`2 / 4`)
 
 ### 01 - Enumerazione username tramite risposte diverse
-* **Endpoint:** `POST /login` -> **Difetto:** *In corso...* -> **Payload:** *...*
+* **Endpoint:** `POST /login` -> **Difetto:** Messaggio di errore distinto tra utente inesistente (`Invalid username`) e utente valido (`Incorrect password`) -> **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Sniper)
 
 ### 02 - Bypass semplice della 2FA
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+* **Endpoint:** `GET /my-account` -> **Difetto:** Sessione autenticata già dopo il primo step (`POST /login`) senza verificare il completamento di `/login2` -> **Payload:** Richiesta diretta `GET /my-account?id=carlos` saltando `/login2`
 
 ### 03 - Logica difettosa nel reset della password
 * **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
@@ -47,13 +47,3 @@ Appunti essenziali dei laboratori **Apprentice (`0 / 4`)** e **Practitioner (`0 
 
 ### 12 - Avvelenamento del reset password tramite middleware
 * **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
-
-### 🟢 Lab 01 — Enumerazione username tramite risposte diverse
-- **Endpoint:** `POST /login`
-- **Difetto:** Messaggio di errore distinto tra username inesistente (`Invalid username`) e utente valido (`Incorrect password`), permettendo enumeration e brute-force.
-- **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Burp Intruder Sniper) → `302 Found`
-
-### 🟢 Lab 02 — Bypass semplice della 2FA
-- **Endpoint:** `GET /my-account` (dopo `POST /login` su `/login2`)
-- **Difetto:** La sessione risulta già autenticata dopo il primo fattore senza verificare il completamento dello step `/login2`.
-- **Payload:** Navigazione diretta a `GET /my-account?id=carlos` saltando `/login2` → `200 OK`

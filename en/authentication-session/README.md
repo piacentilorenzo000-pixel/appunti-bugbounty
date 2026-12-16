@@ -2,17 +2,17 @@
 
 > 🇮🇹 **[Versione Italiana](../../authentication-session/README.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
 
-Concise notes for **Apprentice (`0 / 4`)** and **Practitioner (`0 / 8`)** labs — fast-track format: `Endpoint` -> `Flaw` -> `Payload / Bypass`.
+Concise notes for **Apprentice (`2 / 4`)** and **Practitioner (`0 / 8`)** labs — fast-track format: `Endpoint` -> `Flaw` -> `Payload / Bypass`.
 
 ---
 
-## 🟢 Apprentice (`0 / 4`)
+## 🟢 Apprentice (`2 / 4`)
 
 ### 01 - Username enumeration via different responses
-* **Endpoint:** `POST /login` -> **Flaw:** *In progress...* -> **Payload:** *...*
+* **Endpoint:** `POST /login` -> **Flaw:** Distinct error message between non-existent user (`Invalid username`) and valid user (`Incorrect password`) -> **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Sniper)
 
 ### 02 - 2FA simple bypass
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+* **Endpoint:** `GET /my-account` -> **Flaw:** Session already authenticated after first step (`POST /login`) without verifying `/login2` completion -> **Payload:** Direct request `GET /my-account?id=carlos` skipping `/login2`
 
 ### 03 - Password reset broken logic
 * **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
@@ -47,13 +47,3 @@ Concise notes for **Apprentice (`0 / 4`)** and **Practitioner (`0 / 8`)** labs �
 
 ### 12 - Password reset poisoning via middleware
 * **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
-
-### 🟢 Lab 01 — Username enumeration via different responses
-- **Endpoint:** `POST /login`
-- **Flaw:** Distinct error message between non-existent username (`Invalid username`) and valid user (`Incorrect password`), enabling enumeration and brute-force.
-- **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Burp Intruder Sniper) → `302 Found`
-
-### 🟢 Lab 02 — 2FA simple bypass
-- **Endpoint:** `GET /my-account` (after `POST /login` on `/login2`)
-- **Flaw:** Session is already authenticated after the first factor without enforcing completion of the `/login2` step.
-- **Payload:** Direct navigation to `GET /my-account?id=carlos` skipping `/login2` → `200 OK`
