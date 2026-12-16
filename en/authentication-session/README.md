@@ -47,3 +47,8 @@ Concise notes for **Apprentice (`0 / 4`)** and **Practitioner (`0 / 8`)** labs �
 
 ### 12 - Password reset poisoning via middleware
 * **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 🟢 Lab 01 — Username enumeration via different responses
+- **Endpoint:** `POST /login`
+- **Flaw:** Distinct error message between non-existent username (`Invalid username`) and valid user (`Incorrect password`), enabling enumeration and brute-force.
+- **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Burp Intruder Sniper) → `302 Found`

@@ -47,3 +47,8 @@ Appunti essenziali dei laboratori **Apprentice (`0 / 4`)** e **Practitioner (`0 
 
 ### 12 - Avvelenamento del reset password tramite middleware
 * **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 🟢 Lab 01 — Enumerazione username tramite risposte diverse
+- **Endpoint:** `POST /login`
+- **Difetto:** Messaggio di errore distinto tra username inesistente (`Invalid username`) e utente valido (`Incorrect password`), permettendo enumeration e brute-force.
+- **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Burp Intruder Sniper) → `302 Found`
