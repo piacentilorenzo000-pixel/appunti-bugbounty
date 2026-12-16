@@ -28,6 +28,7 @@
 * 📘 **[Metodi (Verbi) HTTP e Funzioni](cheatsheets/metodi-http.md)** — Tabella completa di proprietà (*Safe*, *Idempotenza*), trucchi per Burp Repeater e header di override.
 * 📖 **[Glossario Tecnico: Web Security & Protocollo HTTP](cheatsheets/glossario-tecnico.md)** — Definizioni pratiche di *Endpoint*, *Framework*, *Stateless*, *Parameter-agnostic*, AuthN/AuthZ e controlli fragili.
 * 🧩 [Server-Side Parameter Pollution (SSPP) & Mappatura API](cheatsheets/server-side-parameter-pollution.md) — Tabella caratteri URL-encoded (`%26`, `%23`), flusso interno e playbook errori in Burp Repeater.
+* 🔑 [Authentication & Session: Enumerazione, 2FA, Cookie & Reset](cheatsheets/authentication-session.md) — Modalità Burp Intruder (*Sniper*, *Pitchfork*, *Grep - Match*) e vettori ad alta resa su login, sessioni e password reset.
 
 ---
 
@@ -87,3 +88,11 @@
 * [05 - Sfruttamento della server-side parameter pollution in un URL REST](api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md)
 
 > 📄 **Bilancio finale — Modulo Expert (API Testing)** Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei path RESTful, ma con estrema difficoltà: arrivare a combinare il path traversal (`../../`) per uscire da `v2` e rientrare nella vecchia `v1` scoperta tramite `openapi.json` ha richiesto parecchia fatica. Proprio per questo, nei prossimi giorni tornerò ad approfondire meglio a mente fresca la normalizzazione dei path e il routing interno tra versioni API.
+
+---
+
+### 🔑 Authentication & Session
+
+🟢 **Apprentice — In corso (`0 / 4`)** · 🟡 **Practitioner — Da iniziare (`0 / 8`)**
+
+* 📋 [Log rapido dei laboratori (Fast-Track)](authentication-session/README.md) — Appunti essenziali (`Endpoint -> Difetto -> Payload`) sui 12 lab Apprentice e Practitioner ad alta resa.
