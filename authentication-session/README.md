@@ -52,3 +52,8 @@ Appunti essenziali dei laboratori **Apprentice (`0 / 4`)** e **Practitioner (`0 
 - **Endpoint:** `POST /login`
 - **Difetto:** Messaggio di errore distinto tra username inesistente (`Invalid username`) e utente valido (`Incorrect password`), permettendo enumeration e brute-force.
 - **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Burp Intruder Sniper) → `302 Found`
+
+### 🟢 Lab 02 — Bypass semplice della 2FA
+- **Endpoint:** `GET /my-account` (dopo `POST /login` su `/login2`)
+- **Difetto:** La sessione risulta già autenticata dopo il primo fattore senza verificare il completamento dello step `/login2`.
+- **Payload:** Navigazione diretta a `GET /my-account?id=carlos` saltando `/login2` → `200 OK`
