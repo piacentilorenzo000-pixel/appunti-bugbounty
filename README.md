@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-20-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-21-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -20,7 +20,7 @@
 | 🔌 **API Testing** | Apprentice | ✅ Completato | `1 / 1` |
 | 🔌 **API Testing** | Practitioner | ✅ Completato | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completato | `1 / 1` |
-| 🔑 **Authentication & Session** | Apprentice | 🔄 In corso | `2 / 4` |
+| 🔑 **Authentication & Session** | Apprentice | 🔄 In corso | `3 / 4` |
 | 🔑 **Authentication & Session** | Practitioner | ⏳ Da iniziare | `0 / 8` |
 
 ---
@@ -95,7 +95,7 @@
 
 ### 🔑 Authentication & Session
 
-🟢 **Apprentice — In corso (`2 / 4`)**
+🟢 **Apprentice — In corso (`3 / 4`)**
 
 * [01 - Enumerazione username tramite risposte diverse](authentication-session/README.md#01---enumerazione-username-tramite-risposte-diverse)
 * [02 - Bypass semplice della 2FA](authentication-session/README.md#02---bypass-semplice-della-2fa)
