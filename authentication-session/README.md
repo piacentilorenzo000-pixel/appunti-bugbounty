@@ -6,8 +6,44 @@ Appunti essenziali dei laboratori **Apprentice (`0 / 4`)** e **Practitioner (`0 
 
 ---
 
-### 🟢 Apprentice (`0 / 4`)
-* **Lab 01 — Username enumeration via different responses:** *In corso...*
+## 🟢 Apprentice (`0 / 4`)
 
-### 🟡 Practitioner (`0 / 8`)
-* *Da iniziare dopo i 4 lab Apprentice.*
+### 01 - Enumerazione username tramite risposte diverse
+* **Endpoint:** `POST /login` -> **Difetto:** *In corso...* -> **Payload:** *...*
+
+### 02 - Bypass semplice della 2FA
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 03 - Logica difettosa nel reset della password
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 04 - Enumerazione username tramite risposte leggermente diverse
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+---
+
+## 🟡 Practitioner (`0 / 8`)
+
+### 05 - Enumerazione username tramite tempi di risposta
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 06 - Protezione brute-force difettosa: blocco IP
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 07 - Enumerazione username tramite blocco account
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 08 - Protezione brute-force difettosa: credenziali multiple per richiesta
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 09 - Logica difettosa nella 2FA
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 10 - Brute-force del cookie stay-logged-in
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 11 - Cracking offline della password
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+
+### 12 - Avvelenamento del reset password tramite middleware
+* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
