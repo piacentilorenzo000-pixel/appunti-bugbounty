@@ -20,6 +20,8 @@
 | 🔌 **API Testing** | Apprentice | ✅ Completed | `1 / 1` |
 | 🔌 **API Testing** | Practitioner | ✅ Completed | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completed | `1 / 1` |
+| 🔑 **Authentication & Session** | Apprentice | 🔄 In Progress | `0 / 4` |
+| 🔑 **Authentication & Session** | Practitioner | ⏳ Not Started | `0 / 8` |
 
 ---
 
