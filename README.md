@@ -20,8 +20,8 @@
 | 🔌 **API Testing** | Apprentice | ✅ Completato | `1 / 1` |
 | 🔌 **API Testing** | Practitioner | ✅ Completato | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completato | `1 / 1` |
-| 🔑 **Authentication & Session** | Apprentice | 🔄 In corso | `3 / 4` |
-| 🔑 **Authentication & Session** | Practitioner | ⏳ Da iniziare | `0 / 8` |
+| 🔑 **Authentication & Session** | Apprentice | ✅ Completato | `3 / 3` |
+| 🔑 **Authentication & Session** | Practitioner | ⏳ Da iniziare | `0 / 9` |
 
 ---
 
@@ -60,6 +60,7 @@
 
 #### 🟡 Practitioner — Completato (`4 / 4`)
 
+* [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/README.md#04---enumerazione-username-tramite-risposte-leggermente-diverse)
 - [10 - Il controllo d'accesso basato su URL può essere aggirato](access-control/10-url-based-access-control-can-be-circumvented.md)
 - [11 - Il controllo d'accesso basato sul metodo può essere aggirato](access-control/11-controllo-accesso-metodo.md)
 - [12 - Processo multi-step senza controllo d'accesso su uno step](access-control/12-multi-step-process-no-access-control-on-one-step.md)
@@ -100,9 +101,8 @@
 * [01 - Enumerazione username tramite risposte diverse](authentication-session/README.md#01---enumerazione-username-tramite-risposte-diverse)
 * [02 - Bypass semplice della 2FA](authentication-session/README.md#02---bypass-semplice-della-2fa)
 * [03 - Logica difettosa nel reset della password](authentication-session/README.md#03---logica-difettosa-nel-reset-della-password)
-* [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/README.md#04---enumerazione-username-tramite-risposte-leggermente-diverse)
 
-🟡 **Practitioner — Da iniziare (`0 / 8`)**
+🟡 **Practitioner — Da iniziare (`0 / 9`)**
 
 * [05 - Enumerazione username tramite tempi di risposta](authentication-session/README.md#05---enumerazione-username-tramite-tempi-di-risposta)
 * [06 - Protezione brute-force difettosa: blocco IP](authentication-session/README.md#06---protezione-brute-force-difettosa-blocco-ip)

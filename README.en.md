@@ -21,7 +21,7 @@
 | 🔌 **API Testing** | Practitioner | ✅ Completed | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completed | `1 / 1` |
 | 🔑 **Authentication & Session** | Apprentice | 🔄 In Progress | `3 / 4` |
-| 🔑 **Authentication & Session** | Practitioner | ⏳ Not Started | `0 / 8` |
+| 🔑 **Authentication & Session** | Practitioner | ⏳ Not Started | `0 / 9` |
 
 ---
 
@@ -60,6 +60,7 @@
 
 #### 🟡 Practitioner — Completed (`4 / 4`)
 
+* [04 - Username enumeration via subtly different responses](en/authentication-session/README.md#04---username-enumeration-via-subtly-different-responses)
 - [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
 - [11 - Method-based access control can be circumvented](en/access-control/11-method-based-access-control.md)
 - [12 - Multi-step process with no access control on one step](en/access-control/12-multi-step-process-no-access-control-on-one-step.md)
@@ -100,9 +101,8 @@
 * [01 - Username enumeration via different responses](en/authentication-session/README.md#01---username-enumeration-via-different-responses)
 * [02 - 2FA simple bypass](en/authentication-session/README.md#02---2fa-simple-bypass)
 * [03 - Password reset broken logic](en/authentication-session/README.md#03---password-reset-broken-logic)
-* [04 - Username enumeration via subtly different responses](en/authentication-session/README.md#04---username-enumeration-via-subtly-different-responses)
 
-🟡 **Practitioner — Not Started (`0 / 8`)**
+🟡 **Practitioner — Not Started (`0 / 9`)**
 
 * [05 - Username enumeration via response timing](en/authentication-session/README.md#05---username-enumeration-via-response-timing)
 * [06 - Broken brute-force protection, IP block](en/authentication-session/README.md#06---broken-brute-force-protection-ip-block)
