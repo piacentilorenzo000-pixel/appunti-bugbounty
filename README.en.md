@@ -95,6 +95,20 @@
 
 ### 🔑 Authentication & Session
 
-🟢 **Apprentice — In Progress (`0 / 4`)** · 🟡 **Practitioner — Not Started (`0 / 8`)**
+🟢 **Apprentice — In Progress (`0 / 4`)**
 
-* 📋 [Fast-Track Lab Log](en/authentication-session/README.md) — Concise notes (`Endpoint -> Flaw -> Payload`) for the 12 high-ROI Apprentice & Practitioner labs.
+* [01 - Username enumeration via different responses](en/authentication-session/README.md#01---username-enumeration-via-different-responses)
+* [02 - 2FA simple bypass](en/authentication-session/README.md#02---2fa-simple-bypass)
+* [03 - Password reset broken logic](en/authentication-session/README.md#03---password-reset-broken-logic)
+* [04 - Username enumeration via subtly different responses](en/authentication-session/README.md#04---username-enumeration-via-subtly-different-responses)
+
+🟡 **Practitioner — Not Started (`0 / 8`)**
+
+* [05 - Username enumeration via response timing](en/authentication-session/README.md#05---username-enumeration-via-response-timing)
+* [06 - Broken brute-force protection, IP block](en/authentication-session/README.md#06---broken-brute-force-protection-ip-block)
+* [07 - Username enumeration via account lock](en/authentication-session/README.md#07---username-enumeration-via-account-lock)
+* [08 - Broken brute-force protection, multiple credentials per request](en/authentication-session/README.md#08---broken-brute-force-protection-multiple-credentials-per-request)
+* [09 - 2FA broken logic](en/authentication-session/README.md#09---2fa-broken-logic)
+* [10 - Brute-forcing a stay-logged-in cookie](en/authentication-session/README.md#10---brute-forcing-a-stay-logged-in-cookie)
+* [11 - Offline password cracking](en/authentication-session/README.md#11---offline-password-cracking)
+* [12 - Password reset poisoning via middleware](en/authentication-session/README.md#12---password-reset-poisoning-via-middleware)

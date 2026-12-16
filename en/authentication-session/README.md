@@ -6,8 +6,44 @@ Concise notes for **Apprentice (`0 / 4`)** and **Practitioner (`0 / 8`)** labs �
 
 ---
 
-### 🟢 Apprentice (`0 / 4`)
-* **Lab 01 — Username enumeration via different responses:** *In progress...*
+## 🟢 Apprentice (`0 / 4`)
 
-### 🟡 Practitioner (`0 / 8`)
-* *Starts right after the 4 Apprentice labs.*
+### 01 - Username enumeration via different responses
+* **Endpoint:** `POST /login` -> **Flaw:** *In progress...* -> **Payload:** *...*
+
+### 02 - 2FA simple bypass
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 03 - Password reset broken logic
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 04 - Username enumeration via subtly different responses
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+---
+
+## 🟡 Practitioner (`0 / 8`)
+
+### 05 - Username enumeration via response timing
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 06 - Broken brute-force protection, IP block
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 07 - Username enumeration via account lock
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 08 - Broken brute-force protection, multiple credentials per request
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 09 - 2FA broken logic
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 10 - Brute-forcing a stay-logged-in cookie
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 11 - Offline password cracking
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+
+### 12 - Password reset poisoning via middleware
+* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
