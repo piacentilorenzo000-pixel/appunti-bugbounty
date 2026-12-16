@@ -20,7 +20,7 @@
 | 🔌 **API Testing** | Apprentice | ✅ Completed | `1 / 1` |
 | 🔌 **API Testing** | Practitioner | ✅ Completed | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completed | `1 / 1` |
-| 🔑 **Authentication & Session** | Apprentice | 🔄 In Progress | `3 / 4` |
+| 🔑 **Authentication & Session** | Apprentice | 🔄 In Progress | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏳ Not Started | `0 / 9` |
 
 ---
@@ -96,19 +96,18 @@
 
 ### 🔑 Authentication & Session
 
-🟢 **Apprentice — In Progress (`3 / 4`)**
+**🟢 Apprentice — Completed (`3 / 3`)**
+* [01 - Username enumeration via different responses](en/authentication-session/apprentice.md)
+* [02 - 2FA simple bypass](en/authentication-session/apprentice.md)
+* [03 - Password reset broken logic](en/authentication-session/apprentice.md)
 
-* [01 - Username enumeration via different responses](en/authentication-session/README.md#01---username-enumeration-via-different-responses)
-* [02 - 2FA simple bypass](en/authentication-session/README.md#02---2fa-simple-bypass)
-* [03 - Password reset broken logic](en/authentication-session/README.md#03---password-reset-broken-logic)
-
-🟡 **Practitioner — Not Started (`0 / 9`)**
-
-* [05 - Username enumeration via response timing](en/authentication-session/README.md#05---username-enumeration-via-response-timing)
-* [06 - Broken brute-force protection, IP block](en/authentication-session/README.md#06---broken-brute-force-protection-ip-block)
-* [07 - Username enumeration via account lock](en/authentication-session/README.md#07---username-enumeration-via-account-lock)
-* [08 - Broken brute-force protection, multiple credentials per request](en/authentication-session/README.md#08---broken-brute-force-protection-multiple-credentials-per-request)
-* [09 - 2FA broken logic](en/authentication-session/README.md#09---2fa-broken-logic)
-* [10 - Brute-forcing a stay-logged-in cookie](en/authentication-session/README.md#10---brute-forcing-a-stay-logged-in-cookie)
-* [11 - Offline password cracking](en/authentication-session/README.md#11---offline-password-cracking)
-* [12 - Password reset poisoning via middleware](en/authentication-session/README.md#12---password-reset-poisoning-via-middleware)
+**🟡 Practitioner — Pending (`0 / 9`)**
+* [04 - Username enumeration via subtly different responses](en/authentication-session/04-username-enumeration-subtly-different-responses.md)
+* [05 - Username enumeration via response timing](en/authentication-session/05-username-enumeration-response-timing.md)
+* [06 - Broken brute-force protection, IP block](en/authentication-session/06-broken-brute-force-ip-block.md)
+* [07 - Username enumeration via account lock](en/authentication-session/07-username-enumeration-account-lock.md)
+* [08 - Broken brute-force protection, multiple credentials per request](en/authentication-session/08-brute-force-multiple-credentials.md)
+* [09 - 2FA broken logic](en/authentication-session/09-2fa-broken-logic.md)
+* [10 - Brute-forcing a stay-logged-in cookie](en/authentication-session/10-brute-forcing-stay-logged-in-cookie.md)
+* [11 - Offline password cracking](en/authentication-session/11-offline-password-cracking.md)
+* [12 - Password reset poisoning via middleware](en/authentication-session/12-password-reset-poisoning-middleware.md)

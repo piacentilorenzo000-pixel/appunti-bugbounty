@@ -96,19 +96,18 @@
 
 ### 🔑 Authentication & Session
 
-🟢 **Apprentice — In corso (`3 / 4`)**
+**🟢 Apprentice — Completato (`3 / 3`)**
+* [01 - Enumerazione username tramite risposte diverse](authentication-session/apprentice.md)
+* [02 - Bypass semplice della 2FA](authentication-session/apprentice.md)
+* [03 - Logica difettosa nel reset della password](authentication-session/apprentice.md)
 
-* [01 - Enumerazione username tramite risposte diverse](authentication-session/README.md#01---enumerazione-username-tramite-risposte-diverse)
-* [02 - Bypass semplice della 2FA](authentication-session/README.md#02---bypass-semplice-della-2fa)
-* [03 - Logica difettosa nel reset della password](authentication-session/README.md#03---logica-difettosa-nel-reset-della-password)
-
-🟡 **Practitioner — Da iniziare (`0 / 9`)**
-
-* [05 - Enumerazione username tramite tempi di risposta](authentication-session/README.md#05---enumerazione-username-tramite-tempi-di-risposta)
-* [06 - Protezione brute-force difettosa: blocco IP](authentication-session/README.md#06---protezione-brute-force-difettosa-blocco-ip)
-* [07 - Enumerazione username tramite blocco account](authentication-session/README.md#07---enumerazione-username-tramite-blocco-account)
-* [08 - Protezione brute-force difettosa: credenziali multiple per richiesta](authentication-session/README.md#08---protezione-brute-force-difettosa-credenziali-multiple-per-richiesta)
-* [09 - Logica difettosa nella 2FA](authentication-session/README.md#09---logica-difettosa-nella-2fa)
-* [10 - Brute-force del cookie stay-logged-in](authentication-session/README.md#10---brute-force-del-cookie-stay-logged-in)
-* [11 - Cracking offline della password](authentication-session/README.md#11---cracking-offline-della-password)
-* [12 - Avvelenamento del reset password tramite middleware](authentication-session/README.md#12---avvelenamento-del-reset-password-tramite-middleware)
+**🟡 Practitioner — Da iniziare (`0 / 9`)**
+* [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/04-username-enumeration-subtly-different-responses.md)
+* [05 - Enumerazione username tramite tempi di risposta](authentication-session/05-username-enumeration-response-timing.md)
+* [06 - Protezione brute-force difettosa: blocco IP](authentication-session/06-broken-brute-force-ip-block.md)
+* [07 - Enumerazione username tramite blocco account](authentication-session/07-username-enumeration-account-lock.md)
+* [08 - Protezione brute-force difettosa: credenziali multiple per richiesta](authentication-session/08-brute-force-multiple-credentials.md)
+* [09 - Logica difettosa nella 2FA](authentication-session/09-2fa-broken-logic.md)
+* [10 - Brute-force del cookie stay-logged-in](authentication-session/10-brute-forcing-stay-logged-in-cookie.md)
+* [11 - Cracking offline della password](authentication-session/11-offline-password-cracking.md)
+* [12 - Avvelenamento del reset password tramite middleware](authentication-session/12-password-reset-poisoning-middleware.md)
