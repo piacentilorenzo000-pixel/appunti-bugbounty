@@ -52,3 +52,8 @@ Concise notes for **Apprentice (`0 / 4`)** and **Practitioner (`0 / 8`)** labs �
 - **Endpoint:** `POST /login`
 - **Flaw:** Distinct error message between non-existent username (`Invalid username`) and valid user (`Incorrect password`), enabling enumeration and brute-force.
 - **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Burp Intruder Sniper) → `302 Found`
+
+### 🟢 Lab 02 — 2FA simple bypass
+- **Endpoint:** `GET /my-account` (after `POST /login` on `/login2`)
+- **Flaw:** Session is already authenticated after the first factor without enforcing completion of the `/login2` step.
+- **Payload:** Direct navigation to `GET /my-account?id=carlos` skipping `/login2` → `200 OK`
