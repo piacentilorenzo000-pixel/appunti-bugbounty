@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-22-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-23-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -21,7 +21,7 @@
 | 🔌 **API Testing** | Practitioner | ✅ Completato | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completato | `1 / 1` |
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completato | `3 / 3` |
-| 🔑 **Authentication & Session** | Practitioner | 🔄 In corso | `1 / 9` |
+| 🔑 **Authentication & Session** | Practitioner | 🔄 In corso | `2 / 9` |
 
 ---
 
@@ -60,7 +60,6 @@
 
 #### 🟡 Practitioner — Completato (`4 / 4`)
 
-* [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/README.md#04---enumerazione-username-tramite-risposte-leggermente-diverse)
 - [10 - Il controllo d'accesso basato su URL può essere aggirato](access-control/10-url-based-access-control-can-be-circumvented.md)
 - [11 - Il controllo d'accesso basato sul metodo può essere aggirato](access-control/11-controllo-accesso-metodo.md)
 - [12 - Processo multi-step senza controllo d'accesso su uno step](access-control/12-multi-step-process-no-access-control-on-one-step.md)
@@ -101,7 +100,7 @@
 * [02 - Bypass semplice della 2FA](authentication-session/apprentice.md)
 * [03 - Logica difettosa nel reset della password](authentication-session/apprentice.md)
 
-**🟡 Practitioner — In corso (`1 / 9`)**
+**🟡 Practitioner — In corso (`2 / 9`)**
 * [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/04-username-enumeration-subtly-different-responses.md)
 * [05 - Enumerazione username tramite tempi di risposta](authentication-session/05-username-enumeration-response-timing.md)
 * [06 - Protezione brute-force difettosa: blocco IP](authentication-session/06-broken-brute-force-ip-block.md)
