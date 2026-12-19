@@ -1,4 +1,4 @@
-🇮🇹 **Italiano** · [🇬🇧 English Version](README.en.md)
+**Italiano** · [English](./README.en.md)
 
 # 🛡️ Appunti Bug Bounty & Web Security
 
