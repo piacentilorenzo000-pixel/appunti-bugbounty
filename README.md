@@ -105,7 +105,7 @@
 * [05 - Enumerazione username tramite tempi di risposta](authentication-session/05-username-enumeration-response-timing.md)
 * [06 - Protezione brute-force difettosa: blocco IP](authentication-session/06-broken-brute-force-ip-block.md)
 * [07 - Enumerazione username tramite blocco account](authentication-session/07-username-enumeration-account-lock.md)
-* [08 - Protezione brute-force difettosa: credenziali multiple per richiesta](authentication-session/08-brute-force-multiple-credentials.md)
+* [08 - Brute-force della password tramite cambio password](authentication-session/08-brute-force-multiple-credentials.md)
 * [09 - Logica difettosa nella 2FA](authentication-session/09-2fa-broken-logic.md)
 * [10 - Brute-force del cookie stay-logged-in](authentication-session/10-brute-forcing-stay-logged-in-cookie.md)
 * [11 - Cracking offline della password](authentication-session/11-offline-password-cracking.md)

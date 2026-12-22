@@ -34,7 +34,7 @@ Appunti essenziali dei laboratori **Apprentice (`3 / 3`)** e **Practitioner (`0 
 ### 07 - Enumerazione username tramite blocco account
 * **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
 
-### 08 - Protezione brute-force difettosa: credenziali multiple per richiesta
+### 08 - Brute-force della password tramite cambio password
 * **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
 
 ### 09 - Logica difettosa nella 2FA
