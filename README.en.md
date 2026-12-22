@@ -5,7 +5,7 @@
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-24-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-25-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
@@ -21,7 +21,7 @@
 | 🔌 **API Testing** | Practitioner | ✅ Completed | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completed | `1 / 1` |
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completed | `3 / 3` |
-| 🔑 **Authentication & Session** | Practitioner | 🔄 In Progress | `3 / 9` |
+| 🔑 **Authentication & Session** | Practitioner | 🔄 In Progress | `4 / 9` |
 
 ---
 
@@ -101,7 +101,7 @@
 * [02 - 2FA simple bypass](en/authentication-session/apprentice.md)
 * [03 - Password reset broken logic](en/authentication-session/apprentice.md)
 
-**🟡 Practitioner — In progress (`3 / 9`)**
+**🟡 Practitioner — In progress (`4 / 9`)**
 * [04 - Username enumeration via subtly different responses](en/authentication-session/04-username-enumeration-subtly-different-responses.md)
 * [05 - Username enumeration via response timing](en/authentication-session/05-username-enumeration-response-timing.md)
 * [06 - Broken brute-force protection, IP block](en/authentication-session/06-broken-brute-force-ip-block.md)
