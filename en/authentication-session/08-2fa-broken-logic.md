@@ -1,11 +1,11 @@
-# Lab 09 — 2FA broken logic
+# Lab 08 — 2FA broken logic
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
 ![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇮🇹 **[Versione Italiana](../../authentication-session/09-2fa-broken-logic.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
+> 🇮🇹 **[Versione Italiana](../../authentication-session/08-2fa-broken-logic.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
 
 | Field | Detail |
 | :--- | :--- |
