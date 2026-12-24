@@ -7,7 +7,7 @@
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
 ![Labs](https://img.shields.io/badge/Labs_Completed-26-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) ![Focus](https://img.shields.io/badge/Focus-Business%20Logic-8957e5?style=flat-square)
 
 ---
 
@@ -21,7 +21,9 @@
 | 🔌 **API Testing** | Practitioner | ✅ Completato | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completato | `1 / 1` |
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completato | `3 / 3` |
-| 🔑 **Authentication & Session** | Practitioner | 🔄 In corso | `5 / 9` |
+| 🔑 **Authentication & Session** | Practitioner | ⏸️ In pausa | `5 / 9` |
+| 🧠 **Business Logic** | Core | 🔄 In corso | `0 / —` |
+| **Totale** | **—** | **Attivo** | `26 lab` |
 
 ---
 
@@ -50,13 +52,17 @@
 - [08 - User ID controllato tramite parametro della richiesta in POST](access-control/08-user-id-controlled-by-request-parameter-in-post.md)
 - [09 - Insecure direct object references nelle trascrizioni delle chat](access-control/09-idor-chat-transcripts.md)
 
-> 📝 **Bilancio finale – Modulo Apprentice (Access Control)**
->
-> Ho completato tutti e 9 i laboratori di livello Apprentice. Nel complesso il percorso è filato liscio, con gli unici due veri rallentamenti nei **Lab 05** e **Lab 08**: in entrambi i casi la logica d'attacco era corretta fin da subito, ma sono rimasto bloccato per banali sviste di ortografia nei parametri e nei valori inseriti (ad esempio scrivere `admin` al posto di `administrator`).
->
-> Da questa prima fase porto a casa due lezioni concrete:
-> * **Precisione tecnica e linguaggio formale:** verificare sempre la sintassi esatta attesa dall'applicazione (nomi utente, parametri, percorsi) prima di fare ipotesi complesse o cambiare strategia su Burp Repeater.
-> * **Pensiero laterale:** non fermarsi all'interfaccia visibile, ma osservare i dettagli indiretti delle risposte del server — come numeri sequenziali negli URL dei file (`2.txt` che suggerisce l'esistenza di `1.txt`), redirect o campi precompilati nel codice sorgente.
+<details>
+<summary>📝 Bilancio finale – Modulo Apprentice (Access Control)</summary>
+
+
+Ho completato tutti e 9 i laboratori di livello Apprentice. Nel complesso il percorso è filato liscio, con gli unici due veri rallentamenti nei **Lab 05** e **Lab 08**: in entrambi i casi la logica d'attacco era corretta fin da subito, ma sono rimasto bloccato per banali sviste di ortografia nei parametri e nei valori inseriti (ad esempio scrivere `admin` al posto di `administrator`).
+
+Da questa prima fase porto a casa due lezioni concrete:
+* **Precisione tecnica e linguaggio formale:** verificare sempre la sintassi esatta attesa dall'applicazione (nomi utente, parametri, percorsi) prima di fare ipotesi complesse o cambiare strategia su Burp Repeater.
+* **Pensiero laterale:** non fermarsi all'interfaccia visibile, ma osservare i dettagli indiretti delle risposte del server — come numeri sequenziali negli URL dei file (`2.txt` che suggerisce l'esistenza di `1.txt`), redirect o campi precompilati nel codice sorgente.
+
+</details>
 
 #### 🟡 Practitioner — Completato (`4 / 4`)
 
@@ -65,9 +71,13 @@
 - [12 - Processo multi-step senza controllo d'accesso su uno step](access-control/12-multi-step-process-no-access-control-on-one-step.md)
 - [13 - Controllo d'accesso basato sul Referer](access-control/13-referer-based-access-control.md)
 
-> 📝 **Bilancio finale — Modulo Practitioner (Access Control)**
-> Ho completato anche i laboratori di livello Practitioner chiudendo il cerchio su Access Control.
-> In questi lab ho imparato a sfruttare e capire meglio i termini tecnici dell'Access Control e sono riuscito a sviluppare l'abilità di risolvere automaticamente i problemi più semplici e già visti e abusarne, lasciandomi così tempo extra per approfondire meglio i meccanismi sottostanti.
+<details>
+<summary>📝 Bilancio finale — Modulo Practitioner (Access Control)</summary>
+
+Ho completato anche i laboratori di livello Practitioner chiudendo il cerchio su Access Control.
+In questi lab ho imparato a sfruttare e capire meglio i termini tecnici dell'Access Control e sono riuscito a sviluppare l'abilità di risolvere automaticamente i problemi più semplici e già visti e abusarne, lasciandomi così tempo extra per approfondire meglio i meccanismi sottostanti.
+
+</details>
 
 ---
 
@@ -83,13 +93,23 @@
 * [03 - Individuazione e sfruttamento di un endpoint API inutilizzato](api-testing/03-finding-and-exploiting-unused-api-endpoint.md)
 * [04 - Sfruttamento di una vulnerabilità di mass assignment](api-testing/04-exploiting-a-mass-assignment-vulnerability.md)
 
-> 📄 **Bilancio finale — Modulo Practitioner (API Testing)** Ho completato tutti e 3 i laboratori Practitioner (SSPP nella query string, method switching su endpoint inutilizzati e Mass Assignment nel checkout), consolidando la lettura delle risposte API e la precisione nella costruzione dei payload JSON in Burp Repeater.
+<details>
+<summary>📄 Bilancio finale — Modulo Practitioner (API Testing)</summary>
+
+Ho completato tutti e 3 i laboratori Practitioner (SSPP nella query string, method switching su endpoint inutilizzati e Mass Assignment nel checkout), consolidando la lettura delle risposte API e la precisione nella costruzione dei payload JSON in Burp Repeater.
+
+</details>
 
 #### 🔴 Expert — Completato (`1 / 1`)
 
 * [05 - Sfruttamento della server-side parameter pollution in un URL REST](api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md)
 
-> 📄 **Bilancio finale — Modulo Expert (API Testing)** Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei path RESTful, ma con estrema difficoltà: arrivare a combinare il path traversal (`../../`) per uscire da `v2` e rientrare nella vecchia `v1` scoperta tramite `openapi.json` ha richiesto parecchia fatica. Proprio per questo, nei prossimi giorni tornerò ad approfondire meglio a mente fresca la normalizzazione dei path e il routing interno tra versioni API.
+<details>
+<summary>📄 Bilancio finale — Modulo Expert (API Testing)</summary>
+
+Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei path RESTful, ma con estrema difficoltà: arrivare a combinare il path traversal (`../../`) per uscire da `v2` e rientrare nella vecchia `v1` scoperta tramite `openapi.json` ha richiesto parecchia fatica. Proprio per questo, nei prossimi giorni tornerò ad approfondire meglio a mente fresca la normalizzazione dei path e il routing interno tra versioni API.
+
+</details>
 
 ---
 
@@ -100,13 +120,21 @@
 * [02 - Bypass semplice della 2FA](authentication-session/apprentice.md)
 * [03 - Logica difettosa nel reset della password](authentication-session/apprentice.md)
 
-**🟡 Practitioner — In corso (`5 / 9`)**
-* [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/04-username-enumeration-subtly-different-responses.md)
-* [05 - Enumerazione username tramite tempi di risposta](authentication-session/05-username-enumeration-response-timing.md)
-* [06 - Protezione brute-force difettosa: blocco IP](authentication-session/06-broken-brute-force-ip-block.md)
-* [07 - Enumerazione username tramite blocco account](authentication-session/07-username-enumeration-account-lock.md)
-* [08 - Logica difettosa nella 2FA](authentication-session/08-2fa-broken-logic.md)
-* [09 - Brute-force del cookie stay-logged-in](authentication-session/09-brute-forcing-stay-logged-in-cookie.md)
-* [10 - Cracking offline della password](authentication-session/10-offline-password-cracking.md)
-* [11 - Avvelenamento del reset password tramite middleware](authentication-session/11-password-reset-poisoning-middleware.md)
-* [12 - Brute-force della password tramite cambio password](authentication-session/12-brute-force-multiple-credentials.md)
+**⏸️ Practitioner — In pausa (`5 / 9`)**
+* ✅ [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/04-username-enumeration-subtly-different-responses.md)
+* ✅ [05 - Enumerazione username tramite tempi di risposta](authentication-session/05-username-enumeration-response-timing.md)
+* ✅ [06 - Protezione brute-force difettosa: blocco IP](authentication-session/06-broken-brute-force-ip-block.md)
+* ✅ [07 - Enumerazione username tramite blocco account](authentication-session/07-username-enumeration-account-lock.md)
+* ✅ [08 - Logica difettosa nella 2FA](authentication-session/08-2fa-broken-logic.md)
+* ⏸️ [09 - Brute-force del cookie stay-logged-in](authentication-session/09-brute-forcing-stay-logged-in-cookie.md)
+* ⏸️ [10 - Cracking offline della password](authentication-session/10-offline-password-cracking.md)
+* ⏸️ [11 - Avvelenamento del reset password tramite middleware](authentication-session/11-password-reset-poisoning-middleware.md)
+* ⏸️ [12 - Brute-force della password tramite cambio password](authentication-session/12-brute-force-multiple-credentials.md)
+
+> ⏸️ **In pausa:** focus su **Business Logic**; Lab `09–12` fermi.
+
+---
+
+### 🧠 Business Logic
+
+- [Indice e checklist Business Logic](business-logic/README.md) — `0 / —` (ordine da allineare a PortSwigger)

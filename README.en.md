@@ -7,7 +7,7 @@
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
 ![Labs](https://img.shields.io/badge/Labs_Completed-26-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) ![Focus](https://img.shields.io/badge/Focus-Business%20Logic-8957e5?style=flat-square)
 
 ---
 
@@ -21,7 +21,9 @@
 | 🔌 **API Testing** | Practitioner | ✅ Completed | `3 / 3` |
 | 🔌 **API Testing** | Expert | ✅ Completed | `1 / 1` |
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completed | `3 / 3` |
-| 🔑 **Authentication & Session** | Practitioner | 🔄 In Progress | `5 / 9` |
+| 🔑 **Authentication & Session** | Practitioner | ⏸️ In Progress | `5 / 9` |
+| 🧠 **Business Logic** | Core | 🔄 In progress | `0 / —` |
+| **Total** | **—** | **Active** | `26 labs` |
 
 ---
 
@@ -66,9 +68,13 @@
 - [12 - Multi-step process with no access control on one step](en/access-control/12-multi-step-process-no-access-control-on-one-step.md)
 - [13 - Referer-based access control](en/access-control/13-referer-based-access-control.md)
 
-> 📝 **Final summary — Practitioner Module (Access Control)**
-> I also wrapped up the Practitioner labs to round out the Access Control module.
-> Through these labs, I learned to better understand and leverage Access Control technical terminology and developed the ability to automatically spot, solve, and abuse simpler, recurring patterns—giving me bonus time to dig deeper into how things work under the hood.
+<details>
+<summary>📝 Final summary — Practitioner Module (Access Control)</summary>
+
+I also wrapped up the Practitioner labs to round out the Access Control module.
+Through these labs, I learned to better understand and leverage Access Control technical terminology and developed the ability to automatically spot, solve, and abuse simpler, recurring patterns—giving me bonus time to dig deeper into how things work under the hood.
+
+</details>
 
 ---
 
@@ -101,13 +107,21 @@
 * [02 - 2FA simple bypass](en/authentication-session/apprentice.md)
 * [03 - Password reset broken logic](en/authentication-session/apprentice.md)
 
-**🟡 Practitioner — In progress (`5 / 9`)**
-* [04 - Username enumeration via subtly different responses](en/authentication-session/04-username-enumeration-subtly-different-responses.md)
-* [05 - Username enumeration via response timing](en/authentication-session/05-username-enumeration-response-timing.md)
-* [06 - Broken brute-force protection, IP block](en/authentication-session/06-broken-brute-force-ip-block.md)
-* [07 - Username enumeration via account lock](en/authentication-session/07-username-enumeration-account-lock.md)
-* [08 - 2FA broken logic](en/authentication-session/08-2fa-broken-logic.md)
-* [09 - Brute-forcing a stay-logged-in cookie](en/authentication-session/09-brute-forcing-stay-logged-in-cookie.md)
-* [10 - Offline password cracking](en/authentication-session/10-offline-password-cracking.md)
-* [11 - Password reset poisoning via middleware](en/authentication-session/11-password-reset-poisoning-middleware.md)
-* [12 - Broken brute-force protection, multiple credentials per request](en/authentication-session/12-brute-force-multiple-credentials.md)
+**⏸️ Practitioner — Paused (`5 / 9`)**
+* ✅ [04 - Username enumeration via subtly different responses](en/authentication-session/04-username-enumeration-subtly-different-responses.md)
+* ✅ [05 - Username enumeration via response timing](en/authentication-session/05-username-enumeration-response-timing.md)
+* ✅ [06 - Broken brute-force protection, IP block](en/authentication-session/06-broken-brute-force-ip-block.md)
+* ✅ [07 - Username enumeration via account lock](en/authentication-session/07-username-enumeration-account-lock.md)
+* ✅ [08 - 2FA broken logic](en/authentication-session/08-2fa-broken-logic.md)
+* ⏸️ [09 - Brute-forcing a stay-logged-in cookie](en/authentication-session/09-brute-forcing-stay-logged-in-cookie.md)
+* ⏸️ [10 - Offline password cracking](en/authentication-session/10-offline-password-cracking.md)
+* ⏸️ [11 - Password reset poisoning via middleware](en/authentication-session/11-password-reset-poisoning-middleware.md)
+* ⏸️ [12 - Broken brute-force protection, multiple credentials per request](en/authentication-session/12-brute-force-multiple-credentials.md)
+
+> ⏸️ **Paused:** focus on **Business Logic**; Labs `09–12` on hold.
+
+---
+
+### 🧠 Business Logic
+
+- [Business Logic index & checklist](en/business-logic/README.md) — `0 / —` (order to align with PortSwigger)
