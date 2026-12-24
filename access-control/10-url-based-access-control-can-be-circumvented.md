@@ -1,30 +1,59 @@
-# Lab 10: URL-based access control can be circumvented
+# Lab 10 — Controllo d'accesso basato su URL aggirabile
 
-## Informazioni Generali
+![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-* **Categoria:** Access Control
-* **Livello:** Practitioner
-* **Obiettivo:** Aggirare il controllo d'accesso basato sull'URL configurato sul front-end per accedere al pannello amministrativo ed eliminare l'utente `carlos`.
-* **Tempo di risoluzione:** ~6/8 minuti (dopo lo studio iniziale della teoria e della sintassi degli header).
+> 🇬🇧 [English Version](../en/access-control/10-url-based-access-control-can-be-circumvented.md) · 📖 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](../README.md)
 
-## Analisi e Svolgimento
+| Campo | Dettaglio |
+| :--- | :--- |
+| **Stato** | Completato |
+| **Livello** | Practitioner |
+| **Tempo effettivo** | **6–8 min** (dopo studio teoria front/back-end) |
+| **Note sessione** | Primo Practitioner: attenzione a query string fuori header |
+| **Strumento** | Burp Suite (Repeater) |
+| **Classe** | URL-Based Access Control Bypass (CWE-284, CWE-436) |
 
-1. **Analisi del comportamento Front-End:** Tentando di accedere direttamente a `/admin`, la richiesta viene bloccata dal livello front-end/proxy.
-2. **Test degli header di override in Burp Repeater:** Inviando una richiesta `GET / HTTP/2` in **Burp Repeater** e aggiungendo l'header `X-Original-URL: /admin`, il front-end lascia passare la richiesta (poiché vede `/` sulla prima riga), mentre il back-end onora l'header e restituisce il codice HTML del pannello amministrativo.
-3. **Individuazione dell'endpoint di eliminazione:** Dalla risposta HTML del pannello admin è emerso il percorso per l'eliminazione degli utenti: `/admin/delete?username=carlos`.
-4. **Sfruttamento e separazione tra percorso e query string:** Per eseguire l'azione finale ho mantenuto i parametri della query string nella prima riga della richiesta HTTP (`GET /?username=carlos HTTP/2`) e inserito il solo percorso nell'header (`X-Original-URL: /admin/delete`), completando così il laboratorio.
+## Sintesi
 
-## Note Personali e Retrospettiva
+Il front-end bloccava `/admin` leggendo la request line, ma il back-end
+onorava l'header `X-Original-URL`. Inviando `GET /?username=carlos` con
+`X-Original-URL: /admin/delete` in Repeater ho eliminato `carlos`.
 
-* **Studio iniziale e sintassi:** Essendo il primo laboratorio di livello *Practitioner*, mi sono preso del tempo per leggere e prendere mano con i concetti nuovi (architettura a due livelli front-end/back-end) e con la sintassi corretta degli header HTTP in Burp Repeater (evitando virgolette o testo HTML residuo).
-* **Regola chiave da ricordare sulle query string:** I parametri della query string (es. `?username=carlos`) vanno sempre inseriti nella **prima riga della richiesta HTTP** (`GET /?username=carlos HTTP/2`), lasciando dentro l'header `X-Original-URL` esclusivamente il percorso (`path`).
-* **Esecuzione rapida:** Una volta assimilata la parte tecnica e sintattica delle aggiunte in Repeater, ho risolto il laboratorio in circa **6/8 minuti** semplicemente impostando `X-Original-URL: /admin/delete`.
+## Meccanismo e Attacco
 
-## Causa della Vulnerabilità
+- **Osservazione:** accesso diretto a `/admin` negato dal proxy, mentre
+  `GET /` con `X-Original-URL: /admin` restituiva l'HTML del pannello
+  admin e rivelava `/admin/delete?username=carlos`.
+- **Setup:** separare il percorso dalla query string: parametri nella
+  request line e solo path nell'header `X-Original-URL`.
 
-Il controllo degli accessi è implementato esclusivamente a livello di front-end/reverse proxy analizzando il percorso della *request line*, mentre l'applicazione back-end accetta e processa ciecamente l'header `X-Original-URL` proveniente da fonti esterne non fidate per sovrascrivere il routing interno.
+~~~text
+# 1. Verifica bypass lettura pannello admin
+GET / HTTP/2
+X-Original-URL: /admin                 -> HTML pannello admin
 
-## Remediation
+# 2. Azione finale (query string su request line)
+GET /?username=carlos HTTP/2
+X-Original-URL: /admin/delete          -> eliminazione carlos
+~~~
 
-* **Controlli d'accesso lato back-end:** Applicare sempre le verifiche di autorizzazione direttamente sul server applicativo (back-end), senza delegarle esclusivamente al proxy o WAF front-end.
-* **Filtraggio degli header interni:** Configurare il reverse proxy affinché rimova o sovrascriva eventuali header di instradamento interno (`X-Original-URL`, `X-Rewrite-URL`, ecc.) inviati direttamente dai client esterni.
+- **Nota:** pulire gli header in Repeater (no virgolette o HTML residuo)
+  e non mettere mai `?username=...` dentro `X-Original-URL`.
+
+## Root Cause & Fix
+
+- **Causa:** controllo accessi delegato solo al proxy/front-end sulla
+  request line, mentre il back-end accettava `X-Original-URL` da client
+  non fidati per riscrivere il routing interno.
+- **Fix:** applicare sempre l'AuthZ sul server applicativo (back-end) e
+  far rimuovere/sovrascrivere dal reverse proxy header di routing
+  interno come `X-Original-URL` e `X-Rewrite-URL`.
+
+## Riflesso su SaaS B2B
+
+Nei SaaS dietro gateway/reverse proxy, discrepanze di routing e header
+di override (`X-Original-URL`, `X-Rewrite-URL`) aprono bypass di WAF e
+pannelli interni ogni volta che la policy vive solo sul layer edge.

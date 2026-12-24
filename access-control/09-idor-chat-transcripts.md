@@ -1,43 +1,58 @@
-# Lab 09: Insecure Direct Object References (IDOR) in Chat Transcripts
+# Lab 09 — IDOR nelle trascrizioni delle chat
 
-## Informazioni Generali
-* **Categoria:** Access Control
-* **Livello:** Apprentice
-* **Obiettivo:** Recuperare la password dell'utente `carlos` leggendo le trascrizioni delle chat salvate sul server e accedere al suo account.
+![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
----
+> 🇬🇧 [English Version](../en/access-control/09-idor-chat-transcripts.md) · 📖 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](../README.md)
 
-## Analisi e Svolgimento
+| Campo | Dettaglio |
+| :--- | :--- |
+| **Stato** | Completato |
+| **Livello** | Apprentice |
+| **Tempo effettivo** | N/D (rapido; notato subito `2.txt`) |
+| **Note sessione** | Prima chat numerata `2.txt` -> verificato subito `1.txt` |
+| **Strumento** | Burp Suite (Proxy, Repeater) |
+| **Classe** | Insecure Direct Object Reference / IDOR (CWE-639, CWE-284) |
 
-1. **Esplorazione della funzionalità Live Chat:**
-   Accedendo alla sezione *Live chat* dell'applicazione e avviando una conversazione, ho notato la presenza del pulsante **View transcript**, che permette di scaricare lo storico dei messaggi sotto forma di file di testo.
+## Sintesi
 
-2. **Intercettazione del traffico in Burp Suite:**
-   Cliccando su *View transcript*, il browser effettua una richiesta HTTP `GET` verso un URL statico strutturato con un indice numerico incrementale:
-   ```http
-   GET /download-transcript/2.txt HTTP/2
-   Host: <lab-id>.web-security-academy.net
-   ```
+La Live Chat serviva i file di trascrizione tramite URL statici
+incrementali (`/download-transcript/<id>.txt`) senza controlli di
+proprietà. Sostituendo `2.txt` con `1.txt` ho letto la password di
+`carlos` in chiaro e fatto login nel suo account.
 
-3. **Osservazione chiave (Nota personale):**
-   È stato estremamente semplice individuare il vettore d'attacco: nonostante fosse la prima volta che scrivevo in chat, il file di log scaricato partiva già dal numero `2.txt`. Questo faceva intuire subito che esistesse almeno un file precedente (`1.txt`) generato prima della mia sessione e salvato nella stessa directory pubblica.
+## Meccanismo e Attacco
 
-4. **Sfruttamento (IDOR) su Repeater:**
-   Ho inviato la richiesta a **Burp Repeater** e ho modificato manualmente il percorso dell'URL sostituendo `2.txt` con `1.txt`:
-   ```http
-   GET /download-transcript/1.txt HTTP/2
-   ```
-   Il server non effettua alcun controllo di autorizzazione sull'identità del richiedente (né verifica il cookie di sessione rispetto al proprietario della chat), restituendo subito `200 OK` con il contenuto completo del file `1.txt`.
+- **Osservazione:** alla prima sessione di chat il pulsante *View
+  transcript* scaricava `2.txt`, suggerendo l'esistenza di `1.txt`
+  nella stessa directory pubblica.
+- **Setup:** richiesta inviata a Burp Repeater e sostituzione manuale
+  di `2.txt` con `1.txt` senza cambiare cookie o sessione.
 
-5. **Recupero credenziali e accesso:**
-   All'interno del transcript `1.txt`, un utente (Carlos) aveva condiviso in chiaro la propria password durante una precedente conversazione con il supporto. Usando le credenziali recuperate nella pagina `/login`, ho effettuato l'accesso come `carlos` completando il laboratorio.
+~~~text
+# Baseline (*View transcript* nella prima chat)
+GET /download-transcript/2.txt HTTP/2
+Host: <lab-id>.web-security-academy.net
 
----
+# Test IDOR in Repeater
+GET /download-transcript/1.txt HTTP/2  -> 200 OK (password carlos)
+~~~
 
-## Causa della Vulnerabilità
-L'applicazione espone file sensibili tramite URL statici sequenziali e prevedibili (`/download-transcript/<id>.txt`) senza verificare che l'utente autenticato abbia effettivamente i permessi per accedere a quella specifica risorsa (**Insecure Direct Object Reference - IDOR**).
+- **Nota:** il server serviva il file senza verificare né il cookie di
+  sessione né la titolarità della conversazione.
 
-## Remediation
-* **Controllo degli accessi lato server:** Verificare sempre che l'utente richiedente sia il legittimo proprietario del transcript prima di servire il file.
-* **Identificativi non prevedibili:** Evitare nomi file incrementali (`1.txt`, `2.txt`, ecc.) utilizzando invece identificativi casuali ad alta entropia (es. UUIDv4).
-* **Archiviazione protetta:** Non salvare file contenenti dati sensibili o conversazioni private in directory web statiche direttamente accessibili tramite URL.
+## Root Cause & Fix
+
+- **Causa:** esposizione di file sensibili tramite URL statici
+  sequenziali (`/download-transcript/<id>.txt`) privi di AuthZ.
+- **Fix:** verificare lato server il proprietario del transcript,
+  usare identificativi casuali ad alta entropia (es. UUIDv4) e non
+  salvare file sensibili in directory web statiche pubbliche.
+
+## Riflesso su SaaS B2B
+
+Export CSV, ricevute PDF, allegati ticket e log di chat support nei
+SaaS B2B spesso finiscono dietro path sequenziali o bucket statici:
+provare sempre `id - 1` o l'export di un secondo account di prova.
