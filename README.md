@@ -44,15 +44,15 @@
 
 #### 🟢 Apprentice — Completato (`9 / 9`)
 
-- [01 - Funzionalità admin non protetta](access-control/01-unprotected-admin.md)
-- [02 - Funzionalità admin non protetta con URL imprevedibile](access-control/02-unpredictable-admin-url.md)
-- [03 - Ruolo utente controllato tramite parametro della richiesta](access-control/03-user-role-request-parameter.md)
-- [04 - Il ruolo utente può essere modificato nel profilo utente](access-control/04-user-role-can-be-modified-in-user-profile.md)
-- [05 - User ID controllato tramite parametro della richiesta](access-control/05-user-id-controlled-by-request-parameter.md)
-- [06 - User ID controllato tramite parametro della richiesta, con ID utente imprevedibili](access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md)
-- [07 - User ID controllato tramite parametro della richiesta con data leakage nel redirect](access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md)
-- [08 - User ID controllato tramite parametro della richiesta in POST](access-control/08-user-id-controlled-by-request-parameter-in-post.md)
-- [09 - Insecure direct object references nelle trascrizioni delle chat](access-control/09-idor-chat-transcripts.md)
+- ✅ [01 - Funzionalità admin non protetta](access-control/01-unprotected-admin.md)
+- ✅ [02 - Funzionalità admin non protetta con URL imprevedibile](access-control/02-unpredictable-admin-url.md)
+- ✅ [03 - Ruolo utente controllato tramite parametro della richiesta](access-control/03-user-role-request-parameter.md)
+- ✅ [04 - Il ruolo utente può essere modificato nel profilo utente](access-control/04-user-role-can-be-modified-in-user-profile.md)
+- ✅ [05 - User ID controllato tramite parametro della richiesta](access-control/05-user-id-controlled-by-request-parameter.md)
+- ✅ [06 - User ID controllato tramite parametro della richiesta, con ID utente imprevedibili](access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md)
+- ✅ [07 - User ID controllato tramite parametro della richiesta con data leakage nel redirect](access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md)
+- ✅ [08 - User ID controllato tramite parametro della richiesta in POST](access-control/08-user-id-controlled-by-request-parameter-in-post.md)
+- ✅ [09 - Insecure direct object references nelle trascrizioni delle chat](access-control/09-idor-chat-transcripts.md)
 
 <details>
 <summary>📝 Bilancio finale – Modulo Apprentice (Access Control)</summary>
@@ -68,10 +68,10 @@ Da questa prima fase porto a casa due lezioni concrete:
 
 #### 🟡 Practitioner — Completato (`4 / 4`)
 
-- [10 - Il controllo d'accesso basato su URL può essere aggirato](access-control/10-url-based-access-control-can-be-circumvented.md)
-- [11 - Il controllo d'accesso basato sul metodo può essere aggirato](access-control/11-controllo-accesso-metodo.md)
-- [12 - Processo multi-step senza controllo d'accesso su uno step](access-control/12-multi-step-process-no-access-control-on-one-step.md)
-- [13 - Controllo d'accesso basato sul Referer](access-control/13-referer-based-access-control.md)
+- ✅ [10 - Il controllo d'accesso basato su URL può essere aggirato](access-control/10-url-based-access-control-can-be-circumvented.md)
+- ✅ [11 - Il controllo d'accesso basato sul metodo può essere aggirato](access-control/11-controllo-accesso-metodo.md)
+- ✅ [12 - Processo multi-step senza controllo d'accesso su uno step](access-control/12-multi-step-process-no-access-control-on-one-step.md)
+- ✅ [13 - Controllo d'accesso basato sul Referer](access-control/13-referer-based-access-control.md)
 
 <details>
 <summary>📝 Bilancio finale — Modulo Practitioner (Access Control)</summary>
@@ -87,13 +87,13 @@ In questi lab ho imparato a sfruttare e capire meglio i termini tecnici dell'Acc
 
 #### 🟢 Apprentice — Completato (`1 / 1`)
 
-* [01 - Sfruttamento di un endpoint API tramite la documentazione](api-testing/01-exploiting-api-endpoint-using-documentation.md)
+* ✅ [01 - Sfruttamento di un endpoint API tramite la documentazione](api-testing/01-exploiting-api-endpoint-using-documentation.md)
 
 #### 🟡 Practitioner — Completato (`3 / 3`)
 
-* [02 - Server-Side Parameter Pollution nella query string](api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
-* [03 - Individuazione e sfruttamento di un endpoint API inutilizzato](api-testing/03-finding-and-exploiting-unused-api-endpoint.md)
-* [04 - Sfruttamento di una vulnerabilità di mass assignment](api-testing/04-exploiting-a-mass-assignment-vulnerability.md)
+* ✅ [02 - Server-Side Parameter Pollution nella query string](api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
+* ✅ [03 - Individuazione e sfruttamento di un endpoint API inutilizzato](api-testing/03-finding-and-exploiting-unused-api-endpoint.md)
+* ✅ [04 - Sfruttamento di una vulnerabilità di mass assignment](api-testing/04-exploiting-a-mass-assignment-vulnerability.md)
 
 <details>
 <summary>📄 Bilancio finale — Modulo Practitioner (API Testing)</summary>
@@ -104,7 +104,7 @@ Ho completato tutti e 3 i laboratori Practitioner (SSPP nella query string, meth
 
 #### 🔴 Expert — Completato (`1 / 1`)
 
-* [05 - Sfruttamento della server-side parameter pollution in un URL REST](api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md)
+* ✅ [05 - Sfruttamento della server-side parameter pollution in un URL REST](api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md)
 
 <details>
 <summary>📄 Bilancio finale — Modulo Expert (API Testing)</summary>
@@ -118,9 +118,9 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 ### 🔑 Authentication & Session
 
 **🟢 Apprentice — Completato (`3 / 3`)**
-* [01 - Enumerazione username tramite risposte diverse](authentication-session/01-username-enumeration-different-responses.md)
-* [02 - Bypass semplice della 2FA](authentication-session/02-2fa-simple-bypass.md)
-* [03 - Logica difettosa nel reset della password](authentication-session/03-password-reset-broken-logic.md)
+* ✅ [01 - Enumerazione username tramite risposte diverse](authentication-session/01-username-enumeration-different-responses.md)
+* ✅ [02 - Bypass semplice della 2FA](authentication-session/02-2fa-simple-bypass.md)
+* ✅ [03 - Logica difettosa nel reset della password](authentication-session/03-password-reset-broken-logic.md)
 
 **⏸️ Practitioner — In pausa (`5 / 9`)**
 * ✅ [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/04-username-enumeration-subtly-different-responses.md)
