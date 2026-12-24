@@ -22,10 +22,10 @@
 | 🔌 **API Testing** | Expert | ✅ Completato | `1 / 1` |
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completato | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏸️ In pausa | `5 / 9` |
-| 🧠 **Business Logic** | Apprentice | 🔄 In corso | `3 / 4` |
+| 🧠 **Business Logic** | Apprentice | ✅ Completato | `4 / 4` |
 | 🧠 **Business Logic** | Practitioner | ⏳ Da fare | `0 / 7` |
 | 🧠 **Business Logic** | Expert | ⏳ Da fare | `0 / 1` |
-| **Totale** | **—** | **Attivo** | `29 lab` |
+| **Totale** | **—** | **Attivo** | `30 lab` |
 
 ---
 
@@ -139,7 +139,8 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 
 ### 🧠 Business Logic
 
-- [Indice e checklist Business Logic](business-logic/README.md) — `3 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
+- [Indice e checklist Business Logic](business-logic/README.md) — `4 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
 - ✅ [01 - Eccessiva fiducia nei controlli lato client](business-logic/01-excessive-trust-in-client-side-controls.md)
 - ✅ [02 - Vulnerabilità di logica di alto livello](business-logic/02-high-level-logic-vulnerability.md)
 - ✅ [03 - Controlli di sicurezza incoerenti](business-logic/03-inconsistent-security-controls.md)
+- ✅ [04 - Applicazione difettosa delle regole di business](business-logic/04-flawed-enforcement-of-business-rules.md)
