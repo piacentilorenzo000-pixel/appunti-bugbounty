@@ -139,9 +139,15 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 
 ### 🧠 Business Logic
 
-- [Indice e checklist Business Logic](business-logic/README.md) — `5 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
+🟢 **Apprentice — Completato (`4 / 4`)**
+
 - ✅ [01 - Eccessiva fiducia nei controlli lato client](business-logic/01-excessive-trust-in-client-side-controls.md)
 - ✅ [02 - Vulnerabilità di logica di alto livello](business-logic/02-high-level-logic-vulnerability.md)
 - ✅ [03 - Controlli di sicurezza incoerenti](business-logic/03-inconsistent-security-controls.md)
 - ✅ [04 - Applicazione difettosa delle regole di business](business-logic/04-flawed-enforcement-of-business-rules.md)
+
+🟡 **Practitioner — In corso (`1 / 7`)**
+
 - ✅ [05 - Vulnerabilità di logica di basso livello](business-logic/05-low-level-logic-flaw.md)
+
+📖 [Indice e checklist Business Logic](business-logic/README.md) — `5 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
