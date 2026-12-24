@@ -22,7 +22,9 @@
 | 🔌 **API Testing** | Expert | ✅ Completato | `1 / 1` |
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completato | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏸️ In pausa | `5 / 9` |
-| 🧠 **Business Logic** | Core | 🔄 In corso | `0 / —` |
+| 🧠 **Business Logic** | Apprentice | 🔄 In corso | `0 / 4` |
+| 🧠 **Business Logic** | Practitioner | ⏳ Da fare | `0 / 7` |
+| 🧠 **Business Logic** | Expert | ⏳ Da fare | `0 / 1` |
 | **Totale** | **—** | **Attivo** | `26 lab` |
 
 ---
@@ -137,4 +139,4 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 
 ### 🧠 Business Logic
 
-- [Indice e checklist Business Logic](business-logic/README.md) — `0 / —` (ordine da allineare a PortSwigger)
+- [Indice e checklist Business Logic](business-logic/README.md) — `0 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
