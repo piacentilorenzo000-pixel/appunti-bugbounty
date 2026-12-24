@@ -1,2 +1,55 @@
-### 03 - Password reset broken logic
-* **Endpoint:** `POST /forgot-password` -> **Flaw:** Reset token (`temp-forgot-password-token`) is not bound to the requesting user, allowing `username` tampering in the body -> **Payload:** `temp-forgot-password-token=<TOKEN>&username=carlos&new-password-1=peter&new-password-2=peter`
+# Lab 03 — Password reset broken logic
+
+![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+
+> 🇮🇹 [Versione Italiana](../../authentication-session/03-password-reset-broken-logic.md) · 📖 [Cheatsheet](../../cheatsheets/authentication-session.md) · 🏠 [Index](../../README.en.md)
+
+| Field | Detail |
+| :--- | :--- |
+| **Status** | Solved |
+| **Difficulty** | Apprentice |
+| **Effective time** | N/A (not recorded) |
+| **Session note** | Token unbound to user; overwrote `username` in POST body |
+| **Tool** | Burp Suite (Proxy / Repeater) |
+| **Class** | Password Reset Broken Logic (CWE-640, CWE-287) |
+
+## Summary
+
+On `POST /forgot-password`, the reset token
+(`temp-forgot-password-token`) was not bound to its owner on the
+server. Reusing my own valid token while setting `username=carlos` in
+the request body reset the victim's password.
+
+## Mechanism & Attack
+
+- **Observation:** the reset confirmation request accepted both the
+  token and a plaintext `username` field in the `POST` body.
+- **Setup:** obtained a legitimate token for my account, then replayed
+  `POST /forgot-password` in Repeater swapping only `username` to
+  `carlos`.
+
+~~~text
+POST /forgot-password
+temp-forgot-password-token=<TOKEN>&username=carlos&new-password-1=peter&new-password-2=peter
+~~~
+
+- **Note:** always check whether temporary tokens (reset, invite, email
+  change) actually bind the target identity server-side.
+
+## Root Cause & Fix
+
+- **Cause:** `temp-forgot-password-token` was not tied to an account
+  owner; the backend applied the new password to the client-supplied
+  `username`.
+- **Fix:** derive the target user exclusively from the server-side
+  token record (random, single-use, short TTL) and ignore client user
+  identifiers.
+
+## B2B SaaS Takeaway
+
+On B2B password-reset, email-change, or workspace-invite endpoints,
+accepting `user_id`/`email`/`org_id` alongside a token leads straight
+to account takeover and cross-tenant abuse.
