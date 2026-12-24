@@ -44,15 +44,15 @@
 
 #### 🟢 Apprentice — Completed (`9 / 9`)
 
-- [01 - Unprotected admin functionality](en/access-control/01-unprotected-admin.md)
-- [02 - Unprotected admin functionality with unpredictable URL](en/access-control/02-unpredictable-admin-url.md)
-- [03 - User role controlled by request parameter](en/access-control/03-user-role-request-parameter.md)
-- [04 - User role can be modified in user profile](en/access-control/04-user-role-can-be-modified-in-user-profile.md)
-- [05 - User ID controlled by request parameter](en/access-control/05-user-id-controlled-by-request-parameter.md)
-- [06 - User ID controlled by request parameter, with unpredictable user IDs](en/access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md)
-- [07 - User ID controlled by request parameter with data leakage in redirect](en/access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md)
-- [08 - User ID controlled by request parameter with password disclosure](en/access-control/08-user-id-controlled-by-request-parameter-in-post.md)
-- [09 - Insecure direct object references in chat transcripts](en/access-control/09-idor-chat-transcripts.md)
+- ✅ [01 - Unprotected admin functionality](en/access-control/01-unprotected-admin.md)
+- ✅ [02 - Unprotected admin functionality with unpredictable URL](en/access-control/02-unpredictable-admin-url.md)
+- ✅ [03 - User role controlled by request parameter](en/access-control/03-user-role-request-parameter.md)
+- ✅ [04 - User role can be modified in user profile](en/access-control/04-user-role-can-be-modified-in-user-profile.md)
+- ✅ [05 - User ID controlled by request parameter](en/access-control/05-user-id-controlled-by-request-parameter.md)
+- ✅ [06 - User ID controlled by request parameter, with unpredictable user IDs](en/access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md)
+- ✅ [07 - User ID controlled by request parameter with data leakage in redirect](en/access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md)
+- ✅ [08 - User ID controlled by request parameter with password disclosure](en/access-control/08-user-id-controlled-by-request-parameter-in-post.md)
+- ✅ [09 - Insecure direct object references in chat transcripts](en/access-control/09-idor-chat-transcripts.md)
 
 > 📝 **Final Retrospective – Apprentice Module (Access Control)**
 >
@@ -65,10 +65,10 @@
 #### 🟡 Practitioner — Completed (`4 / 4`)
 
 * [04 - Username enumeration via subtly different responses](en/authentication-session/README.md#04---username-enumeration-via-subtly-different-responses)
-- [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
-- [11 - Method-based access control can be circumvented](en/access-control/11-method-based-access-control.md)
-- [12 - Multi-step process with no access control on one step](en/access-control/12-multi-step-process-no-access-control-on-one-step.md)
-- [13 - Referer-based access control](en/access-control/13-referer-based-access-control.md)
+- ✅ [10 - URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md)
+- ✅ [11 - Method-based access control can be circumvented](en/access-control/11-method-based-access-control.md)
+- ✅ [12 - Multi-step process with no access control on one step](en/access-control/12-multi-step-process-no-access-control-on-one-step.md)
+- ✅ [13 - Referer-based access control](en/access-control/13-referer-based-access-control.md)
 
 <details>
 <summary>📝 Final summary — Practitioner Module (Access Control)</summary>
@@ -84,19 +84,19 @@ Through these labs, I learned to better understand and leverage Access Control t
 
 #### 🟢 Apprentice — Completed (`1 / 1`)
 
-* [01 - Exploiting an API endpoint using documentation](en/api-testing/01-exploiting-api-endpoint-using-documentation.md)
+* ✅ [01 - Exploiting an API endpoint using documentation](en/api-testing/01-exploiting-api-endpoint-using-documentation.md)
 
 #### 🟡 Practitioner — Completed (`3 / 3`)
 
-* [02 - Exploiting server-side parameter pollution in a query string](en/api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
-* [03 - Finding and exploiting an unused API endpoint](en/api-testing/03-finding-and-exploiting-unused-api-endpoint.md)
-* [04 - Exploiting a mass assignment vulnerability](en/api-testing/04-exploiting-a-mass-assignment-vulnerability.md)
+* ✅ [02 - Exploiting server-side parameter pollution in a query string](en/api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md)
+* ✅ [03 - Finding and exploiting an unused API endpoint](en/api-testing/03-finding-and-exploiting-unused-api-endpoint.md)
+* ✅ [04 - Exploiting a mass assignment vulnerability](en/api-testing/04-exploiting-a-mass-assignment-vulnerability.md)
 
 > 📄 **Final Review — Practitioner Module (API Testing)** Completed all 3 Practitioner labs (query-string SSPP, HTTP method switching on unused endpoints, and checkout Mass Assignment), sharpening API response inspection and clean JSON payload construction in Burp Repeater.
 
 #### 🔴 Expert — Completed (`1 / 1`)
 
-* [05 - Exploiting server-side parameter pollution in a REST URL](en/api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md)
+* ✅ [05 - Exploiting server-side parameter pollution in a REST URL](en/api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md)
 
 > 📄 **Final Review — Expert Module (API Testing)** I also completed the Expert lab on Server-Side Parameter Pollution in RESTful paths, though with extreme difficulty: combining path traversal (`../../`) to step out of `v2` and pivot into the legacy `v1` exposed via `openapi.json` took significant effort. Because of how demanding this lab was, I will revisit internal path normalization and routing across API versions with a fresh mind to solidify the mechanics.
 
@@ -105,9 +105,9 @@ Through these labs, I learned to better understand and leverage Access Control t
 ### 🔑 Authentication & Session
 
 **🟢 Apprentice — Completed (`3 / 3`)**
-* [01 - Username enumeration via different responses](en/authentication-session/01-username-enumeration-different-responses.md)
-* [02 - 2FA simple bypass](en/authentication-session/02-2fa-simple-bypass.md)
-* [03 - Password reset broken logic](en/authentication-session/03-password-reset-broken-logic.md)
+* ✅ [01 - Username enumeration via different responses](en/authentication-session/01-username-enumeration-different-responses.md)
+* ✅ [02 - 2FA simple bypass](en/authentication-session/02-2fa-simple-bypass.md)
+* ✅ [03 - Password reset broken logic](en/authentication-session/03-password-reset-broken-logic.md)
 
 **⏸️ Practitioner — Paused (`5 / 9`)**
 * ✅ [04 - Username enumeration via subtly different responses](en/authentication-session/04-username-enumeration-subtly-different-responses.md)
