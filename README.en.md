@@ -105,9 +105,9 @@ Through these labs, I learned to better understand and leverage Access Control t
 ### 🔑 Authentication & Session
 
 **🟢 Apprentice — Completed (`3 / 3`)**
-* [01 - Username enumeration via different responses](en/authentication-session/apprentice.md)
-* [02 - 2FA simple bypass](en/authentication-session/apprentice.md)
-* [03 - Password reset broken logic](en/authentication-session/apprentice.md)
+* [01 - Username enumeration via different responses](en/authentication-session/01-username-enumeration-different-responses.md)
+* [02 - 2FA simple bypass](en/authentication-session/02-2fa-simple-bypass.md)
+* [03 - Password reset broken logic](en/authentication-session/03-password-reset-broken-logic.md)
 
 **⏸️ Practitioner — Paused (`5 / 9`)**
 * ✅ [04 - Username enumeration via subtly different responses](en/authentication-session/04-username-enumeration-subtly-different-responses.md)
