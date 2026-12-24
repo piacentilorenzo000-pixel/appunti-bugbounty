@@ -118,9 +118,9 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 ### 🔑 Authentication & Session
 
 **🟢 Apprentice — Completato (`3 / 3`)**
-* [01 - Enumerazione username tramite risposte diverse](authentication-session/apprentice.md)
-* [02 - Bypass semplice della 2FA](authentication-session/apprentice.md)
-* [03 - Logica difettosa nel reset della password](authentication-session/apprentice.md)
+* [01 - Enumerazione username tramite risposte diverse](authentication-session/01-username-enumeration-different-responses.md)
+* [02 - Bypass semplice della 2FA](authentication-session/02-2fa-simple-bypass.md)
+* [03 - Logica difettosa nel reset della password](authentication-session/03-password-reset-broken-logic.md)
 
 **⏸️ Practitioner — In pausa (`5 / 9`)**
 * ✅ [04 - Enumerazione username tramite risposte leggermente diverse](authentication-session/04-username-enumeration-subtly-different-responses.md)
