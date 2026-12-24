@@ -1,14 +1,54 @@
-# Lab 13 – Referer-based access control
+# Lab 13 — Referer-based access control
 
-## Objective
-Exploit a broken access control flaw tied to the HTTP `Referer` header to elevate my own account (`wiener`) to the administrator role.
+![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-## Analysis & Walkthrough
-1. I followed the same approach from Lab 12: I upgraded the account from the admin side first and then downgraded `wiener` (from the admin-capable flow) to capture the reverse request.
-2. I sent the downgrade request to **Burp Repeater**, where I noticed it used a `GET` request.
-3. Changing `downgrade` to `upgrade` in Repeater with the standard user session successfully elevated `wiener` to administrator.
+> 🇮🇹 [Versione Italiana](../../access-control/13-referer-based-access-control.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
 
-## Key Takeaways
-* **Symmetry between upgrade and downgrade:** inspecting reverse actions and their transport details (including HTTP methods like `GET`) makes it easy to spot missing or uneven authorization checks.
-* **Weakness of client-controlled assumptions:** relying on navigation order or client-supplied context instead of strict server-side permission checks leaves endpoints open to direct manipulation.
-* **Bonus time note:** this lab was very straightforward to solve with this approach, so I will use the extra time I saved to dig deeper into how the underlying mechanics work.
+| Field | Detail |
+| :--- | :--- |
+| **Status** | Solved |
+| **Difficulty** | Practitioner |
+| **Effective time** | **2 min** |
+| **Session note** | Reused Lab 12 symmetry (`downgrade` -> `upgrade` on `GET`) |
+| **Tool** | Burp Suite (Proxy, Repeater) |
+| **Class** | Referer-Based Access Control (CWE-284, CWE-293) |
+
+## Summary
+
+Access control trusted the HTTP `Referer` header instead of verifying
+server-side role permissions. Capturing the admin-flow `GET` downgrade
+request and swapping `downgrade` for `upgrade` in Repeater with
+`wiener`'s session promoted the account to admin.
+
+## Mechanism & Attack
+
+- **Observation:** reusing Lab 12's symmetry approach, downgrading
+  `wiener` from the admin view issued a `GET` request.
+- **Setup:** sent the intercepted `GET` downgrade request to Repeater
+  and flipped `downgrade` to `upgrade` under `wiener`'s standard
+  session.
+
+~~~text
+# 1. Mapped inverse action (downgrade) from admin flow -> GET method
+# 2. Replayed in Repeater with wiener session
+downgrade  ->  upgrade  (account promoted to administrator)
+~~~
+
+- **Note:** mapping inverse actions quickly exposes unusual HTTP
+  methods (`GET`) and checks tied only to navigation origin.
+
+## Root Cause & Fix
+
+- **Cause:** authorization relied on the `Referer` header or expected
+  navigation path, both trivially spoofed by the client.
+- **Fix:** never base AuthZ on `Referer`; always verify authentication
+  and authoritative server-side roles for every action.
+
+## B2B SaaS Takeaway
+
+In legacy admin panels and internal endpoints, `Referer`-based checks
+or UI-only assumptions break immediately once an inverse request is
+replayed. Bonus time saved goes toward reviewing the underlying logic.

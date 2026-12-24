@@ -1,15 +1,57 @@
-# Lab 12 – Multi-step process with no access control on one step
+# Lab 12 — Multi-step process with no access control on one step
 
-## Objective
-Exploit a broken access control flaw in a multi-step workflow to promote my own user (`wiener`) to the administrator role.
+![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-## Analysis & Walkthrough
-1. I logged in with the test administrator account (`administrator:admin`) to observe how role assignment works in the admin panel: the operation is split across a multi-step flow ending in a confirmation request (`POST /admin-roles` with `action`, `confirmed=true`, and `username`).
-2. At first, I tried sending the final confirmation request directly using `wiener`'s session, but the server returned `401 Unauthorized` because that step properly enforced authorization checks.
-3. Looking closer at the options available after changing privileges, I noticed the ability to **downgrade** my own account. I triggered that action, intercepted the traffic, and sent the request to **Burp Repeater**.
-4. Leveraging the multi-step flaw where access control was missing on one of the role-change steps, I adjusted the parameters in Repeater using my standard user session to upgrade `wiener` to `administrator`.
+> 🇮🇹 [Versione Italiana](../../access-control/12-multi-step-process-no-access-control-on-one-step.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
 
-## Key Takeaways
-* **Map every available action, including downgrades:** When a primary endpoint is blocked, testing related or reverse actions (such as downgrading privileges) reveals which requests a low-privileged user is allowed to initiate and where server-side checks fall short.
-* **Flaws in multi-step workflows:** In multi-request HTTP processes, developers often secure the entry point or final confirmation step while omitting authorization checks on an intermediate step, assuming a user cannot reach it out of sequence.
-* **Personal follow-up note:** Even though I understood the flaw and exploited it successfully, I plan to review the exact back-end session state handling between steps in greater detail.
+| Field | Detail |
+| :--- | :--- |
+| **Status** | Solved |
+| **Difficulty** | Practitioner |
+| **Effective time** | **13 min** |
+| **Session note** | Mapped downgrade flow too; revisit intermediate states |
+| **Tool** | Burp Suite (Proxy, Repeater) |
+| **Class** | Missing Access Control in Multi-Step Process (CWE-284, CWE-862) |
+
+## Summary
+
+Role updates on `POST /admin-roles` used a multi-step flow with a final
+confirmation (`confirmed=true`). Direct replay as `wiener` returned
+`401`, yet tampering the unprotected role-change step spotted via the
+downgrade flow promoted `wiener` to `administrator`.
+
+## Mechanism & Attack
+
+- **Observation:** as `administrator:admin`, role changes ended with a
+  confirmation `POST /admin-roles` (`action`, `confirmed=true`,
+  `username`). Replaying it as `wiener` returned `401 Unauthorized`.
+- **Setup:** performed a **downgrade** on my own account to map all
+  flow requests, then replayed the role-change step in Repeater using
+  `wiener`'s session to trigger an upgrade.
+
+~~~text
+# Multi-step endpoint observed as admin
+POST /admin-roles  (action, confirmed=true, username)
+
+# Direct replay as wiener -> 401 Unauthorized
+# Replay on unprotected step (from downgrade flow) -> upgrade succeeded
+~~~
+
+- **Note:** when an endpoint is blocked, inspect inverse or secondary
+  actions (like downgrade) to expose which steps lack AuthZ checks.
+
+## Root Cause & Fix
+
+- **Cause:** authorization enforced on initial/confirmation steps while
+  omitted on a specific role-change step in the multi-step workflow.
+- **Fix:** validate caller permissions and session workflow state
+  server-side on every individual step, not only the first or last.
+
+## B2B SaaS Takeaway
+
+In multi-step B2B workflows (approvals, invites, billing, role edits),
+final `confirm=true` steps often assume earlier gates ran and skip
+AuthZ. Follow-up: review exact server-side intermediate state handling.

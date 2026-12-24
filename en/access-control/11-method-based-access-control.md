@@ -1,43 +1,59 @@
-# 11 - Method-based access control can be circumvented
+# Lab 11 — Method-based access control can be circumvented
 
-* **Level:** Practitioner
-* **Category:** Access Control
-* **Goal:** Promote the user `wiener` to administrator using a low-privileged account (`carlos:montoya`).
+![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
----
+> 🇮🇹 [Versione Italiana](../../access-control/11-controllo-accesso-metodo.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
 
-## Analysis & Reconnaissance
+| Field | Detail |
+| :--- | :--- |
+| **Status** | Solved |
+| **Difficulty** | Practitioner |
+| **Effective time** | N/A (not recorded) |
+| **Session note** | Stale admin cookie left in Repeater after logout; `POST`/`PUT` bias |
+| **Tool** | Burp Suite (Repeater) |
+| **Class** | Method-Based Access Control Bypass (CWE-284, CWE-650) |
 
-1. First, I log in with the admin credentials (`administrator:admin`) to inspect how the user management panel works.
-2. Promoting or demoting a user sends a `POST /admin-roles` request with `username=...&action=upgrade` inside the request body.
-3. I send this request to **Burp Repeater** as a baseline, log out of `administrator`, and log in as the regular user `carlos` (`carlos:montoya`), grabbing his active `session` cookie.
+## Summary
 
----
+Access control on `/admin-roles` blocked only `POST` (`401 Unauthorized`),
+while the controller accepted the same parameters over `GET` in the
+query string. Converting the method in Repeater promoted `wiener` using
+`carlos`'s session.
 
-## Exploitation
+## Mechanism & Attack
 
-1. Replaying the original `POST /admin-roles` request with `carlos`'s active session cookie returns `401 Unauthorized`, confirming that access control is properly enforced on `POST`.
-2. Next, I test whether the authorization check is tied strictly to the HTTP verb. In **Burp Repeater**, right-clicking the request and selecting **`Change request method`** converts the request from `POST` to `GET`, moving the parameters from the body into the *query string*:
+- **Observation:** as `administrator:admin`, role upgrades sent
+  `POST /admin-roles` with `username=...&action=upgrade`. With
+  `carlos:montoya`'s active cookie, `POST` returned `401`.
+- **Setup:** used `Change request method` (`POST` -> `GET`) in Burp
+  Repeater to move parameters into the query string with `carlos`'s
+  cookie.
 
-```http
+~~~text
+# Baseline POST with carlos cookie -> 401 Unauthorized
+# Bypass via method switching (query string)
 GET /admin-roles?username=wiener&action=upgrade HTTP/2
 Host: <lab-id>.web-security-academy.net
 Cookie: session=<active-carlos-cookie>
-```
+~~~
 
-3. The backend parses the parameters from the *query string* and executes the privilege upgrade without triggering the `POST`-only access control rule, promoting `wiener` to administrator and solving the lab.
+- **Note:** after switching accounts, check the `Cookie` header in
+  Repeater first (the invalidated admin cookie triggered `Set-Cookie`
+  on every response) before questioning the attack idea.
 
----
+## Root Cause & Fix
 
-## Mistakes Made & Lessons Learned
+- **Cause:** AuthZ rule bound to `(endpoint, HTTP method)` blocking
+  only `POST`, on a *parameter-agnostic* controller executing the same
+  logic on `GET`.
+- **Fix:** enforce authorization at the function/resource level
+  regardless of HTTP verb and explicitly disable unused HTTP methods.
 
-* **Forgetting to update the session cookie in Burp Repeater:** I had the right attack idea right away—switching from `POST` to `GET` and moving the parameters to the *query string*—and the request itself was properly formatted, yet I kept getting `401 Unauthorized`. Checking the solution confirmed that my logic and actions were completely spot-on, and the only thing holding me back was an operational oversight: after logging out of `administrator` to sign in as `carlos`, the old invalidated admin session cookie was still sitting in my Repeater tab (which is why the server kept returning a fresh `Set-Cookie` header). As soon as I swapped in `carlos`'s active session cookie, the exploit worked on the first try.
-* **Not letting the "state change = POST/PUT only" bias limit testing:** Early on, I focused mostly on state-changing verbs (`POST`, `PUT`) or tried `HEAD`, assuming a plain `GET` wouldn't trigger a role update. In *parameter-agnostic* frameworks, however, the backend handler executes the exact same logic on `GET` as long as the parameters are passed in the *query string*.
-* **Rule of thumb going forward:** Whenever I switch accounts in the browser during access control testing, the very first thing to double-check in Repeater is the `Cookie: session=...` header—before second-guessing the payload or the attack logic.
+## B2B SaaS Takeaway
 
----
-
-## Root Cause & Remediation
-
-* **Why it happens:** Authorization is bound to a specific `(endpoint, HTTP method)` pair—blocking only `POST`—while the underlying backend controller is *parameter-agnostic* (pulling parameters seamlessly from either the body or the *query string*) and runs the exact same handler on `GET` requests.
-* **How to fix it:** Enforce authorization checks centrally on the action/resource regardless of the HTTP verb used, and explicitly disallow unused HTTP methods on sensitive endpoints.
+On *parameter-agnostic* controllers and legacy APIs behind edge rules,
+always test `GET` alongside `PUT`/`PATCH` on state-changing routes with
+a low-privileged account—and verify the live session cookie first.
