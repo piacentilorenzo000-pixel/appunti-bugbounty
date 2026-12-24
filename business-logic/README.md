@@ -3,27 +3,30 @@
 # Business Logic Vulnerabilities
 
 ![Status](https://img.shields.io/badge/Status-In%20corso-0969da?style=flat-square)
+![Progress](https://img.shields.io/badge/Progress-0%20%2F%2012-0969da?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger-ff6633?style=flat-square)
 ![Docs](https://img.shields.io/badge/Docs-IT-0969da?style=flat-square)
 
-> Raccolta di write-up e checklist sui laboratori **Business Logic**
-> della PortSwigger Web Security Academy.
+> Write-up e checklist sui 12 laboratori **Business Logic**
+> (4 Apprentice · 7 Practitioner · 1 Expert).
+> L'Expert è incluso per alto ROI su parser differential B2B.
 
-## Stato & Ordine Lab
-
-> Conteggio e ordine da allineare alla pagina PortSwigger prima di
-> creare i file `XX-<slug>.md`.
+## Ordine Lab (PortSwigger)
 
 | # | Lab | Livello | Stato |
 | :-: | :--- | :---: | :---: |
-| — | *Da aggiungere man mano* | — | Da fare |
-
-## Focus di Analisi
-
-- Invariante di business violata e impatto economico o di stato
-- Flussi multi-step, skip di passaggi e transizioni FSM
-- Pricing, sconti, quantità, crediti, refund e asimmetrie
-- Test non distruttivi e confronto tra account/ruoli
+| 01 | Eccessiva fiducia nei controlli lato client | Apprentice | Da fare |
+| 02 | Vulnerabilità logica di alto livello | Apprentice | Da fare |
+| 03 | Controlli di sicurezza incoerenti | Apprentice | Da fare |
+| 04 | Applicazione difettosa delle regole di business | Apprentice | Da fare |
+| 05 | Difetto logico di basso livello | Practitioner | Da fare |
+| 06 | Gestione incoerente di input eccezionali | Practitioner | Da fare |
+| 07 | Isolamento debole su endpoint a doppio uso | Practitioner | Da fare |
+| 08 | Validazione insufficiente del workflow | Practitioner | Da fare |
+| 09 | Bypass autenticazione tramite state machine difettosa | Practitioner | Da fare |
+| 10 | Difetto logico infinite money | Practitioner | Da fare |
+| 11 | Bypass autenticazione tramite encryption oracle | Practitioner | Da fare |
+| 12 | Bypass controlli di accesso tramite parsing email | Expert | Da fare |
 
 ---
 
