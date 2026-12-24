@@ -1,7 +1,53 @@
-# 07 - User ID controlled by request parameter with data leakage in redirect
+# Lab 07 — User ID controlled by request parameter with data leakage in redirect
 
-* **Status:** Completed (solved in 8 minutes)
-* **Date:** 2026-12-12
-* **Vulnerability:** Broken Access Control / Data Leakage in HTTP redirect response
-* **Key Pattern:** Even when the application blocks unauthorized access with a redirect, if it still includes sensitive data in the HTTP response body before redirecting, intercepting traffic in the proxy and tampering with the ID in the request is enough to read the data.
-* **Methodology & Personal Notes:** I started by doing a quick reconnaissance of all application features both while logged in and logged out. By modifying the URL and observing traffic in the proxy, I noticed that the generated HTTP response did not enforce any real access control on the returned data and allowed retrieving the information simply by entering the target ID.
+![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+
+> 🇮🇹 [Versione Italiana](../../access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+
+| Field | Detail |
+| :--- | :--- |
+| **Status** | Solved |
+| **Difficulty** | Apprentice |
+| **Effective time** | **8 min** (date: `2026-12-12`) |
+| **Session note** | Quick recon both authenticated and unauthenticated |
+| **Tool** | Burp Suite (Proxy, Repeater) |
+| **Class** | Broken Access Control / Data Leakage in Redirect (CWE-284, CWE-639) |
+
+## Summary
+
+The app blocked unauthorized access with an HTTP redirect, yet still
+included sensitive data in the response body before redirecting.
+Tampering with the ID in the proxy revealed the target's data.
+
+## Mechanism & Attack
+
+- **Observation:** changing the ID in the URL made the browser follow
+  the redirect, while the raw HTTP response body in Burp already held
+  the requested data.
+- **Setup:** quick recon logged in and out, then swapped the ID to the
+  target account and inspected the raw proxy response without following
+  the redirect.
+
+~~~text
+# Request with target ID intercepted in Burp (no follow redirect)
+HTTP response -> redirect, body still populated with sensitive data
+~~~
+
+- **Note:** browsers hide redirect bodies; always inspect the raw HTTP
+  response in Burp Proxy or Repeater.
+
+## Root Cause & Fix
+
+- **Cause:** failing to halt execution after sending the redirect
+  header, combined with missing authorization before returning data.
+- **Fix:** stop execution immediately after issuing a redirect and
+  enforce server-side permission checks before querying or emitting data.
+
+## B2B SaaS Takeaway
+
+In multi-tenant SaaS apps and legacy controllers, a redirect or blocked
+UI screen does not prove protection—always inspect raw body and length
+(no auto-redirect) when swapping object IDs.
