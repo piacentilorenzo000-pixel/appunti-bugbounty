@@ -22,10 +22,10 @@
 | 🔌 **API Testing** | Expert | ✅ Completed | `1 / 1` |
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completed | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏸️ In Progress | `5 / 9` |
-| 🧠 **Business Logic** | Apprentice | 🔄 In progress | `0 / 4` |
+| 🧠 **Business Logic** | Apprentice | 🔄 In progress | `1 / 4` |
 | 🧠 **Business Logic** | Practitioner | ⏳ To do | `0 / 7` |
 | 🧠 **Business Logic** | Expert | ⏳ To do | `0 / 1` |
-| **Total** | **—** | **Active** | `26 labs` |
+| **Total** | **—** | **Active** | `27 labs` |
 
 ---
 
@@ -126,4 +126,5 @@ Through these labs, I learned to better understand and leverage Access Control t
 
 ### 🧠 Business Logic
 
-- [Business Logic index & checklist](en/business-logic/README.md) — `0 / 12` (4 App · 7 Prac · 1 Exp — PortSwigger order)
+- [Business Logic index & checklist](en/business-logic/README.md) — `1 / 12` (4 App · 7 Prac · 1 Exp — PortSwigger order)
+- ✅ [01 - Excessive trust in client-side controls](en/business-logic/01-excessive-trust-in-client-side-controls.md)
