@@ -1,18 +1,55 @@
-# 04 - User role can be modified in user profile
+# Lab 04 — Ruolo utente modificabile dal profilo
 
-- **Categoria:** Access Control
-- **Obiettivo:** Modificare il ruolo utente tramite il profilo e accedere a `/admin` per eliminare l'utente `carlos`.
+![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-## Passaggi eseguiti
-1. Effettuato il login con `wiener:peter` e intercettato in Burp la richiesta di aggiornamento del profilo.
-2. Inviata la richiesta in **Repeater** e osservato il payload/risposta JSON relativo al profilo (incluso `roleid`).
-3. Provato ad aggiungere/modificare `roleid:2` per scalare i privilegi.
-4. Ricaricata la pagina nel browser, aperto il pannello admin ed eliminato `carlos`.
+> 🇬🇧 [English Version](../en/access-control/04-user-role-can-be-modified-in-user-profile.md) · 📖 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](../README.md)
 
-## Analisi tecnica e lezione chiave
-- **Vulnerabilità:** Privilege Escalation tramite parametro di ruolo modificabile nella richiesta di aggiornamento profilo.
-- **Takeaway:** Il backend non deve mai fidarsi di campi sensibili come il ruolo inviati nel body della richiesta.
+| Campo | Dettaglio |
+| :--- | :--- |
+| **Stato** | Completato |
+| **Livello** | Apprentice |
+| **Tempo effettivo** | N/D (non registrato) |
+| **Note sessione** | Filtro `js` attivo in Burp e virgola mancante nel JSON |
+| **Strumento** | Burp Suite (Proxy, Repeater) |
+| **Classe** | Privilege Escalation via Profile Update (CWE-284, CWE-915) |
 
-## Errori fatti e cosa ho imparato
-- **Filtro `js` attivo in Burp:** Avevo attivo il filtro `js,gif,jpg,png,ico,css,woff,woff2,ttf,svg` nella HTTP history, che nascondeva i file JavaScript utili a capire meglio cosa stava succedendo. Rimuovere `js` (lasciando pure le immagini e le altre risorse statiche) mi ha permesso di vedere meglio il quadro.
-- **Virgola mancante nel JSON:** Ho perso un sacco di tempo (dopo aver avuto l'idea giusta quasi subito) perché non avevo messo la virgola tra le coppie chiave-valore nel JSON. Controllare sempre la sintassi esatta del payload prima di pensare che l'idea sia sbagliata.
+## Sintesi
+
+La richiesta JSON di aggiornamento profilo accettava un campo di ruolo
+(`roleid`) non filtrato lato server. Impostandolo a `roleid:2` in
+Burp Repeater ho scalato i privilegi, aperto `/admin` ed eliminato
+`carlos`.
+
+## Meccanismo e Attacco
+
+- **Osservazione:** loggandomi con `wiener:peter`, la risposta JSON
+  del profilo mostrava il campo `roleid`.
+- **Setup:** richiesta di update inviata a Repeater, aggiunto/modificato
+  `roleid:2` nel body JSON, poi ricaricata la pagina e aperto `/admin`.
+
+~~~text
+# Login wiener:peter -> update profilo in Burp Repeater
+# Body JSON modificato con il campo di ruolo
+"roleid": 2  -> privilegi admin assegnati
+# Reload browser -> /admin accessibile -> delete carlos
+~~~
+
+- **Nota:** togliere `js` dal filtro di HTTP history
+  (`js,gif,jpg,png,ico,css,woff,woff2,ttf,svg`) e controllare sempre la
+  sintassi JSON (una virgola mancante ha bloccato a lungo il test).
+
+## Root Cause & Fix
+
+- **Causa:** mass assignment / mancato filtraggio dei campi sensibili
+  nel payload di aggiornamento profilo.
+- **Fix:** allowlist esplicita lato server dei soli campi modificabili
+  dall'utente; escludere `roleid` e attributi di privilegio.
+
+## Riflesso su SaaS B2B
+
+Nei portali B2B gli endpoint `PATCH /profile` o `PUT /users/me` spesso
+accettano oggetti JSON passati dritti all'ORM: testare campi visti in
+risposta (`roleid`, `isAdmin`, `orgRole`) porta spesso a escalation.
