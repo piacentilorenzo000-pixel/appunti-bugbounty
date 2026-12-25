@@ -146,8 +146,9 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 - ✅ [03 - Controlli di sicurezza incoerenti](business-logic/03-inconsistent-security-controls.md)
 - ✅ [04 - Applicazione difettosa delle regole di business](business-logic/04-flawed-enforcement-of-business-rules.md)
 
-🟡 **Practitioner — In corso (`1 / 7`)**
+🟡 **Practitioner — In corso (`2 / 7`)**
 
 - ✅ [05 - Vulnerabilità di logica di basso livello](business-logic/05-low-level-logic-flaw.md)
+- ✅ [06 - Gestione incoerente di input eccezionali](business-logic/06-inconsistent-handling-of-exceptional-input.md)
 
-📖 [Indice e checklist Business Logic](business-logic/README.md) — `5 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
+📖 [Indice e checklist Business Logic](business-logic/README.md) — `6 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)

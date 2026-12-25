@@ -133,8 +133,9 @@ Through these labs, I learned to better understand and leverage Access Control t
 - ✅ [03 - Inconsistent security controls](en/business-logic/03-inconsistent-security-controls.md)
 - ✅ [04 - Flawed enforcement of business rules](en/business-logic/04-flawed-enforcement-of-business-rules.md)
 
-🟡 **Practitioner — In progress (`1 / 7`)**
+🟡 **Practitioner — In progress (`2 / 7`)**
 
 - ✅ [05 - Low-level logic flaw](en/business-logic/05-low-level-logic-flaw.md)
+- ✅ [06 - Inconsistent handling of exceptional input](en/business-logic/06-inconsistent-handling-of-exceptional-input.md)
 
-📖 [Business Logic index & checklist](en/business-logic/README.md) — `5 / 12` (4 App · 7 Prac · 1 Exp — PortSwigger order)
+📖 [Business Logic index & checklist](en/business-logic/README.md) — `6 / 12` (4 App · 7 Prac · 1 Exp — PortSwigger order)
