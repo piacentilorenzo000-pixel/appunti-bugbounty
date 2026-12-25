@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-26-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-32-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) ![Focus](https://img.shields.io/badge/Focus-Business%20Logic-8957e5?style=flat-square)
 
@@ -23,9 +23,9 @@
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completato | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏸️ In pausa | `5 / 9` |
 | 🧠 **Business Logic** | Apprentice | ✅ Completato | `4 / 4` |
-| 🧠 **Business Logic** | Practitioner | 🔄 In corso | `1 / 7` |
+| 🧠 **Business Logic** | Practitioner | 🔄 In corso | `2 / 7` |
 | 🧠 **Business Logic** | Expert | ⏳ Da fare | `0 / 1` |
-| **Totale** | **—** | **Attivo** | `31 lab` |
+| **Totale** | **—** | **Attivo** | `32 lab` |
 
 ---
 
