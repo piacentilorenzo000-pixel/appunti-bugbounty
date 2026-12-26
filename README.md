@@ -23,7 +23,7 @@
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completato | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏸️ In pausa | `5 / 9` |
 | 🧠 **Business Logic** | Apprentice | ✅ Completato | `4 / 4` |
-| 🧠 **Business Logic** | Practitioner | 🔄 In corso | `6 / 7` |
+| 🧠 **Business Logic** | Practitioner | ✅ Completato | `7 / 7` |
 | 🧠 **Business Logic** | Expert | ⏳ Da fare | `0 / 1` |
 | **Totale** | **—** | **Attivo** | `37 lab` |
 
@@ -146,7 +146,7 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 - ✅ [03 - Controlli di sicurezza incoerenti](business-logic/03-inconsistent-security-controls.md)
 - ✅ [04 - Applicazione difettosa delle regole di business](business-logic/04-flawed-enforcement-of-business-rules.md)
 
-🟡 **Practitioner — In corso (`6 / 7`)**
+🟢 **Practitioner — Completato (`7 / 7`)**
 
 - ✅ [05 - Vulnerabilità di logica di basso livello](business-logic/05-low-level-logic-flaw.md)
 - ✅ [06 - Gestione incoerente di input eccezionali](business-logic/06-inconsistent-handling-of-exceptional-input.md)
@@ -154,5 +154,6 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 - ✅ [08 - Validazione insufficiente del flusso di lavoro](business-logic/08-insufficient-workflow-validation.md)
 - ✅ [09 - Bypass autenticazione tramite macchina a stati difettosa](business-logic/09-authentication-bypass-via-flawed-state-machine.md)
 - ✅ [10 - Vulnerabilità logica di denaro infinito](business-logic/10-infinite-money-logic-flaw.md)
+- ✅ [11 - Bypass autenticazione tramite oracle di cifratura](business-logic/11-authentication-bypass-via-encryption-oracle.md)
 
 📖 [Indice e checklist Business Logic](business-logic/README.md) — `11 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
