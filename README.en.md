@@ -23,7 +23,7 @@
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completed | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏸️ In Progress | `5 / 9` |
 | 🧠 **Business Logic** | Apprentice | ✅ Completed | `4 / 4` |
-| 🧠 **Business Logic** | Practitioner | 🔄 In progress | `6 / 7` |
+| 🧠 **Business Logic** | Practitioner | ✅ Completed | `7 / 7` |
 | 🧠 **Business Logic** | Expert | ⏳ To do | `0 / 1` |
 | **Total** | **—** | **Active** | `37 labs` |
 
@@ -133,7 +133,7 @@ Through these labs, I learned to better understand and leverage Access Control t
 - ✅ [03 - Inconsistent security controls](en/business-logic/03-inconsistent-security-controls.md)
 - ✅ [04 - Flawed enforcement of business rules](en/business-logic/04-flawed-enforcement-of-business-rules.md)
 
-🟡 **Practitioner — In progress (`6 / 7`)**
+🟢 **Practitioner — Completed (`7 / 7`)**
 
 - ✅ [05 - Low-level logic flaw](en/business-logic/05-low-level-logic-flaw.md)
 - ✅ [06 - Inconsistent handling of exceptional input](en/business-logic/06-inconsistent-handling-of-exceptional-input.md)
@@ -141,5 +141,6 @@ Through these labs, I learned to better understand and leverage Access Control t
 - ✅ [08 - Insufficient workflow validation](en/business-logic/08-insufficient-workflow-validation.md)
 - ✅ [09 - Authentication bypass via flawed state machine](en/business-logic/09-authentication-bypass-via-flawed-state-machine.md)
 - ✅ [10 - Infinite money logic flaw](en/business-logic/10-infinite-money-logic-flaw.md)
+- ✅ [11 - Authentication bypass via encryption oracle](en/business-logic/11-authentication-bypass-via-encryption-oracle.md)
 
 📖 [Business Logic index & checklist](en/business-logic/README.md) — `11 / 12` (4 App · 7 Prac · 1 Exp — PortSwigger order)
