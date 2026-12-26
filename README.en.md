@@ -5,7 +5,7 @@
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-35-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-36-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) ![Focus](https://img.shields.io/badge/Focus-Business%20Logic-8957e5?style=flat-square)
 
@@ -23,9 +23,9 @@
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completed | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏸️ In Progress | `5 / 9` |
 | 🧠 **Business Logic** | Apprentice | ✅ Completed | `4 / 4` |
-| 🧠 **Business Logic** | Practitioner | 🔄 In progress | `5 / 7` |
+| 🧠 **Business Logic** | Practitioner | 🔄 In progress | `6 / 7` |
 | 🧠 **Business Logic** | Expert | ⏳ To do | `0 / 1` |
-| **Total** | **—** | **Active** | `35 labs` |
+| **Total** | **—** | **Active** | `36 labs` |
 
 ---
 
@@ -133,12 +133,13 @@ Through these labs, I learned to better understand and leverage Access Control t
 - ✅ [03 - Inconsistent security controls](en/business-logic/03-inconsistent-security-controls.md)
 - ✅ [04 - Flawed enforcement of business rules](en/business-logic/04-flawed-enforcement-of-business-rules.md)
 
-🟡 **Practitioner — In progress (`5 / 7`)**
+🟡 **Practitioner — In progress (`6 / 7`)**
 
 - ✅ [05 - Low-level logic flaw](en/business-logic/05-low-level-logic-flaw.md)
 - ✅ [06 - Inconsistent handling of exceptional input](en/business-logic/06-inconsistent-handling-of-exceptional-input.md)
 - ✅ [07 - Weak isolation on dual-use endpoint](en/business-logic/07-weak-isolation-on-dual-use-endpoint.md)
 - ✅ [08 - Insufficient workflow validation](en/business-logic/08-insufficient-workflow-validation.md)
 - ✅ [09 - Authentication bypass via flawed state machine](en/business-logic/09-authentication-bypass-via-flawed-state-machine.md)
+- ✅ [10 - Infinite money logic flaw](en/business-logic/10-infinite-money-logic-flaw.md)
 
-📖 [Business Logic index & checklist](en/business-logic/README.md) — `9 / 12` (4 App · 7 Prac · 1 Exp — PortSwigger order)
+📖 [Business Logic index & checklist](en/business-logic/README.md) — `10 / 12` (4 App · 7 Prac · 1 Exp — PortSwigger order)
