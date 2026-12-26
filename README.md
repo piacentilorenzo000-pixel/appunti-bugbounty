@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-36-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-37-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) ![Focus](https://img.shields.io/badge/Focus-AI_Hacking-8957e5?style=flat-square)
 
@@ -25,7 +25,7 @@
 | 🧠 **Business Logic** | Apprentice | ✅ Completato | `4 / 4` |
 | 🧠 **Business Logic** | Practitioner | 🔄 In corso | `6 / 7` |
 | 🧠 **Business Logic** | Expert | ⏳ Da fare | `0 / 1` |
-| **Totale** | **—** | **Attivo** | `36 lab` |
+| **Totale** | **—** | **Attivo** | `37 lab` |
 
 ---
 
@@ -155,4 +155,4 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 - ✅ [09 - Bypass autenticazione tramite macchina a stati difettosa](business-logic/09-authentication-bypass-via-flawed-state-machine.md)
 - ✅ [10 - Vulnerabilità logica di denaro infinito](business-logic/10-infinite-money-logic-flaw.md)
 
-📖 [Indice e checklist Business Logic](business-logic/README.md) — `10 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
+📖 [Indice e checklist Business Logic](business-logic/README.md) — `11 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
