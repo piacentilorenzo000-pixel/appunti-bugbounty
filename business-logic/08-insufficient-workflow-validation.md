@@ -1,0 +1,50 @@
+# Lab 08 — Validazione insufficiente del flusso di lavoro
+
+![Status](https://img.shields.io/badge/Status-Solved-2ea043?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
+
+> 🇬🇧 [English Version](../en/business-logic/08-insufficient-workflow-validation.md)
+> · 📘 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](README.md)
+
+| Campo | Dettaglio |
+| :--- | :--- |
+| Stato | Completato |
+| Livello | Practitioner |
+| Tempo effettivo | ~4 min |
+| Note sessione | Checkout legato alla sessione; sostituito articolo nel carrello |
+| Strumento | Burp Suite (Repeater) |
+| Classe | Logic Flaw / CWE-841 |
+
+## Sintesi
+
+Il flusso di acquisto non lega l'autorizzazione di spesa allo stato
+effettivo del carrello al momento della conferma: completando prima un
+ordine entro il budget e poi sostituendo nel carrello l'articolo con
+`Lightweight "l33t" Leather Jacket`, la conferma finale accetta il
+nuovo contenuto sul lato sessione[cite: 21].
+
+## Meccanismo e Attacco
+
+- **Osservazione:** il checkout e il carrello condividono la stessa
+  sessione senza ri-verificare il totale contro il credito residuo.
+- **Setup:** acquisto iniziale di un articolo nel budget, analisi in
+  Repeater del flusso `POST /cart/checkout`, sostituzione del prodotto
+  nel carrello con la giacca e conferma finale[cite: 21].
+
+```http
+POST /cart/checkout HTTP/2
+Host: <lab-id>.web-security-academy.net
+Content-Type: application/x-www-form-urlencoded
+
+# Flusso:
+# 1. Aggiungi e acquista un articolo entro il budget
+# 2. Sostituisci il carrello con Lightweight "l33t" Leather Jacket
+# 3. Invia POST /cart/checkout sulla stessa sessione
+```
+
+## Prevenzione e Note VDP
+
+- Ricalcolare e verificare credito, prezzo e integrità del carrello in
+  modo atomico sul server immediatamente prima della conferma ordine.

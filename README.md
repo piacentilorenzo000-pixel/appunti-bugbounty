@@ -5,7 +5,7 @@
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-33-2ea44f?style=flat-square)
+![Labs](https://img.shields.io/badge/Labs_Completed-34-2ea44f?style=flat-square)
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) ![Focus](https://img.shields.io/badge/Focus-Business%20Logic-8957e5?style=flat-square)
 
@@ -23,9 +23,9 @@
 | 🔑 **Authentication & Session** | Apprentice | ✅ Completato | `3 / 3` |
 | 🔑 **Authentication & Session** | Practitioner | ⏸️ In pausa | `5 / 9` |
 | 🧠 **Business Logic** | Apprentice | ✅ Completato | `4 / 4` |
-| 🧠 **Business Logic** | Practitioner | 🔄 In corso | `3 / 7` |
+| 🧠 **Business Logic** | Practitioner | 🔄 In corso | `4 / 7` |
 | 🧠 **Business Logic** | Expert | ⏳ Da fare | `0 / 1` |
-| **Totale** | **—** | **Attivo** | `33 lab` |
+| **Totale** | **—** | **Attivo** | `34 lab` |
 
 ---
 
@@ -146,10 +146,11 @@ Ho chiuso anche il laboratorio Expert sulla Server-Side Parameter Pollution nei 
 - ✅ [03 - Controlli di sicurezza incoerenti](business-logic/03-inconsistent-security-controls.md)
 - ✅ [04 - Applicazione difettosa delle regole di business](business-logic/04-flawed-enforcement-of-business-rules.md)
 
-🟡 **Practitioner — In corso (`3 / 7`)**
+🟡 **Practitioner — In corso (`4 / 7`)**
 
 - ✅ [05 - Vulnerabilità di logica di basso livello](business-logic/05-low-level-logic-flaw.md)
 - ✅ [06 - Gestione incoerente di input eccezionali](business-logic/06-inconsistent-handling-of-exceptional-input.md)
 - ✅ [07 - Isolamento debole su endpoint dual-use](business-logic/07-weak-isolation-on-dual-use-endpoint.md)
+- ✅ [08 - Validazione insufficiente del flusso di lavoro](business-logic/08-insufficient-workflow-validation.md)
 
-📖 [Indice e checklist Business Logic](business-logic/README.md) — `7 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
+📖 [Indice e checklist Business Logic](business-logic/README.md) — `8 / 12` (4 App · 7 Prac · 1 Exp — ordine PortSwigger)
