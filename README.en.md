@@ -45,59 +45,73 @@ And two results from my other repo, where I measure local and cloud AI models:
 
 ## 🗺️ Map
 
-Which labs each technique comes from, and which cheatsheet covers it. Numbers are the lab numbers in each module.
+Which labs each technique comes from, and which cheatsheet covers it. The numbers on the arrows are the lab numbers in each module.
 
 ```mermaid
 flowchart LR
-  AC_t1["Access Control<br/>01 · 02"] --> t1(["Exposed panels and routes"])
-  AC_t2["Access Control<br/>10 · 11 · 13"] --> t2(["HTTP verb or header<br/>the server trusts"])
-  API_t2["API Testing<br/>01 · 03"] --> t2(["HTTP verb or header<br/>the server trusts"])
-  AC_t3["Access Control<br/>04"] --> t3(["Mass assignment"])
-  API_t3["API Testing<br/>04"] --> t3(["Mass assignment"])
-  AC_t4["Access Control<br/>05–09"] --> t4(["IDOR: changing the ID"])
-  AC_t5["Access Control<br/>03"] --> t5(["Role or identity<br/>set by the client"])
-  AU_t5["Authentication<br/>03 · 08"] --> t5(["Role or identity<br/>set by the client"])
-  BL_t5["Business Logic<br/>07"] --> t5(["Role or identity<br/>set by the client"])
-  AC_t6["Access Control<br/>12"] --> t6(["Skipped steps in a flow"])
-  AU_t6["Authentication<br/>02"] --> t6(["Skipped steps in a flow"])
-  BL_t6["Business Logic<br/>08 · 09"] --> t6(["Skipped steps in a flow"])
-  AU_t7["Authentication<br/>01 · 04–07"] --> t7(["Enumeration<br/>and brute-force"])
-  API_t8["API Testing<br/>02 · 05"] --> t8(["Parameters injected<br/>into an internal API"])
-  BL_t9["Business Logic<br/>01 · 02 · 04 · 05 · 10"] --> t9(["Prices, quantities, coupons"])
-  BL_t10["Business Logic<br/>03 · 06 · 11"] --> t10(["Same data,<br/>different checks"])
-  h[["HTTP methods"]]
-  g[["Technical glossary"]]
-  a[["Authentication<br/>& Session"]]
-  s[["Server-Side<br/>Parameter Pollution"]]
-  n["no cheatsheet<br/>yet"]
+  AC["Access Control"]
+  API["API Testing"]
+  AU["Authentication"]
+  BL["Business Logic"]
+  t4(["IDOR: changing the ID"])
+  t1(["Exposed panels and routes"])
+  t3(["Mass assignment"])
+  t2(["Trusted HTTP verb or header"])
+  t8(["Parameters into an internal API"])
+  t5(["Role or identity from the client"])
+  t6(["Skipped steps in a flow"])
+  t7(["Enumeration and brute-force"])
+  t9(["Prices, quantities, coupons"])
+  t10(["Same data, different checks"])
+  g["Technical glossary"]
+  h["HTTP methods"]
+  s["Parameter Pollution"]
+  a["Authentication & Session"]
+  n["no cheatsheet yet"]
+  AC -->|"05–09"| t4
+  AC -->|"01 · 02"| t1
+  AC -->|"04"| t3
+  API -->|"04"| t3
+  AC -->|"10 · 11 · 13"| t2
+  API -->|"01 · 03"| t2
+  API -->|"02 · 05"| t8
+  AC -->|"03"| t5
+  AU -->|"03 · 08"| t5
+  BL -->|"07"| t5
+  AC -->|"12"| t6
+  AU -->|"02"| t6
+  BL -->|"08 · 09"| t6
+  AU -->|"01 · 04–07"| t7
+  BL -->|"01 · 02 · 04 · 05 · 10"| t9
+  BL -->|"03 · 06 · 11"| t10
+  t4 --> g
   t1 --> g
+  t3 --> g
   t2 --> h
   t2 --> g
-  t3 --> g
-  t4 --> g
+  t8 --> s
+  t8 --> g
   t5 --> g
   t5 --> a
   t6 --> a
   t7 --> a
-  t8 --> s
-  t8 --> g
   t9 -.-> n
   t10 -.-> n
-  classDef AC fill:#2a3fd6,stroke:#2a3fd6,color:#ffffff
-  class AC_t1,AC_t2,AC_t3,AC_t4,AC_t5,AC_t6 AC
-  classDef API fill:#7429b5,stroke:#7429b5,color:#ffffff
-  class API_t2,API_t3,API_t8 API
-  classDef AU fill:#b8400e,stroke:#b8400e,color:#ffffff
-  class AU_t5,AU_t6,AU_t7 AU
-  classDef BL fill:#a51d5d,stroke:#a51d5d,color:#ffffff
-  class BL_t5,BL_t6,BL_t9,BL_t10 BL
+  linkStyle default stroke:#8790b5
+  linkStyle 0,1,2,4,7,10 stroke:#2a3fd6,stroke-width:2px
+  linkStyle 3,5,6 stroke:#7429b5,stroke-width:2px
+  linkStyle 8,11,13 stroke:#b8400e,stroke-width:2px
+  linkStyle 9,12,14,15 stroke:#a51d5d,stroke-width:2px
+  style AC fill:#2a3fd6,stroke:#2a3fd6,color:#ffffff
+  style API fill:#7429b5,stroke:#7429b5,color:#ffffff
+  style AU fill:#b8400e,stroke:#b8400e,color:#ffffff
+  style BL fill:#a51d5d,stroke:#a51d5d,color:#ffffff
   classDef tec fill:#e8ebff,stroke:#8790b5,color:#14161c
-  class t1,t2,t3,t4,t5,t6,t7,t8,t9,t10 tec
+  class t4,t1,t3,t2,t8,t5,t6,t7,t9,t10 tec
   classDef sh fill:#e6f24a,stroke:#a9b51c,color:#14161c
-  class h,g,a,s sh
+  class g,h,s,a sh
   classDef no fill:transparent,stroke:#8790b5,stroke-dasharray:5 4
   class n no
-  linkStyle default stroke:#8790b5
 ```
 
 ## 📚 Cheatsheets
