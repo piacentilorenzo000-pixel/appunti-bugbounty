@@ -1,4 +1,4 @@
-# 🟡 10 - Brute-forcing a stay-logged-in cookie
+# 🟡 09 - Brute-forcing a stay-logged-in cookie
 
 > 🇮🇹 **[Versione Italiana](../../authentication-session/09-brute-forcing-stay-logged-in-cookie.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
 

@@ -5,7 +5,7 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇬🇧 [English Version](../en/access-control/11-controllo-accesso-metodo.md) · 📖 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](../README.md)
+> 🇬🇧 [English Version](../en/access-control/11-method-based-access-control.md) · 📖 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](../README.md)
 
 | Campo | Dettaglio |
 | :--- | :--- |
@@ -19,7 +19,7 @@
 ## Sintesi
 
 Il controllo d'accesso su `/admin-roles` bloccava solo il metodo
-`POST` (`401 Unauthorized`), ma il controller acceptava gli stessi
+`POST` (`401 Unauthorized`), ma il controller accettava gli stessi
 parametri anche via `GET` nella query string. Convertendo la chiamata
 in Repeater ho promosso `wiener` con la sessione di `carlos`.
 

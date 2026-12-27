@@ -1,4 +1,4 @@
-# 🟡 08 - Protezione brute-force difettosa: credenziali multiple per richiesta
+# 🟡 12 - Protezione brute-force difettosa: credenziali multiple per richiesta
 
 > 🇬🇧 **[English Version](../en/authentication-session/12-brute-force-multiple-credentials.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Indice](../README.md)**
 

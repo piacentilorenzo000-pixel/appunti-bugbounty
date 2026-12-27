@@ -1,4 +1,4 @@
-# 🟡 11 - Offline password cracking
+# 🟡 10 - Offline password cracking
 
 > 🇮🇹 **[Versione Italiana](../../authentication-session/10-offline-password-cracking.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
 
