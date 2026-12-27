@@ -9,6 +9,10 @@
 ![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square) ![Focus](https://img.shields.io/badge/Focus-AI_Hacking-8957e5?style=flat-square)
 
+> ⚖️ Everything here comes from training labs. Use these techniques only where you are authorized.
+
+**Related project:** [ai-optimization-lab](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab), local and cloud LLMs for recon, business logic and triage.
+
 ---
 
 ## 📊 Learning Progress

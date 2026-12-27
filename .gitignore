@@ -1,0 +1,23 @@
+# Segreti e chiavi
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Traffico e sessioni (Burp, browser)
+*.burp
+*.har
+*.pcap
+*.pcapng
+cookies*.txt
+
+# Log e file di sistema
+*.log
+.DS_Store
+Thumbs.db
