@@ -1,9 +1,11 @@
 **Italiano** · [English](./README.en.md)
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/banner-phone.svg">
   <img src="assets/banner.svg" width="100%" alt="Appunti Bug Bounty &amp; Web Security">
 </picture>
+</p>
 
 Studio sicurezza web e mi esercito sui laboratori PortSwigger. Di ogni lab che chiudo scrivo cosa ho notato, la richiesta che ho cambiato, la causa e come si corregge.
 

@@ -1,9 +1,11 @@
 [Italiano](README.md) · **English**
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/banner-phone.en.svg">
   <img src="assets/banner.en.svg" width="100%" alt="Bug Bounty &amp; Web Security Notes">
 </picture>
+</p>
 
 I study web security and practise on the PortSwigger labs. For every lab I finish I write down what I noticed, the request I changed, the cause and how to fix it.
 
