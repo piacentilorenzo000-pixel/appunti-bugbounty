@@ -2,7 +2,7 @@
 
 > 🇬🇧 **[English Version](../en/authentication-session/README.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Indice](../README.md)**
 
-Appunti essenziali dei laboratori **Apprentice (`3 / 3`)** e **Practitioner (`0 / 9`)** — formato rapido: `Endpoint` -> `Difetto` -> `Payload / Bypass`.
+Appunti essenziali dei laboratori **Apprentice (`3 / 3`)** e **Practitioner (`5 / 9`)** — formato rapido: `Endpoint` -> `Difetto` -> `Payload / Bypass`.
 
 ---
 
@@ -20,31 +20,19 @@ Appunti essenziali dei laboratori **Apprentice (`3 / 3`)** e **Practitioner (`0 
 
 ---
 
-## 🟡 Practitioner (`0 / 9`)
+## 🟡 Practitioner (`5 / 9`)
 
-### 04 - Enumerazione username tramite risposte leggermente diverse
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+Write-up completi:
 
-### 05 - Enumerazione username tramite tempi di risposta
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+- ✅ [04 - Enumerazione username tramite risposte leggermente diverse](04-username-enumeration-subtly-different-responses.md)
+- ✅ [05 - Enumerazione username tramite tempi di risposta](05-username-enumeration-response-timing.md)
+- ✅ [06 - Protezione brute-force difettosa: blocco IP](06-broken-brute-force-ip-block.md)
+- ✅ [07 - Enumerazione username tramite blocco account](07-username-enumeration-account-lock.md)
+- ✅ [08 - Logica difettosa nella 2FA](08-2fa-broken-logic.md)
 
-### 06 - Protezione brute-force difettosa: blocco IP
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+In pausa:
 
-### 07 - Enumerazione username tramite blocco account
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
-
-### 08 - Brute-force della password tramite cambio password
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
-
-### 09 - Logica difettosa nella 2FA
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
-
-### 10 - Brute-force del cookie stay-logged-in
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
-
-### 11 - Cracking offline della password
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
-
-### 12 - Avvelenamento del reset password tramite middleware
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+- ⏸️ 09 - Brute-force del cookie stay-logged-in
+- ⏸️ 10 - Cracking offline della password
+- ⏸️ 11 - Avvelenamento del reset password tramite middleware
+- ⏸️ 12 - Brute-force della password tramite cambio password

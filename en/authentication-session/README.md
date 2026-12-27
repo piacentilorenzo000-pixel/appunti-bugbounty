@@ -2,7 +2,7 @@
 
 > 🇮🇹 **[Versione Italiana](../../authentication-session/README.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
 
-Concise notes for **Apprentice (`3 / 3`)** and **Practitioner (`0 / 9`)** labs — fast-track format: `Endpoint` -> `Flaw` -> `Payload / Bypass`.
+Concise notes for **Apprentice (`3 / 3`)** and **Practitioner (`5 / 9`)** labs — fast-track format: `Endpoint` -> `Flaw` -> `Payload / Bypass`.
 
 ---
 
@@ -20,31 +20,19 @@ Concise notes for **Apprentice (`3 / 3`)** and **Practitioner (`0 / 9`)** labs �
 
 ---
 
-## 🟡 Practitioner (`0 / 9`)
+## 🟡 Practitioner (`5 / 9`)
 
-### 04 - Username enumeration via subtly different responses
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+Full write-ups:
 
-### 05 - Username enumeration via response timing
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+- ✅ [04 - Username enumeration via subtly different responses](04-username-enumeration-subtly-different-responses.md)
+- ✅ [05 - Username enumeration via response timing](05-username-enumeration-response-timing.md)
+- ✅ [06 - Broken brute-force protection, IP block](06-broken-brute-force-ip-block.md)
+- ✅ [07 - Username enumeration via account lock](07-username-enumeration-account-lock.md)
+- ✅ [08 - 2FA broken logic](08-2fa-broken-logic.md)
 
-### 06 - Broken brute-force protection, IP block
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+On hold:
 
-### 07 - Username enumeration via account lock
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
-
-### 08 - Broken brute-force protection, multiple credentials per request
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
-
-### 09 - 2FA broken logic
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
-
-### 10 - Brute-forcing a stay-logged-in cookie
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
-
-### 11 - Offline password cracking
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
-
-### 12 - Password reset poisoning via middleware
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+- ⏸️ 09 - Brute-forcing a stay-logged-in cookie
+- ⏸️ 10 - Offline password cracking
+- ⏸️ 11 - Password reset poisoning via middleware
+- ⏸️ 12 - Broken brute-force protection, multiple credentials per request
