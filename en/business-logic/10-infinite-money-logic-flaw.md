@@ -28,7 +28,7 @@ with `SIGNUP30`, `-$401.10`).
 
 - **Observation:** `SIGNUP30` is not single-use and discounts gift
   cards while redemption still credits their full nominal value.
-- **Setup:** repeatedly purchased gift cards with `SIGNUP30`, loaded
+- **Setup:** repeatedly purchased `$10` gift cards with `SIGNUP30`, loaded
   91 codes into Burp Intruder (*Sniper* attack, *Simple list*) against
   `POST /gift-card`, and redeemed until reaching the target balance.
 

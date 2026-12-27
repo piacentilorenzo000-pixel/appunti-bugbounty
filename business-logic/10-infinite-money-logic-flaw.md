@@ -28,7 +28,7 @@ Leather Jacket` (totale `$935.90` con `SIGNUP30`, `-$401.10`).
 
 - **Osservazione:** il codice `SIGNUP30` non è monouso e riduce il
   prezzo delle gift card pur mantenendone intatto il valore al riscatto.
-- **Setup:** acquisto ciclico di gift card con sconto `SIGNUP30`,
+- **Setup:** acquisto ciclico di gift card da `$10` con sconto `SIGNUP30`,
   raccolta dei codici e invio in Burp Intruder (attacco *Sniper*,
   *Simple list*, 91 payload) verso `POST /gift-card` fino a raggiungere
   il credito necessario per l'ordine finale.
