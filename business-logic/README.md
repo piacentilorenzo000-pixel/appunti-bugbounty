@@ -7,8 +7,8 @@
 ![Platform: PortSwigger](../assets/badges/Platform-PortSwigger.svg)
 ![Docs: IT](../assets/badges/Docs-IT.svg)
 
-> Indice dei 12 laboratori **Business Logic**, con i write-up degli 11 completati
-> (4 Apprentice · 7 Practitioner · 1 Expert).
+> Indice dei 12 laboratori **Business Logic** (4 Apprentice · 7 Practitioner · 1 Expert),
+> con i write-up degli 11 completati.
 > L'Expert è incluso per i parser differential B2B.
 
 ## Ordine Lab (PortSwigger)
