@@ -35,4 +35,4 @@ On hold:
 - 09 - Brute-forcing a stay-logged-in cookie
 - 10 - Offline password cracking
 - 11 - Password reset poisoning via middleware
-- 12 - Broken brute-force protection, multiple credentials per request
+- 12 - Password brute-force via password change

@@ -117,7 +117,7 @@ I also completed the Expert lab on Server-Side Parameter Pollution in RESTful pa
 | 09 | Brute-forcing a stay-logged-in cookie | Practitioner | Paused |
 | 10 | Offline password cracking | Practitioner | Paused |
 | 11 | Password reset poisoning via middleware | Practitioner | Paused |
-| 12 | Broken brute-force protection, multiple credentials per request | Practitioner | Paused |
+| 12 | Password brute-force via password change | Practitioner | Paused |
 
 > **Paused:** focus on **Business Logic**; Labs `09–12` on hold.
 

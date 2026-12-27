@@ -7,7 +7,7 @@
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger-ff6633?style=flat-square)
 ![Docs](https://img.shields.io/badge/Docs-IT-0969da?style=flat-square)
 
-> Write-up e checklist sui 12 laboratori **Business Logic**
+> Indice dei 12 laboratori **Business Logic**, con i write-up degli 11 completati
 > (4 Apprentice · 7 Practitioner · 1 Expert).
 > L'Expert è incluso per alto ROI su parser differential B2B.
 
