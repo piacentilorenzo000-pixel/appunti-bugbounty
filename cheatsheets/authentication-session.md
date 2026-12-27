@@ -1,12 +1,12 @@
-# 🔑 Authentication & Session — Guida Operativa (High-ROI)
+**Italiano** · [English](../en/cheatsheets/authentication-session.md) · [Indice generale](../README.md)
 
-> 🇬🇧 **[English Version](../en/cheatsheets/authentication-session.md)** · 🏠 **[Torna all'Indice](../README.md)**
+# Authentication & Session — Guida Operativa (High-ROI)
 
 Raccolta pratica delle tecniche ad alta resa su login, gestione sessioni, 2FA e flussi di password reset (focus su **Apprentice** e **Practitioner**).
 
 ---
 
-## 🛠️ 1. Burp Intruder & Segnali da Monitorare
+## 1. Burp Intruder & Segnali da Monitorare
 
 | Modalità | Quando usarla | Segnali chiave nei risultati |
 | :--- | :--- | :--- |
@@ -16,7 +16,7 @@ Raccolta pratica delle tecniche ad alta resa su login, gestione sessioni, 2FA e 
 
 ---
 
-## 🎯 2. Vettori ad Alta Resa
+## 2. Vettori ad Alta Resa
 
 ### A. Enumerazione & Bypass Rate-Limit
 * **Risposte e tempi:** confronta sempre corpo, lunghezza e tempo di risposta tra utente valido e inesistente (password molto lunghe amplificano il ritardo dell'hash).

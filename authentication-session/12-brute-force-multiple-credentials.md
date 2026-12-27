@@ -1,5 +1,5 @@
-# 🟡 12 - Protezione brute-force difettosa: credenziali multiple per richiesta
+# Lab 12 — Protezione brute-force difettosa: credenziali multiple per richiesta
 
-> 🇬🇧 **[English Version](../en/authentication-session/12-brute-force-multiple-credentials.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Indice](../README.md)**
+**Italiano** · [English](../en/authentication-session/12-brute-force-multiple-credentials.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+> In pausa: lab non ancora svolto.

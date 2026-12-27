@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../business-logic/03-inconsistent-security-controls.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../business-logic/03-inconsistent-security-controls.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | **1 min 20 s** (80 s) |
+| **Time spent** | **1 min 20 s** (80 s) |
 | **Session note** | Missing email re-verification on profile update vs registration |
 | **Tool** | Browser (no HTTP tampering needed) |
 | **Class** | Inconsistent Security Controls / Privilege Escalation (CWE-840, CWE-863) |

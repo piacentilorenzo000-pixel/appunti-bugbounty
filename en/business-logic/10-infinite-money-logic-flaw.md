@@ -5,17 +5,16 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../business-logic/10-infinite-money-logic-flaw.md)
-> · 📘 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../business-logic/10-infinite-money-logic-flaw.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
-| Status | Solved |
-| Difficulty | Practitioner |
-| Actual time | 5 min (spotted in 30 s; slowed by Community Intruder) |
-| Session notes | Reusable `SIGNUP30` coupon on gift cards; 91 codes via Intruder |
-| Tool | Burp Suite Community (Intruder — Sniper) |
-| Class | Business Logic Flaw / Credit Cycle Abuse (CWE-840) |
+| **Status** | Solved |
+| **Difficulty** | Practitioner |
+| **Time spent** | 5 min (spotted in 30 s; slowed by Community Intruder) |
+| **Session note** | Reusable `SIGNUP30` coupon on gift cards; 91 codes via Intruder |
+| **Tool** | Burp Suite Community (Intruder — Sniper) |
+| **Class** | Business Logic Flaw / Credit Cycle Abuse (CWE-840) |
 
 ## Summary
 
@@ -25,7 +24,7 @@ redeeming them at full face value via Burp Intruder grows store credit
 until it covers `Lightweight "l33t" Leather Jacket` (`$935.90` total
 with `SIGNUP30`, `-$401.10`).
 
-## Mechanism and Attack
+## Mechanism & Attack
 
 - **Observation:** `SIGNUP30` is not single-use and discounts gift
   cards while redemption still credits their full nominal value.
@@ -47,7 +46,7 @@ csrf=<csrf-token>&gift-card=<gift-card-code>
 # 3. Redeem until reaching $935.90 ($1337.00 - $401.10 SIGNUP30)
 ```
 
-## Remediation & VDP Notes
+## Prevention & VDP Notes
 
 - Exclude gift cards from promo discounts, enforce single-use coupon
   redemption per account server-side, and track paid vs. credited

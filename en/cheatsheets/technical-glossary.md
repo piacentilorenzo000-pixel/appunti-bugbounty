@@ -1,13 +1,15 @@
-# 📖 Technical Glossary: Web Security & HTTP Protocol
+[Italiano](../../cheatsheets/glossario-tecnico.md) · **English** · [Main index](../../README.en.md)
+
+# Technical Glossary: Web Security & HTTP Protocol
 
 > [!NOTE]
 > **Why this file:** practical reference of core web architecture, HTTP, access control, and API testing concepts explained directly and operationally, keeping clear what happens between client, proxy, and server while testing a target.
 
-**Quick navigation:** [1. Architecture & HTTP](#1--web-architecture--http-anatomy) · [2. Verbs & Headers](#2--http-verbs--control-headers) · [3. Access Control](#3--access-control--authentication) · [4. API Testing](#4--api-testing--application-vulnerabilities)
+**Quick navigation:** [1. Architecture & HTTP](#1-web-architecture--http-anatomy) · [2. Verbs & Headers](#2-http-verbs--control-headers) · [3. Access Control](#3-access-control--authentication) · [4. API Testing](#4-api-testing--application-vulnerabilities)
 
 ---
 
-## 1. 🏗️ Web Architecture & HTTP Anatomy
+## 1. Web Architecture & HTTP Anatomy
 
 ### Anatomy of an HTTP Request
 An HTTP request is divided into **three distinct zones** separated by a blank line:
@@ -33,7 +35,7 @@ Cookie: session=xyz123
 
 ---
 
-## 2. ⚙️ HTTP Verbs & Control Headers
+## 2. HTTP Verbs & Control Headers
 
 ### HTTP Method Properties
 * **Safe Method:** designed to retrieve data without altering server state (`GET`, `HEAD`, `OPTIONS`). In practice, poorly built apps sometimes modify state even via `GET`.
@@ -43,9 +45,9 @@ Cookie: session=xyz123
 ### Idempotency in Practice
 | Request | Idempotent? | Effect of repeating the call multiple times |
 | :--- | :---: | :--- |
-| `DELETE /api/users/42` | ✅ Yes | The first call deletes user `42`; subsequent calls leave the final state unchanged. |
-| `PUT /api/users/42` (`name=Luke`) | ✅ Yes | Setting the name to `Luke` once or five times produces the exact same state. |
-| `POST /api/orders` | ❌ No | Sending the request twice creates two separate orders in the database. |
+| `DELETE /api/users/42` | Yes | The first call deletes user `42`; subsequent calls leave the final state unchanged. |
+| `PUT /api/users/42` (`name=Luke`) | Yes | Setting the name to `Luke` once or five times produces the exact same state. |
+| `POST /api/orders` | No | Sending the request twice creates two separate orders in the database. |
 
 ### Useful Headers & Status Codes
 | Term | Usage / Meaning | Practical Example |
@@ -58,7 +60,7 @@ Cookie: session=xyz123
 
 ---
 
-## 3. 🛡️ Access Control & Authentication
+## 3. Access Control & Authentication
 
 ### Authentication vs Authorization
 | Concept | Key Question | Practical Example |
@@ -79,7 +81,7 @@ Cookie: session=xyz123
 
 ---
 
-## 4. 🔌 API Testing & Application Vulnerabilities
+## 4. API Testing & Application Vulnerabilities
 
 | Term | Scope | What it is & how to spot it | Practical Example |
 | :--- | :--- | :--- | :--- |

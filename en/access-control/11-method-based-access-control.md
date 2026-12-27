@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/11-controllo-accesso-metodo.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/11-controllo-accesso-metodo.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Practitioner |
-| **Effective time** | N/A (not recorded) |
+| **Time spent** | N/A (not recorded) |
 | **Session note** | Stale admin cookie left in Repeater after logout; `POST`/`PUT` bias |
 | **Tool** | Burp Suite (Repeater) |
 | **Class** | Method-Based Access Control Bypass (CWE-284, CWE-650) |

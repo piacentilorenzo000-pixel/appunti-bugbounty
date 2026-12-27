@@ -5,14 +5,14 @@
 ![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇮🇹 **[Versione Italiana](../../authentication-session/07-username-enumeration-account-lock.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
+[Italiano](../../authentication-session/07-username-enumeration-account-lock.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
 | Field | Detail |
 | :--- | :--- |
-| **Status** | Completed |
-| **Level** | Practitioner |
-| **Actual time** | **10–15 min** (logic) + setup fatigue |
-| **Session notes** | Burp/Ollama setup beforehand; initial `504` and half wordlist trimmed |
+| **Status** | Solved |
+| **Difficulty** | Practitioner |
+| **Time spent** | **10–15 min** (logic) + setup fatigue |
+| **Session note** | Burp/Ollama setup beforehand; initial `504` and half wordlist trimmed |
 | **Tool** | Burp Suite + **Turbo Intruder** (Jython 2.7) |
 | **Class** | Username Enumeration via Account Lock (CWE-204, CWE-307) |
 
@@ -42,6 +42,6 @@ Account lockout triggered after a few failures only for existing users. Even whi
 - **Cause:** lockout only on existing accounts and password checks still active during lockout.
 - **Fix:** identical responses and lockout for real and fake users, rate limit per `(account, IP)`, stop credential checks while locked, MFA.
 
-## B2B SaaS Relevance
+## B2B SaaS Takeaway
 
 On multi-tenant logins, asymmetric lockout responses let attackers enumerate corporate emails and spot weak passwords without `302` redirects. Keep heavy tool setup separate from lab sessions.

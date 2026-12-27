@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../business-logic/05-low-level-logic-flaw.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../business-logic/05-low-level-logic-flaw.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Practitioner |
-| **Effective time** | **10 min** |
+| **Time spent** | **10 min** |
 | **Session note** | Signed `int32` integer overflow on cart total via Turbo Intruder |
 | **Tool** | Burp Suite (Repeater, Turbo Intruder) |
 | **Class** | Integer Overflow / Low-Level Logic Flaw (CWE-190, CWE-840) |

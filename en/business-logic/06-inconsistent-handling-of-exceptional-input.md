@@ -5,17 +5,16 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../business-logic/06-inconsistent-handling-of-exceptional-input.md)
-> · 📘 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../business-logic/06-inconsistent-handling-of-exceptional-input.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
-| Status | Solved |
-| Difficulty | Practitioner |
-| Actual time | — |
-| Session notes | Email truncation at 255 chars (238 + 17) — minimal hint |
-| Tool | Burp Suite Community (Repeater, Email client) |
-| Class | Input Truncation / Logic Flaw (CWE-20, CWE-840) |
+| **Status** | Solved |
+| **Difficulty** | Practitioner |
+| **Time spent** | — |
+| **Session note** | Email truncation at 255 chars (238 + 17) — minimal hint |
+| **Tool** | Burp Suite Community (Repeater, Email client) |
+| **Class** | Input Truncation / Logic Flaw (CWE-20, CWE-840) |
 
 ## Summary
 
@@ -26,7 +25,7 @@ sending `255 - 17 = 238` prefix characters followed by
 the controlled mail server while the stored value ends with
 `@dontwannacry.com`, granting admin privileges.
 
-## Mechanism and Attack
+## Mechanism & Attack
 
 - **Observation:** submitting an oversized local-part before `@`
   causes no error, yet the account page displays the email truncated
@@ -47,7 +46,7 @@ username=test&email=<238x 'a'>%40dontwannacry.com.<subdomain>&password=test
 # Stored value (255 chars): <238x 'a'>@dontwannacry.com
 ```
 
-## Remediation & VDP Notes
+## Prevention & VDP Notes
 
 - Never trust a `200`/`302` `POST` response alone: always diff the
   **stored** value (`GET` profile/API) and test boundary lengths

@@ -1,12 +1,12 @@
-# 🔑 Authentication & Session — High-ROI Field Guide
+[Italiano](../../cheatsheets/authentication-session.md) · **English** · [Main index](../../README.en.md)
 
-> 🇮🇹 **[Versione Italiana](../../cheatsheets/authentication-session.md)** · 🏠 **[Back to Index](../../README.en.md)**
+# Authentication & Session — High-ROI Field Guide
 
 Practical notes on high-ROI vulnerabilities across login flows, session management, 2FA, and password reset (focused on **Apprentice** and **Practitioner**).
 
 ---
 
-## 🛠️ 1. Burp Intruder & Key Signals
+## 1. Burp Intruder & Key Signals
 
 | Attack Mode | Best Use Case | Signals to Watch |
 | :--- | :--- | :--- |
@@ -16,7 +16,7 @@ Practical notes on high-ROI vulnerabilities across login flows, session manageme
 
 ---
 
-## 🎯 2. High-ROI Attack Vectors
+## 2. High-ROI Attack Vectors
 
 ### A. Enumeration & Rate-Limit Bypass
 * **Responses & timing:** compare body, length, and response time between valid and invalid users (long passwords amplify password-hashing delays).

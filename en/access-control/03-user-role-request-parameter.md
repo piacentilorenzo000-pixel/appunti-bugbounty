@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/03-user-role-request-parameter.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/03-user-role-request-parameter.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | N/A (not recorded) |
+| **Time spent** | N/A (not recorded) |
 | **Session note** | Escalated by changing `Admin=false` to `Admin=true` |
 | **Tool** | Burp Suite (Repeater) |
 | **Class** | Client-Controlled Role Flag (CWE-284, CWE-472) |

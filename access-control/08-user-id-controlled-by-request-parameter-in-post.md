@@ -5,7 +5,7 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇬🇧 [English Version](../en/access-control/08-user-id-controlled-by-request-parameter-in-post.md) · 📖 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](../README.md)
+**Italiano** · [English](../en/access-control/08-user-id-controlled-by-request-parameter-in-post.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |

@@ -1,18 +1,18 @@
 # Lab 11 — Authentication bypass via encryption oracle
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-PortSwigger-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business_Logic-0969da?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> [Versione Italiana](../../business-logic/11-authentication-bypass-via-encryption-oracle.md) | [Cheatsheet](../../cheatsheets/) | [Index](../../README.en.md)
+[Italiano](../../business-logic/11-authentication-bypass-via-encryption-oracle.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved (with video walkthrough) |
 | **Difficulty** | Practitioner |
-| **Actual time** | — |
-| **Session notes** | Solved following Rana Khalil's video due to missing block-cipher/padding fundamentals. Not reproducible solo right now, and I will not invest extra time given the low ROI for 2027 B2B SaaS/AI VDPs. Key takeaway kept: spotting at a glance when two separate values are encrypted with the same scheme. |
+| **Time spent** | — |
+| **Session note** | Solved following Rana Khalil's video due to missing block-cipher/padding fundamentals. Not reproducible solo right now, and I will not invest extra time given the low ROI for 2027 B2B SaaS/AI VDPs. Key takeaway kept: spotting at a glance when two separate values are encrypted with the same scheme. |
 | **Tool** | Burp Suite Community (`Repeater`, `Decoder`) + Python 3 |
 | **Class** | Encryption Oracle / Block Cipher Reuse (Business Logic) |
 
@@ -31,7 +31,7 @@ sessions, signed JWTs, or AES-GCM). The useful skill retained is
 recognizing at a glance when two opaque tokens share the same
 encryption format.
 
-## Mechanism and Attack
+## Mechanism & Attack
 
 * **Observation:** After `URL-decode` and `Base64-decode`, both
   `notification` and `stay-logged-in` are opaque multiples of 16
@@ -63,7 +63,7 @@ Host: <lab-id>.web-security-academy.net
 Cookie: stay-logged-in=<forged-stay-logged-in>
 ```
 
-## Prevention and VDP Notes
+## Prevention & VDP Notes
 
 * **Prevention:** Use authenticated encryption (e.g., AES-GCM) or
   HMAC, isolate keys per feature, and prefer opaque server-side

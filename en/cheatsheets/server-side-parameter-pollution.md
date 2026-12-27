@@ -1,10 +1,12 @@
-# 🧩 Server-Side Parameter Pollution (SSPP) & API Mapping
+[Italiano](../../cheatsheets/server-side-parameter-pollution.md) · **English** · [Main index](../../README.en.md)
+
+# Server-Side Parameter Pollution (SSPP) & API Mapping
 
 > **Goal:** manipulate internal HTTP requests built by the back-end using URL-encoded syntax and leverage verbose API error messages to uncover hidden parameters and fields.
 
 ---
 
-## 🔄 How the Internal Request Flow Works
+## How the Internal Request Flow Works
 
 In modern architectures, the public endpoint contacted by the browser often does not query the database directly, acting instead as a proxy toward a private microservice API:
 
@@ -17,7 +19,7 @@ If the front-end embeds user input into the internal query string without proper
 
 ---
 
-## 🔣 Key Query Syntax Characters (Always URL-Encoded)
+## Key Query Syntax Characters (Always URL-Encoded)
 
 | Character | URL-Encoded | Effect on Internal Query | Example Payload |
 | :--- | :---: | :--- | :--- |
@@ -32,7 +34,7 @@ If the front-end embeds user input into the internal query string without proper
 
 ---
 
-## 🩺 Verbose Error Reconnaissance Playbook
+## Verbose Error Reconnaissance Playbook
 
 In **Burp Repeater**, follow three structured steps while monitoring status codes and JSON error payloads:
 
@@ -48,7 +50,7 @@ In **Burp Repeater**, follow three structured steps while monitoring status code
 
 ---
 
-## 🛣️ SSPP in URL Path vs Query String
+## SSPP in URL Path vs Query String
 
 When you submit input to the front-end, it often gets forwarded into an internal API request. Your first step is figuring out **where** your input lands in that server-to-server call: after the `?` (query string) or directly inside the route itself (URL path).
 

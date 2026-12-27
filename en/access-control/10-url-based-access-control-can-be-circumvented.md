@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/10-url-based-access-control-can-be-circumvented.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/10-url-based-access-control-can-be-circumvented.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Practitioner |
-| **Effective time** | **6–8 min** (after initial front/back-end theory) |
+| **Time spent** | **6–8 min** (after initial front/back-end theory) |
 | **Session note** | First Practitioner lab: keep query string outside header |
 | **Tool** | Burp Suite (Repeater) |
 | **Class** | URL-Based Access Control Bypass (CWE-284, CWE-436) |

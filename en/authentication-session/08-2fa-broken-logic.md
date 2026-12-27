@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../authentication-session/08-2fa-broken-logic.md) · 📖 [Cheatsheet](../../cheatsheets/authentication-session.md) · 🏠 [Index](../../README.en.md)
+[Italiano](../../authentication-session/08-2fa-broken-logic.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Practitioner |
-| **Effective time** | **11 min** |
+| **Time spent** | **11 min** |
 | **Session note** | Spotted `verify=wiener` cookie right away; solved solo |
 | **Tool** | Burp Suite (Repeater) + **Turbo Intruder** (Jython 2.7) |
 | **Class** | Broken 2FA Logic / Auth Bypass (CWE-287, CWE-307) |

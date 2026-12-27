@@ -1,5 +1,5 @@
-# 🟡 11 - Avvelenamento del reset password tramite middleware
+# Lab 11 — Avvelenamento del reset password tramite middleware
 
-> 🇬🇧 **[English Version](../en/authentication-session/11-password-reset-poisoning-middleware.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Indice](../README.md)**
+**Italiano** · [English](../en/authentication-session/11-password-reset-poisoning-middleware.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+> In pausa: lab non ancora svolto.

@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../authentication-session/06-broken-brute-force-ip-block.md) · 📖 [Cheatsheet](../../cheatsheets/authentication-session.md) · 🏠 [Index](../../README.en.md)
+[Italiano](../../authentication-session/06-broken-brute-force-ip-block.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Practitioner |
-| **Effective time** | **10 min** (2 min logic + 8 min slow Intruder) |
+| **Time spent** | **10 min** (2 min logic + 8 min slow Intruder) |
 | **Session note** | Parallel local AI setup (Ollama `tutor` + `bizlogic`) |
 | **Tool** | Burp Suite (Intruder — Pitchfork) |
 | **Class** | Broken Brute-Force Protection / Counter Reset (CWE-307) |

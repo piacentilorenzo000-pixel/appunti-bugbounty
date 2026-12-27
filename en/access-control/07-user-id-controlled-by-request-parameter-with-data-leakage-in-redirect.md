@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | **8 min** (date: `2026-12-12`) |
+| **Time spent** | **8 min** (date: `2026-12-12`) |
 | **Session note** | Quick recon both authenticated and unauthenticated |
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | Broken Access Control / Data Leakage in Redirect (CWE-284, CWE-639) |

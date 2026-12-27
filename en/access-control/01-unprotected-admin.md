@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/01-unprotected-admin.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/01-unprotected-admin.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | N/A (not recorded) |
+| **Time spent** | N/A (not recorded) |
 | **Session note** | Admin path exposed in `/robots.txt` |
 | **Tool** | Browser |
 | **Class** | Unprotected Admin Functionality (CWE-284, CWE-425) |

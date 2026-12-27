@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/08-user-id-controlled-by-request-parameter-in-post.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/08-user-id-controlled-by-request-parameter-in-post.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | **40 min** (stalled by `admin` vs `administrator` typo) |
+| **Time spent** | **40 min** (stalled by `admin` vs `administrator` typo) |
 | **Session note** | Avoid noisy method/host edits; keep a clean baseline |
 | **Tool** | Burp Suite (Proxy, HTTP history, Repeater) |
 | **Class** | Broken Access Control / IDOR in POST (CWE-284, CWE-639) |

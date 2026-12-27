@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../authentication-session/02-2fa-simple-bypass.md) · 📖 [Cheatsheet](../../cheatsheets/authentication-session.md) · 🏠 [Index](../../README.en.md)
+[Italiano](../../authentication-session/02-2fa-simple-bypass.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | N/A (not recorded) |
+| **Time spent** | N/A (not recorded) |
 | **Session note** | Skipped `/login2` by requesting `/my-account` directly |
 | **Tool** | Burp Suite (Proxy / Repeater) / Browser |
 | **Class** | 2FA Simple Bypass (CWE-287, CWE-288) |

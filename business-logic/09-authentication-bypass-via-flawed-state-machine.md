@@ -1,21 +1,20 @@
-# Lab 09 - Bypass autenticazione tramite macchina a stati difettosa
+# Lab 09 — Bypass autenticazione tramite macchina a stati difettosa
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea043?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇬🇧 [English Version](../en/business-logic/09-authentication-bypass-via-flawed-state-machine.md)
-> · 📘 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](README.md)
+**Italiano** · [English](../en/business-logic/09-authentication-bypass-via-flawed-state-machine.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |
-| Stato | Completato |
-| Livello | Practitioner |
-| Tempo effettivo | 28 min (20 min tentativi + 5 min studio Intercept + 3 min exploit) |
-| Note sessione | Prima soluzione consultata; studiato Burp Intercept; drop GET ruolo |
-| Strumento | Burp Suite (Proxy Intercept) |
-| Classe | Broken Authentication / State Machine Flaw (CWE-288, CWE-841) |
+| **Stato** | Completato |
+| **Livello** | Practitioner |
+| **Tempo effettivo** | 28 min (20 min tentativi + 5 min studio Intercept + 3 min exploit) |
+| **Note sessione** | Prima soluzione consultata; studiato Burp Intercept; drop GET ruolo |
+| **Strumento** | Burp Suite (Proxy Intercept) |
+| **Classe** | Broken Authentication / State Machine Flaw (CWE-288, CWE-841) |
 
 ## Sintesi
 
@@ -46,6 +45,6 @@ Host: <lab-id>.web-security-academy.net
 
 ## Prevenzione e Note VDP
 
-- Validare ruolo, identita' e completamento di ogni passaggio in modo
+- Validare ruolo, identità e completamento di ogni passaggio in modo
   atomico sul server, senza affidarsi a transizioni parziali o
   richieste di ruolo saltabili.

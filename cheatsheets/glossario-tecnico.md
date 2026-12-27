@@ -1,13 +1,15 @@
-# 📖 Glossario Tecnico: Web Security & Protocollo HTTP
+**Italiano** · [English](../en/cheatsheets/technical-glossary.md) · [Indice generale](../README.md)
+
+# Glossario Tecnico: Web Security & Protocollo HTTP
 
 > [!NOTE]
 > **Perché questo file:** raccolta pratica dei concetti chiave di architettura web, HTTP, controllo d'accesso e API testing spiegati in modo diretto e operativo, per avere sempre chiaro cosa succede tra client, proxy e server durante l'analisi di un target.
 
-**Indice rapido:** [1. Architettura & HTTP](#1--architettura-web--anatomia-http) · [2. Verbi & Header](#2--verbi-http--header-di-controllo) · [3. Controllo d'Accesso](#3--controllo-daccesso--autenticazione) · [4. API Testing](#4--api-testing--vulnerabilità-applicative)
+**Indice rapido:** [1. Architettura & HTTP](#1-architettura-web--anatomia-http) · [2. Verbi & Header](#2-verbi-http--header-di-controllo) · [3. Controllo d'Accesso](#3-controllo-daccesso--autenticazione) · [4. API Testing](#4-api-testing--vulnerabilità-applicative)
 
 ---
 
-## 1. 🏗️ Architettura Web & Anatomia HTTP
+## 1. Architettura Web & Anatomia HTTP
 
 ### Anatomia di una richiesta HTTP
 Una richiesta HTTP si divide in **tre zone distinte** separate da una riga vuota:
@@ -33,7 +35,7 @@ Cookie: session=xyz123
 
 ---
 
-## 2. ⚙️ Verbi HTTP & Header di Controllo
+## 2. Verbi HTTP & Header di Controllo
 
 ### Proprietà dei metodi HTTP
 * **Safe (Sicuro):** serve per leggere senza alterare lo stato del server (`GET`, `HEAD`, `OPTIONS`). Nella pratica alcune app modificano dati anche su `GET`.
@@ -43,9 +45,9 @@ Cookie: session=xyz123
 ### Idempotenza in pratica
 | Richiesta | Idempotente? | Effetto ripetendo la chiamata più volte |
 | :--- | :---: | :--- |
-| `DELETE /api/utenti/42` | ✅ Sì | La prima chiamata elimina l'utente `42`; dalle successive lo stato finale non cambia. |
-| `PUT /api/utenti/42` (`nome=Luca`) | ✅ Sì | Impostare il nome su `Luca` una o cinque volte produce lo stesso identico stato. |
-| `POST /api/ordini` | ❌ No | Inviare due volte la richiesta crea due ordini distinti nel database. |
+| `DELETE /api/utenti/42` | Sì | La prima chiamata elimina l'utente `42`; dalle successive lo stato finale non cambia. |
+| `PUT /api/utenti/42` (`nome=Luca`) | Sì | Impostare il nome su `Luca` una o cinque volte produce lo stesso identico stato. |
+| `POST /api/ordini` | No | Inviare due volte la richiesta crea due ordini distinti nel database. |
 
 ### Header e status code utili
 | Termine | Uso / Significato | Esempio pratico |
@@ -58,7 +60,7 @@ Cookie: session=xyz123
 
 ---
 
-## 3. 🛡️ Controllo d'Accesso & Autenticazione
+## 3. Controllo d'Accesso & Autenticazione
 
 ### Autenticazione vs Autorizzazione
 | Concetto | Domanda chiave | Esempio pratico |
@@ -79,7 +81,7 @@ Cookie: session=xyz123
 
 ---
 
-## 4. 🔌 API Testing & Vulnerabilità Applicative
+## 4. API Testing & Vulnerabilità Applicative
 
 | Termine | Ambito | Cos'è e come si riconosce | Esempio pratico |
 | :--- | :--- | :--- | :--- |

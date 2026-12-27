@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/13-referer-based-access-control.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/13-referer-based-access-control.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Practitioner |
-| **Effective time** | **2 min** |
+| **Time spent** | **2 min** |
 | **Session note** | Reused Lab 12 symmetry (`downgrade` -> `upgrade` on `GET`) |
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | Referer-Based Access Control (CWE-284, CWE-293) |

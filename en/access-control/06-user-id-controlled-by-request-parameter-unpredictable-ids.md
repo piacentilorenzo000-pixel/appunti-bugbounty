@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | N/A (date: `2026-12-11`) |
+| **Time spent** | N/A (date: `2026-12-11`) |
 | **Session note** | Initial thinking too linear (tried guessing ID first) |
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | IDOR with Unpredictable IDs (CWE-639, CWE-200) |

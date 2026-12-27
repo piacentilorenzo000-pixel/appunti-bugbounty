@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../authentication-session/03-password-reset-broken-logic.md) · 📖 [Cheatsheet](../../cheatsheets/authentication-session.md) · 🏠 [Index](../../README.en.md)
+[Italiano](../../authentication-session/03-password-reset-broken-logic.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | N/A (not recorded) |
+| **Time spent** | N/A (not recorded) |
 | **Session note** | Token unbound to user; overwrote `username` in POST body |
 | **Tool** | Burp Suite (Proxy / Repeater) |
 | **Class** | Password Reset Broken Logic (CWE-640, CWE-287) |

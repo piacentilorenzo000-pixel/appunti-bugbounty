@@ -1,5 +1,5 @@
-# 🟡 12 - Broken brute-force protection, multiple credentials per request
+# Lab 12 — Broken brute-force protection, multiple credentials per request
 
-> 🇮🇹 **[Versione Italiana](../../authentication-session/12-brute-force-multiple-credentials.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
+[Italiano](../../authentication-session/12-brute-force-multiple-credentials.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+> Paused: lab not solved yet.

@@ -1,15 +1,15 @@
-# Lab 11 — Authentication bypass via encryption oracle
+# Lab 11 — Bypass autenticazione tramite oracle di cifratura
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-PortSwigger-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business_Logic-0969da?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> [English Version](../en/business-logic/11-authentication-bypass-via-encryption-oracle.md) | [Cheatsheet](../cheatsheets/) | [Indice](../README.md)
+**Italiano** · [English](../en/business-logic/11-authentication-bypass-via-encryption-oracle.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |
-| **Stato** | Solved (con walkthrough video) |
+| **Stato** | Completato (con walkthrough video) |
 | **Livello** | Practitioner |
 | **Tempo effettivo** | — |
 | **Note sessione** | Risolto seguendo il video di Rana Khalil per mancanza di basi su cifratura a blocchi (AES/padding). Non riproducibile da solo e nessun ulteriore tempo investito visto il basso ROI verso VDP SaaS B2B/AI 2027. Portato comunque a casa il colpo d'occhio per riconoscere a occhio quando due informazioni diverse sono cifrate allo stesso modo. |

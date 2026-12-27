@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../authentication-session/05-username-enumeration-response-timing.md) · 📖 [Cheatsheet](../../cheatsheets/authentication-session.md) · 🏠 [Index](../../README.en.md)
+[Italiano](../../authentication-session/05-username-enumeration-response-timing.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Practitioner |
-| **Effective time** | **6 min** |
+| **Time spent** | **6 min** |
 | **Session note** | IP bypass via `X-Forwarded-For` + anomalous ms delay |
 | **Tool** | Burp Suite (Intruder — Pitchfork, Repeater) |
 | **Class** | Username Enumeration via Response Timing (CWE-208, CWE-204) |

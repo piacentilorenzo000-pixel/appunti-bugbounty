@@ -5,17 +5,16 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇬🇧 [English Version](../en/business-logic/08-insufficient-workflow-validation.md)
-> · 📘 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](README.md)
+**Italiano** · [English](../en/business-logic/08-insufficient-workflow-validation.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |
-| Stato | Completato |
-| Livello | Practitioner |
-| Tempo effettivo | ~4 min |
-| Note sessione | Checkout legato alla sessione; sostituito articolo nel carrello |
-| Strumento | Burp Suite (Repeater) |
-| Classe | Logic Flaw / CWE-841 |
+| **Stato** | Completato |
+| **Livello** | Practitioner |
+| **Tempo effettivo** | ~4 min |
+| **Note sessione** | Checkout legato alla sessione; sostituito articolo nel carrello |
+| **Strumento** | Burp Suite (Repeater) |
+| **Classe** | Logic Flaw / CWE-841 |
 
 ## Sintesi
 
@@ -23,7 +22,7 @@ Il flusso di acquisto non lega l'autorizzazione di spesa allo stato
 effettivo del carrello al momento della conferma: completando prima un
 ordine entro il budget e poi sostituendo nel carrello l'articolo con
 `Lightweight "l33t" Leather Jacket`, la conferma finale accetta il
-nuovo contenuto sul lato sessione[cite: 21].
+nuovo contenuto sul lato sessione.
 
 ## Meccanismo e Attacco
 
@@ -31,7 +30,7 @@ nuovo contenuto sul lato sessione[cite: 21].
   sessione senza ri-verificare il totale contro il credito residuo.
 - **Setup:** acquisto iniziale di un articolo nel budget, analisi in
   Repeater del flusso `POST /cart/checkout`, sostituzione del prodotto
-  nel carrello con la giacca e conferma finale[cite: 21].
+  nel carrello con la giacca e conferma finale.
 
 ```http
 POST /cart/checkout HTTP/2

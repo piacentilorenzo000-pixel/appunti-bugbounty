@@ -1,5 +1,5 @@
-# 🟡 11 - Password reset poisoning via middleware
+# Lab 11 — Password reset poisoning via middleware
 
-> 🇮🇹 **[Versione Italiana](../../authentication-session/11-password-reset-poisoning-middleware.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
+[Italiano](../../authentication-session/11-password-reset-poisoning-middleware.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+> Paused: lab not solved yet.

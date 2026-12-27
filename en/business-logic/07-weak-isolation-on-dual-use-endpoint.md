@@ -5,17 +5,16 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../business-logic/07-weak-isolation-on-dual-use-endpoint.md)
-> · 📘 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../business-logic/07-weak-isolation-on-dual-use-endpoint.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
-| Status | Solved |
-| Difficulty | Practitioner |
-| Actual time | 3 min 12 s |
-| Session notes | Removed current-password check; direct password change on administrator |
-| Tool | Burp Suite (Repeater) |
-| Class | Broken Access Control / Logic Flaw (CWE-285, CWE-840) |
+| **Status** | Solved |
+| **Difficulty** | Practitioner |
+| **Time spent** | 3 min 12 s |
+| **Session note** | Removed current-password check; direct password change on administrator |
+| **Tool** | Burp Suite (Repeater) |
+| **Class** | Broken Access Control / Logic Flaw (CWE-285, CWE-840) |
 
 ## Summary
 
@@ -25,7 +24,7 @@ indicates an admin action. By removing that parameter and switching
 `username` from `wiener` to `administrator`, an attacker can set a
 known password, log into the admin panel, and delete `carlos`.
 
-## Mechanism and Attack
+## Mechanism & Attack
 
 - **Observation:** the backend accepts password-change requests that
   supply only the new password without checking the existing one.
@@ -47,7 +46,7 @@ csrf=<csrf-token>&username=administrator&new-password-1=<new-password>&new-passw
 # 2. Open /admin -> Delete carlos
 ```
 
-## Remediation & VDP Notes
+## Prevention & VDP Notes
 
 - Split user password-change and admin reset endpoints, and derive
   identity and privileges strictly from the server-side session rather

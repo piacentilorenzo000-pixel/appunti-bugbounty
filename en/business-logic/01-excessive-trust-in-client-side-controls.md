@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../business-logic/01-excessive-trust-in-client-side-controls.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../business-logic/01-excessive-trust-in-client-side-controls.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | **50 s** |
+| **Time spent** | **50 s** |
 | **Session note** | Exposed `price` parameter directly in `POST /cart` |
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | Client-Side Price Tampering (CWE-602, CWE-472) |

@@ -5,7 +5,7 @@
 ![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇬🇧 [English Version](../en/authentication-session/01-username-enumeration-different-responses.md) · 📖 [Cheatsheet](../cheatsheets/authentication-session.md) · 🏠 [Indice](../README.md)
+**Italiano** · [English](../en/authentication-session/01-username-enumeration-different-responses.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
 | Campo | Dettaglio |
 | :--- | :--- |

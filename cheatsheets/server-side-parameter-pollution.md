@@ -1,10 +1,12 @@
-# 🧩 Server-Side Parameter Pollution (SSPP) & Mappatura API
+**Italiano** · [English](../en/cheatsheets/server-side-parameter-pollution.md) · [Indice generale](../README.md)
+
+# Server-Side Parameter Pollution (SSPP) & Mappatura API
 
 > **Obiettivo:** manipolare le richieste HTTP interne generate dal back-end iniettando sintassi URL codificata e sfruttare i messaggi di errore dell'API per ricostruire parametri e campi nascosti.
 
 ---
 
-## 🔄 Come funziona il flusso interno
+## Come funziona il flusso interno
 
 Nelle applicazioni moderne, l'endpoint pubblico contattato dal browser spesso non interroga direttamente il database, ma agisce da intermediario verso una micro-API privata:
 
@@ -17,7 +19,7 @@ Se il server intermedio incolla l'input dell'utente dentro la query string senza
 
 ---
 
-## 🔣 Sintassi URL chiave (sempre URL-encoded)
+## Sintassi URL chiave (sempre URL-encoded)
 
 | Carattere | URL-Encoded | Effetto sulla query interna | Esempio di payload |
 | :--- | :---: | :--- | :--- |
@@ -32,7 +34,7 @@ Se il server intermedio incolla l'input dell'utente dentro la query string senza
 
 ---
 
-## 🩺 Playbook di ricognizione tramite errori verbose
+## Playbook di ricognizione tramite errori verbose
 
 In **Burp Repeater**, procedi in tre step ordinati osservando come cambiano status code e messaggi JSON:
 
@@ -48,7 +50,7 @@ In **Burp Repeater**, procedi in tre step ordinati osservando come cambiano stat
 
 ---
 
-## 🛣️ SSPP nel Path URL vs Query String
+## SSPP nel Path URL vs Query String
 
 Quando invii un dato al server, il front-end lo inoltra spesso a un'API interna. Per capire come muoverti, il primo passo è scoprire **dove** finisce il tuo input nella chiamata interna: dopo il `?` (query string) oppure dentro il percorso vero e proprio (path URL).
 

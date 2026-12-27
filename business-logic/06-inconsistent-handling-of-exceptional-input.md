@@ -5,17 +5,16 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇬🇧 [English Version](../en/business-logic/06-inconsistent-handling-of-exceptional-input.md)
-> · 📘 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](README.md)
+**Italiano** · [English](../en/business-logic/06-inconsistent-handling-of-exceptional-input.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |
-| Stato | Completato |
-| Livello | Practitioner |
-| Tempo effettivo | — |
-| Note sessione | Troncamento email a 255 char (238 + 17) — micro-indizio |
-| Strumento | Burp Suite Community (Repeater, Email client) |
-| Classe | Input Truncation / Logic Flaw (CWE-20, CWE-840) |
+| **Stato** | Completato |
+| **Livello** | Practitioner |
+| **Tempo effettivo** | — |
+| **Note sessione** | Troncamento email a 255 char (238 + 17) — micro-indizio |
+| **Strumento** | Burp Suite Community (Repeater, Email client) |
+| **Classe** | Input Truncation / Logic Flaw (CWE-20, CWE-840) |
 
 ## Sintesi
 

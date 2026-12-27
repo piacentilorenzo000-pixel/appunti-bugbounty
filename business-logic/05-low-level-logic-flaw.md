@@ -5,7 +5,7 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇬🇧 [English Version](../en/business-logic/05-low-level-logic-flaw.md) · 📖 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](../README.md)
+**Italiano** · [English](../en/business-logic/05-low-level-logic-flaw.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |

@@ -1,21 +1,20 @@
-# Lab 09 - Authentication bypass via flawed state machine
+# Lab 09 — Authentication bypass via flawed state machine
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea043?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../business-logic/09-authentication-bypass-via-flawed-state-machine.md)
-> · 📘 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../business-logic/09-authentication-bypass-via-flawed-state-machine.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
-| Status | Solved |
-| Difficulty | Practitioner |
-| Actual time | 28 min (20 min attempts + 5 min Intercept study + 3 min exploit) |
-| Session notes | First official solution viewed; studied Burp Intercept; dropped role GET |
-| Tool | Burp Suite (Proxy Intercept) |
-| Class | Broken Authentication / State Machine Flaw (CWE-288, CWE-841) |
+| **Status** | Solved |
+| **Difficulty** | Practitioner |
+| **Time spent** | 28 min (20 min attempts + 5 min Intercept study + 3 min exploit) |
+| **Session note** | First official solution viewed; studied Burp Intercept; dropped role GET |
+| **Tool** | Burp Suite (Proxy Intercept) |
+| **Class** | Broken Authentication / State Machine Flaw (CWE-288, CWE-841) |
 
 ## Summary
 
@@ -25,7 +24,7 @@ the state machine by intercepting and skipping the login request and
 dropping the role `GET`; reloading home via URL granted admin access
 to delete `carlos`.
 
-## Mechanism and Attack
+## Mechanism & Attack
 
 - **Observation:** the authentication state machine fails to enforce
   role resolution when login is skipped and the role `GET` is dropped.
@@ -43,7 +42,7 @@ Host: <lab-id>.web-security-academy.net
 # 3. Reload home via URL -> admin session -> /admin
 ```
 
-## Remediation & VDP Notes
+## Prevention & VDP Notes
 
 - Enforce authentication state, identity, and role checks strictly
   server-side across every transition rather than trusting skipped or

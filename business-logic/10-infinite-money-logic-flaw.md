@@ -5,17 +5,16 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇬🇧 [English Version](../en/business-logic/10-infinite-money-logic-flaw.md)
-> · 📘 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](README.md)
+**Italiano** · [English](../en/business-logic/10-infinite-money-logic-flaw.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |
-| Stato | Completato |
-| Livello | Practitioner |
-| Tempo effettivo | 5 min (idea in 30 s; rallentato da Intruder Community) |
-| Note sessione | Coupon `SIGNUP30` riutilizzabile su gift card; 91 codici in Intruder |
-| Strumento | Burp Suite Community (Intruder — Sniper) |
-| Classe | Business Logic Flaw / Credit Cycle Abuse (CWE-840) |
+| **Stato** | Completato |
+| **Livello** | Practitioner |
+| **Tempo effettivo** | 5 min (idea in 30 s; rallentato da Intruder Community) |
+| **Note sessione** | Coupon `SIGNUP30` riutilizzabile su gift card; 91 codici in Intruder |
+| **Strumento** | Burp Suite Community (Intruder — Sniper) |
+| **Classe** | Business Logic Flaw / Credit Cycle Abuse (CWE-840) |
 
 ## Sintesi
 

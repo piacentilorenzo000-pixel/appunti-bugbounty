@@ -5,17 +5,16 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
-> 🇬🇧 [English Version](../en/business-logic/07-weak-isolation-on-dual-use-endpoint.md)
-> · 📘 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](README.md)
+**Italiano** · [English](../en/business-logic/07-weak-isolation-on-dual-use-endpoint.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |
-| Stato | Completato |
-| Livello | Practitioner |
-| Tempo effettivo | 3 min 12 s |
-| Note sessione | Rimosso controllo password corrente; cambio diretto password di administrator |
-| Strumento | Burp Suite (Repeater) |
-| Classe | Broken Access Control / Logic Flaw (CWE-285, CWE-840) |
+| **Stato** | Completato |
+| **Livello** | Practitioner |
+| **Tempo effettivo** | 3 min 12 s |
+| **Note sessione** | Rimosso controllo password corrente; cambio diretto password di administrator |
+| **Strumento** | Burp Suite (Repeater) |
+| **Classe** | Broken Access Control / Logic Flaw (CWE-285, CWE-840) |
 
 ## Sintesi
 

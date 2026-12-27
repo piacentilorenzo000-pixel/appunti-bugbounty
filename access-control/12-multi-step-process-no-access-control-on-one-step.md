@@ -5,7 +5,7 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇬🇧 [English Version](../en/access-control/12-multi-step-process-no-access-control-on-one-step.md) · 📖 [Cheatsheet](../cheatsheets/) · 🏠 [Indice](../README.md)
+**Italiano** · [English](../en/access-control/12-multi-step-process-no-access-control-on-one-step.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
 | Campo | Dettaglio |
 | :--- | :--- |

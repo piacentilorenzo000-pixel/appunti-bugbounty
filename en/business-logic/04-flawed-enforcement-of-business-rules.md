@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../business-logic/04-flawed-enforcement-of-business-rules.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../business-logic/04-flawed-enforcement-of-business-rules.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | **50 s** |
+| **Time spent** | **50 s** |
 | **Session note** | Solved directly in browser without opening Burp Suite (coupon alternation) |
 | **Tool** | Browser (no HTTP tampering needed) |
 | **Class** | Flawed Enforcement of Business Rules / Coupon Reuse (CWE-840, CWE-841) |

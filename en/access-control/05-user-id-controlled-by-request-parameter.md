@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/05-user-id-controlled-by-request-parameter.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/05-user-id-controlled-by-request-parameter.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Apprentice |
-| **Effective time** | ~7 min 40 s |
+| **Time spent** | ~7 min 40 s |
 | **Session note** | Spotted immediately from plaintext username in `id` |
 | **Tool** | Burp Suite (Proxy / Repeater) |
 | **Class** | IDOR / Broken Access Control (CWE-284, CWE-639) |

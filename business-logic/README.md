@@ -1,4 +1,4 @@
-[Italiano](README.md) · [English](../en/business-logic/README.md)
+**Italiano** · [English](../en/business-logic/README.md) · [Indice generale](../README.md)
 
 # Business Logic Vulnerabilities
 
@@ -16,16 +16,16 @@
 | # | Lab | Livello | Stato |
 | :-: | :--- | :---: | :---: |
 | 01 | [Eccessiva fiducia nei controlli lato client](01-excessive-trust-in-client-side-controls.md) | Apprentice | Completato |
-| 02 | [Vulnerabilità logica di alto livello](02-high-level-logic-vulnerability.md) | Apprentice | Completato |
+| 02 | [Vulnerabilità di logica di alto livello](02-high-level-logic-vulnerability.md) | Apprentice | Completato |
 | 03 | [Controlli di sicurezza incoerenti](03-inconsistent-security-controls.md) | Apprentice | Completato |
 | 04 | [Applicazione difettosa delle regole di business](04-flawed-enforcement-of-business-rules.md) | Apprentice | Completato |
-| 05 | [Difetto logico di basso livello](05-low-level-logic-flaw.md) | Practitioner | Completato |
+| 05 | [Vulnerabilità di logica di basso livello](05-low-level-logic-flaw.md) | Practitioner | Completato |
 | 06 | [Gestione incoerente di input eccezionali](06-inconsistent-handling-of-exceptional-input.md) | Practitioner | Completato |
-| 07 | [Isolamento debole su endpoint a doppio uso](07-weak-isolation-on-dual-use-endpoint.md) | Practitioner | Completato |
-| 08 | [Validazione insufficiente del workflow](08-insufficient-workflow-validation.md) | Practitioner | Completato |
-| 09 | [Bypass autenticazione tramite state machine difettosa](09-authentication-bypass-via-flawed-state-machine.md) | Practitioner | Completato |
-| 10 | [Difetto logico infinite money](10-infinite-money-logic-flaw.md) | Practitioner | Completato |
-| 11 | [Bypass autenticazione tramite encryption oracle](11-authentication-bypass-via-encryption-oracle.md) | Practitioner | Completato (con walkthrough) |
+| 07 | [Isolamento debole su endpoint dual-use](07-weak-isolation-on-dual-use-endpoint.md) | Practitioner | Completato |
+| 08 | [Validazione insufficiente del flusso di lavoro](08-insufficient-workflow-validation.md) | Practitioner | Completato |
+| 09 | [Bypass autenticazione tramite macchina a stati difettosa](09-authentication-bypass-via-flawed-state-machine.md) | Practitioner | Completato |
+| 10 | [Vulnerabilità logica di denaro infinito](10-infinite-money-logic-flaw.md) | Practitioner | Completato |
+| 11 | [Bypass autenticazione tramite oracle di cifratura](11-authentication-bypass-via-encryption-oracle.md) | Practitioner | Completato (con walkthrough) |
 | 12 | Bypass controlli di accesso tramite parsing email | Expert | Da fare |
 
 ---

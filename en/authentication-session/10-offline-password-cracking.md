@@ -1,5 +1,5 @@
-# 🟡 10 - Offline password cracking
+# Lab 10 — Offline password cracking
 
-> 🇮🇹 **[Versione Italiana](../../authentication-session/10-offline-password-cracking.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Index](../../README.en.md)**
+[Italiano](../../authentication-session/10-offline-password-cracking.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
-* **Endpoint:** *Pending* -> **Flaw:** *...* -> **Payload:** *...*
+> Paused: lab not solved yet.

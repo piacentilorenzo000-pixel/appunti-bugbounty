@@ -1,5 +1,5 @@
-# 🟡 09 - Brute-force del cookie stay-logged-in
+# Lab 09 — Brute-force del cookie stay-logged-in
 
-> 🇬🇧 **[English Version](../en/authentication-session/09-brute-forcing-stay-logged-in-cookie.md)** · 📖 **[Cheatsheet](../cheatsheets/authentication-session.md)** · 🏠 **[Indice](../README.md)**
+**Italiano** · [English](../en/authentication-session/09-brute-forcing-stay-logged-in-cookie.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
-* **Endpoint:** *Da fare* -> **Difetto:** *...* -> **Payload:** *...*
+> In pausa: lab non ancora svolto.

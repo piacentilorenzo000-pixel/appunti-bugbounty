@@ -5,13 +5,13 @@
 ![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
 
-> 🇮🇹 [Versione Italiana](../../access-control/12-multi-step-process-no-access-control-on-one-step.md) · 📖 [Cheatsheet](../../cheatsheets/) · 🏠 [Index](../../README.en.md)
+[Italiano](../../access-control/12-multi-step-process-no-access-control-on-one-step.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
 | Field | Detail |
 | :--- | :--- |
 | **Status** | Solved |
 | **Difficulty** | Practitioner |
-| **Effective time** | **13 min** |
+| **Time spent** | **13 min** |
 | **Session note** | Mapped downgrade flow too; revisit intermediate states |
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | Missing Access Control in Multi-Step Process (CWE-284, CWE-862) |
