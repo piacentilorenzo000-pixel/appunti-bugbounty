@@ -36,7 +36,7 @@ And two results from my other repo, where I measure local and cloud AI models:
 - **Only where I'm allowed to.** This repo has PortSwigger labs only, no real targets. Cookies, tokens and lab addresses are replaced with placeholders.
 - **I also write down what I couldn't do on my own.** I finished [Business Logic 11](en/business-logic/11-authentication-bypass-via-encryption-oracle.md) by following a video, and it says so.
 - **A full report:** [the cart overflow written the way I'd send it to a company](en/report/sample-business-logic-05.md), with impact, limits and fix.
-- **Before submitting:** a [checklist](<https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/pre-submit-checklist.md>) (in Italian) on scope, test accounts and data to strip out.
+- **Before submitting:** a [checklist](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/pre-submit-checklist.md) (in Italian) on scope, test accounts and data to strip out.
 
 ## 📊 Progress
 

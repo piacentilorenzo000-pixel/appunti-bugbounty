@@ -36,7 +36,7 @@ E due risultati dall'altro repo, dove misuro modelli AI in locale e in cloud:
 - **Solo dove posso.** Qui ci sono soltanto laboratori PortSwigger, nessun target reale. Al posto di cookie, token e indirizzi dei lab trovi dei segnaposto.
 - **Scrivo anche cosa non mi è riuscito da solo.** Il [Business Logic 11](business-logic/11-authentication-bypass-via-encryption-oracle.md) l'ho chiuso seguendo un video, e c'è scritto.
 - **Un report completo:** [il carrello in overflow scritto come lo manderei a un'azienda](report/esempio-business-logic-05.md), con impatto, limiti e fix.
-- **Prima di inviare:** una [checklist](<https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/pre-submit-checklist.md>) su scope, account di prova e dati da togliere.
+- **Prima di inviare:** una [checklist](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/pre-submit-checklist.md) su scope, account di prova e dati da togliere.
 
 ## 📊 Avanzamento
 
