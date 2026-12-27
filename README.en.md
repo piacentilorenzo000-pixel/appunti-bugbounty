@@ -9,7 +9,7 @@
 
 I study web security and practise on the PortSwigger labs. For every lab I finish I write down what I noticed, the request I changed, the cause and how to fix it.
 
-![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: AI Hacking](assets/badges/Focus-AI_Hacking.svg)
+![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: Web & API](assets/badges/Focus-Web_API.svg)
 
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
@@ -30,6 +30,13 @@ And two results from my other repo, where I measure local and cloud AI models:
 <a href="https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/docs/en/local-stack.md"><picture><source media="(max-width: 640px)" srcset="assets/picks/pick-vram-phone.en.svg"><img src="assets/picks/pick-vram.en.svg" width="100%" alt="ai-optimization-lab: 12k ~36.4 tok/s → 8k ~45 tok/s"></picture></a>
 
 **Related project:** [ai-optimization-lab](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab), local and cloud LLMs for recon, business logic and triage.
+
+## 🤝 How I work
+
+- **Only where I'm allowed to.** This repo has PortSwigger labs only, no real targets. Cookies, tokens and lab addresses are replaced with placeholders.
+- **I also write down what I couldn't do on my own.** I finished [Business Logic 11](en/business-logic/11-authentication-bypass-via-encryption-oracle.md) by following a video, and it says so.
+- **A full report:** [the cart overflow written the way I'd send it to a company](en/report/sample-business-logic-05.md), with impact, limits and fix.
+- **Before submitting:** a [checklist](<https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/pre-submit-checklist.md>) (in Italian) on scope, test accounts and data to strip out.
 
 ## 📊 Progress
 
@@ -121,7 +128,7 @@ flowchart LR
 | [HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md) | Complete breakdown of properties (*Safe*, *Idempotency*), Burp Repeater tips, and override headers. |
 | [Technical Glossary: Web Security & HTTP Protocol](en/cheatsheets/technical-glossary.md) | Practical definitions of *Endpoint*, *Framework*, *Stateless*, *Parameter-agnostic*, AuthN/AuthZ, and fragile access controls. |
 | [Server-Side Parameter Pollution (SSPP) & API Mapping](en/cheatsheets/server-side-parameter-pollution.md) | URL-encoded syntax table (`%26`, `%23`), internal flow diagram, and verbose error playbook in Burp Repeater. |
-| [Authentication & Session: Enumeration, 2FA, Cookies & Reset](en/cheatsheets/authentication-session.md) | Burp Intruder modes (*Sniper*, *Pitchfork*, *Grep - Match*) and high-ROI vectors for login, sessions, and password reset. |
+| [Authentication & Session: Enumeration, 2FA, Cookies & Reset](en/cheatsheets/authentication-session.md) | Burp Intruder modes (*Sniper*, *Pitchfork*, *Grep - Match*) and key vectors for login, sessions, and password reset. |
 
 ---
 

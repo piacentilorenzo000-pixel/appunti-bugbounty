@@ -1,8 +1,8 @@
-# 🔑 Authentication & Session — Lab Log (Fast-Track)
+# 🔑 Authentication & Session — Lab Log
 
 [Italiano](../../authentication-session/README.md) · **English** · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
-Concise notes for **Apprentice (`3 / 3`)** and **Practitioner (`5 / 9`)** labs — fast-track format: `Endpoint` -> `Flaw` -> `Payload / Bypass`.
+Concise notes for **Apprentice (`3 / 3`)** and **Practitioner (`5 / 9`)** labs — short format: `Endpoint` -> `Flaw` -> `Payload / Bypass`.
 
 | # | Lab | Level | Status |
 | :-: | :--- | :--- | :--- |

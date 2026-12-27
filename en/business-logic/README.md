@@ -9,7 +9,7 @@
 
 > Index of the 12 **Business Logic** labs, with write-ups for the 11 completed ones
 > (4 Apprentice · 7 Practitioner · 1 Expert).
-> Expert included for high-ROI B2B parser differentials.
+> Expert included for B2B parser differentials.
 
 ## Lab Order (PortSwigger)
 

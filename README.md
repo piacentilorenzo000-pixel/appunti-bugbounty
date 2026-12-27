@@ -9,7 +9,7 @@
 
 Studio sicurezza web e mi esercito sui laboratori PortSwigger. Di ogni lab che chiudo scrivo cosa ho notato, la richiesta che ho cambiato, la causa e come si corregge.
 
-![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: AI Hacking](assets/badges/Focus-AI_Hacking.svg)
+![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: Web & API](assets/badges/Focus-Web_API.svg)
 
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
@@ -30,6 +30,13 @@ E due risultati dall'altro repo, dove misuro modelli AI in locale e in cloud:
 <a href="https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/docs/stack-locale.md"><picture><source media="(max-width: 640px)" srcset="assets/picks/pick-vram-phone.svg"><img src="assets/picks/pick-vram.svg" width="100%" alt="ai-optimization-lab: 12k ~36.4 tok/s → 8k ~45 tok/s"></picture></a>
 
 **Progetto collegato:** [ai-optimization-lab](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab), LLM locali e cloud per recon, business logic e triage.
+
+## 🤝 Come lavoro
+
+- **Solo dove posso.** Qui ci sono soltanto laboratori PortSwigger, nessun target reale. Al posto di cookie, token e indirizzi dei lab trovi dei segnaposto.
+- **Scrivo anche cosa non mi è riuscito da solo.** Il [Business Logic 11](business-logic/11-authentication-bypass-via-encryption-oracle.md) l'ho chiuso seguendo un video, e c'è scritto.
+- **Un report completo:** [il carrello in overflow scritto come lo manderei a un'azienda](report/esempio-business-logic-05.md), con impatto, limiti e fix.
+- **Prima di inviare:** una [checklist](<https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/pre-submit-checklist.md>) su scope, account di prova e dati da togliere.
 
 ## 📊 Avanzamento
 

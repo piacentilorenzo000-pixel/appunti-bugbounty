@@ -9,7 +9,7 @@
 
 > Indice dei 12 laboratori **Business Logic**, con i write-up degli 11 completati
 > (4 Apprentice · 7 Practitioner · 1 Expert).
-> L'Expert è incluso per alto ROI su parser differential B2B.
+> L'Expert è incluso per i parser differential B2B.
 
 ## Ordine Lab (PortSwigger)
 

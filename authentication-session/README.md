@@ -1,4 +1,4 @@
-# 🔑 Authentication & Session — Log Lab (Fast-Track)
+# 🔑 Authentication & Session — Log Lab
 
 **Italiano** · [English](../en/authentication-session/README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 

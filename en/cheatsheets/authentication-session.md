@@ -1,8 +1,8 @@
 [Italiano](../../cheatsheets/authentication-session.md) · **English** · [Main index](../../README.en.md)
 
-# 🔑 Authentication & Session — High-ROI Field Guide
+# 🔑 Authentication & Session — Field Guide
 
-Practical notes on high-ROI vulnerabilities across login flows, session management, 2FA, and password reset (focused on **Apprentice** and **Practitioner**).
+Practical notes on the most useful techniques across login flows, session management, 2FA, and password reset (focused on **Apprentice** and **Practitioner**).
 
 ---
 
@@ -16,7 +16,7 @@ Practical notes on high-ROI vulnerabilities across login flows, session manageme
 
 ---
 
-## 2. High-ROI Attack Vectors
+## 2. Key Attack Vectors
 
 ### A. Enumeration & Rate-Limit Bypass
 * **Responses & timing:** compare body, length, and response time between valid and invalid users (long passwords amplify password-hashing delays).
