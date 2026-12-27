@@ -1,6 +1,9 @@
 [Italiano](README.md) · **English**
 
-![Bug Bounty & Web Security Notes](assets/banner.en.svg)
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/banner-phone.en.svg">
+  <img src="assets/banner.en.svg" width="100%" alt="Bug Bounty &amp; Web Security Notes">
+</picture>
 
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 

@@ -1,6 +1,9 @@
 **Italiano** · [English](./README.en.md)
 
-![Appunti Bug Bounty & Web Security](assets/banner.svg)
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/banner-phone.svg">
+  <img src="assets/banner.svg" width="100%" alt="Appunti Bug Bounty &amp; Web Security">
+</picture>
 
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
