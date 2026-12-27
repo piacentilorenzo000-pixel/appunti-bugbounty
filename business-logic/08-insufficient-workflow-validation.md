@@ -28,19 +28,19 @@ nuovo contenuto sul lato sessione.
 
 - **Osservazione:** il checkout e il carrello condividono la stessa
   sessione senza ri-verificare il totale contro il credito residuo.
-- **Setup:** acquisto iniziale di un articolo nel budget, analisi in
-  Repeater del flusso `POST /cart/checkout`, sostituzione del prodotto
-  nel carrello con la giacca e conferma finale.
+- **Setup:** acquisto iniziale di un articolo nel budget, analisi del
+  flusso `POST /cart/checkout` e invio a Repeater della `GET
+  /cart/order-confirmation` che segue, sostituzione del prodotto nel
+  carrello con la giacca e conferma finale.
 
 ```http
-POST /cart/checkout HTTP/2
+GET /cart/order-confirmation HTTP/2
 Host: <lab-id>.web-security-academy.net
-Content-Type: application/x-www-form-urlencoded
 
 # Flusso:
 # 1. Aggiungi e acquista un articolo entro il budget
 # 2. Sostituisci il carrello con Lightweight "l33t" Leather Jacket
-# 3. Invia POST /cart/checkout sulla stessa sessione
+# 3. Reinvia GET /cart/order-confirmation sulla stessa sessione
 ```
 
 ## Prevenzione e Note VDP

@@ -26,18 +26,18 @@ the same session.
 
 - **Observation:** checkout and cart share session state without
   re-enforcing store credit on the final transition.
-- **Setup:** complete an in-budget purchase, inspect the checkout flow
-  in Repeater, replace the cart item with the jacket, and confirm.
+- **Setup:** complete an in-budget purchase, inspect the `POST
+  /cart/checkout` flow and send the `GET /cart/order-confirmation` that
+  follows to Repeater, replace the cart item with the jacket, and confirm.
 
 ```http
-POST /cart/checkout HTTP/2
+GET /cart/order-confirmation HTTP/2
 Host: <lab-id>.web-security-academy.net
-Content-Type: application/x-www-form-urlencoded
 
 # Flow:
 # 1. Buy an in-budget item
 # 2. Swap cart to Lightweight "l33t" Leather Jacket
-# 3. Replay POST /cart/checkout on the same session
+# 3. Replay GET /cart/order-confirmation on the same session
 ```
 
 ## Prevention & VDP Notes

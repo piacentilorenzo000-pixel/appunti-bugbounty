@@ -20,15 +20,15 @@
 
 After 20 minutes I checked the official solution for the first time
 and spent 5 minutes learning Burp Intercept. In 3 minutes I bypassed
-the state machine by intercepting and skipping the login request and
+the state machine by intercepting and forwarding the login request and
 dropping the role `GET`; reloading home via URL granted admin access
 to delete `carlos`.
 
 ## Mechanism & Attack
 
 - **Observation:** the authentication state machine fails to enforce
-  role resolution when login is skipped and the role `GET` is dropped.
-- **Setup:** intercept and skip the login request in Burp Proxy, drop
+  role resolution when, after login, the `GET /role-selector` is dropped.
+- **Setup:** intercept and forward the login request in Burp Proxy, drop
   the role `GET`, then reload home by URL and delete `carlos` on
   `/admin`.
 
@@ -37,8 +37,8 @@ GET /admin HTTP/2
 Host: <lab-id>.web-security-academy.net
 
 # Sequence:
-# 1. Intercept and skip/forward the login request
-# 2. Drop the role GET request
+# 1. Intercept and forward the POST /login request
+# 2. Drop the GET /role-selector request
 # 3. Reload home via URL -> admin session -> /admin
 ```
 

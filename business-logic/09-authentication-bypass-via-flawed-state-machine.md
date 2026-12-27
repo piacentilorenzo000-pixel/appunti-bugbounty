@@ -20,16 +20,16 @@
 
 Dopo 20 minuti di tentativi ho consultato per la prima volta la soluzione
 ufficiale e dedicato 5 minuti a studiare Burp Intercept. In 3 minuti ho
-aggirato il flusso intercettando la richiesta di login, saltandola e
+aggirato il flusso intercettando la richiesta di login, inoltrandola e
 droppando la `GET` del ruolo: ricaricando la home via URL l'accesso è
 risultato come admin, permettendo di eliminare `carlos`.
 
 ## Meccanismo e Attacco
 
 - **Osservazione:** il flusso di autenticazione non blocca l'accesso
-  privilegiato quando viene saltata la fase di login e droppata la
-  richiesta `GET` associata al ruolo.
-- **Setup:** attivato Burp Proxy Intercept, intercettata e saltata la
+  privilegiato quando, dopo il login, viene droppata la
+  richiesta `GET /role-selector` associata al ruolo.
+- **Setup:** attivato Burp Proxy Intercept, intercettata e inoltrata la
   richiesta di login, droppata la `GET` del ruolo, poi navigazione
   diretta verso la home e `/admin` per rimuovere `carlos`.
 
@@ -38,8 +38,8 @@ GET /admin HTTP/2
 Host: <lab-id>.web-security-academy.net
 
 # Sequenza:
-# 1. Intercetta e salta (skip/forward) la richiesta di login
-# 2. Drop della richiesta GET relativa al ruolo
+# 1. Intercetta e inoltra (Forward) la richiesta POST /login
+# 2. Drop della richiesta GET /role-selector
 # 3. Ricarica la home tramite URL -> sessione con privilegi admin -> /admin
 ```
 
