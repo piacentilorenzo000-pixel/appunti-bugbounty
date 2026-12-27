@@ -2,7 +2,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-d97706?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
 **Italiano** · [English](../en/authentication-session/07-username-enumeration-account-lock.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
@@ -18,11 +18,11 @@
 
 ---
 
-## Sintesi
+## 📌 Sintesi
 
 Il blocco account scattava dopo pochi errori solo sugli utenti esistenti. Anche a blocco attivo, la password corretta dava un `200 OK` diverso da errori e blocco. Con **Turbo Intruder** in sequenza (`table.add(req)`) ho trovato prima lo username valido e poi `666666`.
 
-## Meccanismo e Attacco
+## 🔍 Meccanismo e Attacco
 
 - **Osservazione:** tutti `Status 200`, ma `Words`, `Length` e `Anomaly` separavano 3 gruppi netti (`TTFB` non affidabile).
 - **Setup:** `concurrentConnections=1`, `requestsPerConnection=100`, `pipeline=False`, `table.add(req)`. Prima 5 tentativi per username, poi `%s` su `password`.
@@ -37,11 +37,12 @@ Il blocco account scattava dopo pochi errori solo sugli utenti esistenti. Anche 
 
 - **Nota:** controllare `Retries: 0`, lista intera e scarti in `Words`/`Length`.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Causa:** lockout solo su utenti reali e check password attivo anche durante il blocco.
 - **Fix:** risposte e lockout identici per utenti veri e finti, rate limit per `(account, IP)`, stop alla verifica finché il blocco è attivo, MFA.
 
-## Riflesso su SaaS B2B
+## 🏢 Riflesso su SaaS B2B
 
-Nei login multi-tenant, risposte asimmetriche a blocco attivo permettono di enumerare email aziendali e trovare password deboli senza redirect `302`. Meglio separare i setup pesanti dalle sessioni di lab.
+> [!IMPORTANT]
+> Nei login multi-tenant, risposte asimmetriche a blocco attivo permettono di enumerare email aziendali e trovare password deboli senza redirect `302`. Meglio separare i setup pesanti dalle sessioni di lab.

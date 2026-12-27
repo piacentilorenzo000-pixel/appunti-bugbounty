@@ -1,6 +1,6 @@
 [Italiano](../../cheatsheets/authentication-session.md) · **English** · [Main index](../../README.en.md)
 
-# Authentication & Session — High-ROI Field Guide
+# 🔑 Authentication & Session — High-ROI Field Guide
 
 Practical notes on high-ROI vulnerabilities across login flows, session management, 2FA, and password reset (focused on **Apprentice** and **Practitioner**).
 

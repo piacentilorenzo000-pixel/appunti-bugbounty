@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
 **Italiano** · [English](../en/access-control/11-method-based-access-control.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Repeater) |
 | **Classe** | Method-Based Access Control Bypass (CWE-284, CWE-650) |
 
-## Sintesi
+## 📌 Sintesi
 
 Il controllo d'accesso su `/admin-roles` bloccava solo il metodo
 `POST` (`401 Unauthorized`), ma il controller accettava gli stessi
 parametri anche via `GET` nella query string. Convertendo la chiamata
 in Repeater ho promosso `wiener` con la sessione di `carlos`.
 
-## Meccanismo e Attacco
+## 🔍 Meccanismo e Attacco
 
 - **Osservazione:** loggando come `administrator:admin`, l'upgrade
   inviava `POST /admin-roles` con `username=...&action=upgrade`.
@@ -43,7 +43,7 @@ Cookie: session=<cookie-attivo-di-carlos>
   Repeater (il vecchio cookie invalidato restituiva `Set-Cookie` ad
   ogni risposta) prima di dubitare del payload.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Causa:** regola AuthZ vincolata alla coppia `(endpoint, verbo)`
   che bloccava solo `POST`, su controller *parameter-agnostic* attivo
@@ -51,8 +51,9 @@ Cookie: session=<cookie-attivo-di-carlos>
 - **Fix:** verificare i permessi a livello di funzione/risorsa per
   ogni metodo HTTP e disabilitare esplicitamente i verbi non usati.
 
-## Riflesso su SaaS B2B
+## 🏢 Riflesso su SaaS B2B
 
-Nei controller *parameter-agnostic* e nelle API legacy dietro WAF/proxy,
-testare sempre `GET` (oltre a `PUT`/`PATCH`) sugli endpoint mutativi
-con un account standard, dopo aver verificato la sessione in Repeater.
+> [!IMPORTANT]
+> Nei controller *parameter-agnostic* e nelle API legacy dietro WAF/proxy,
+> testare sempre `GET` (oltre a `PUT`/`PATCH`) sugli endpoint mutativi
+> con un account standard, dopo aver verificato la sessione in Repeater.

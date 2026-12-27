@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-d97706?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 **Italiano** · [English](../en/authentication-session/01-username-enumeration-different-responses.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Intruder — Sniper) |
 | **Classe** | Username Enumeration via Different Responses (CWE-204) |
 
-## Sintesi
+## 📌 Sintesi
 
 Su `POST /login` l'applicazione restituiva due messaggi diversi tra
 utente inesistente (`Invalid username`) e utente valido con password
 errata (`Incorrect password`). Trovato lo username, ho completato il
 lab testando la wordlist delle password in **Sniper**.
 
-## Meccanismo e Attacco
+## 🔍 Meccanismo e Attacco
 
 - **Osservazione:** il testo di errore distingueva nettamente se lo
   username esisteva oppure no nel database.
@@ -39,15 +39,16 @@ POST /login
 - **Nota:** filtrare i risultati su `Length` o con `Grep - Match` sul
   messaggio di errore isola subito il valore anomalo.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Causa:** risposta di autenticazione asimmetrica che rivela se lo
   username richiesto è registrato.
 - **Fix:** restituire un messaggio generico identico per entrambi i
   casi (es. credenziali non valide) e applicare rate limit e backoff.
 
-## Riflesso su SaaS B2B
+## 🏢 Riflesso su SaaS B2B
 
-Nei login e form di reset multi-tenant, errori distinti permettono di
-validare email aziendali reali prima di tentare credential stuffing o
-phishing mirato.
+> [!IMPORTANT]
+> Nei login e form di reset multi-tenant, errori distinti permettono di
+> validare email aziendali reali prima di tentare credential stuffing o
+> phishing mirato.

@@ -2,7 +2,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-d97706?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
 [Italiano](../../authentication-session/07-username-enumeration-account-lock.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
@@ -18,11 +18,11 @@
 
 ---
 
-## Summary
+## 📌 Summary
 
 Account lockout triggered after a few failures only for existing users. Even while locked, the right password returned a distinct `200 OK`. Sequential **Turbo Intruder** runs (`table.add(req)`) isolated the valid user and revealed `666666`.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** all `Status 200`, but `Words`, `Length`, and `Anomaly` split into 3 clear groups (`TTFB` unreliable).
 - **Setup:** `concurrentConnections=1`, `requestsPerConnection=100`, `pipeline=False`, `table.add(req)`. First 5 attempts per username, then `%s` on `password`.
@@ -37,11 +37,12 @@ Account lockout triggered after a few failures only for existing users. Even whi
 
 - **Note:** check `Retries: 0`, full wordlist, and `Words`/`Length` deltas.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Cause:** lockout only on existing accounts and password checks still active during lockout.
 - **Fix:** identical responses and lockout for real and fake users, rate limit per `(account, IP)`, stop credential checks while locked, MFA.
 
-## B2B SaaS Takeaway
+## 🏢 B2B SaaS Takeaway
 
-On multi-tenant logins, asymmetric lockout responses let attackers enumerate corporate emails and spot weak passwords without `302` redirects. Keep heavy tool setup separate from lab sessions.
+> [!IMPORTANT]
+> On multi-tenant logins, asymmetric lockout responses let attackers enumerate corporate emails and spot weak passwords without `302` redirects. Keep heavy tool setup separate from lab sessions.

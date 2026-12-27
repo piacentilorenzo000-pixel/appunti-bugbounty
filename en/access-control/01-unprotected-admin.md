@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 [Italiano](../../access-control/01-unprotected-admin.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,13 +16,13 @@
 | **Tool** | Browser |
 | **Class** | Unprotected Admin Functionality (CWE-284, CWE-425) |
 
-## Summary
+## 📌 Summary
 
 The admin panel was reachable with no authentication or role check:
 its path appeared in plaintext inside `/robots.txt`, allowing
 direct deletion of `carlos`.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** `/robots.txt` listed a `Disallow` rule pointing
   to the admin panel URL.
@@ -38,15 +38,16 @@ GET /administrator-panel-...  -> 200 OK (admin panel exposed)
 - **Note:** crawler directive files never protect endpoints; anyone
   can fetch and read them.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Cause:** missing server-side authorization on admin routes,
   relying only on hiding paths via `/robots.txt`.
 - **Fix:** enforce server-side authentication and admin role checks
   on every privileged route; omit internal paths from `/robots.txt`.
 
-## B2B SaaS Takeaway
+## 🏢 B2B SaaS Takeaway
 
-In multi-tenant SaaS apps, internal or back-office paths listed in
-`/robots.txt`, sitemaps, or public configs immediately turn into
-forced-browsing findings when centralized AuthZ middleware is absent.
+> [!IMPORTANT]
+> In multi-tenant SaaS apps, internal or back-office paths listed in
+> `/robots.txt`, sitemaps, or public configs immediately turn into
+> forced-browsing findings when centralized AuthZ middleware is absent.

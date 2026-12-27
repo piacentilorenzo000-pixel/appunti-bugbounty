@@ -1,6 +1,6 @@
 [Italiano](../../cheatsheets/glossario-tecnico.md) · **English** · [Main index](../../README.en.md)
 
-# Technical Glossary: Web Security & HTTP Protocol
+# 📖 Technical Glossary: Web Security & HTTP Protocol
 
 > [!NOTE]
 > **Why this file:** practical reference of core web architecture, HTTP, access control, and API testing concepts explained directly and operationally, keeping clear what happens between client, proxy, and server while testing a target.
@@ -45,9 +45,9 @@ Cookie: session=xyz123
 ### Idempotency in Practice
 | Request | Idempotent? | Effect of repeating the call multiple times |
 | :--- | :---: | :--- |
-| `DELETE /api/users/42` | Yes | The first call deletes user `42`; subsequent calls leave the final state unchanged. |
-| `PUT /api/users/42` (`name=Luke`) | Yes | Setting the name to `Luke` once or five times produces the exact same state. |
-| `POST /api/orders` | No | Sending the request twice creates two separate orders in the database. |
+| `DELETE /api/users/42` | ✅ Yes | The first call deletes user `42`; subsequent calls leave the final state unchanged. |
+| `PUT /api/users/42` (`name=Luke`) | ✅ Yes | Setting the name to `Luke` once or five times produces the exact same state. |
+| `POST /api/orders` | ❌ No | Sending the request twice creates two separate orders in the database. |
 
 ### Useful Headers & Status Codes
 | Term | Usage / Meaning | Practical Example |

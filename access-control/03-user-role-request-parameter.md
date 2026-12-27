@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 **Italiano** · [English](../en/access-control/03-user-role-request-parameter.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Repeater) |
 | **Classe** | Client-Controlled Role Flag (CWE-284, CWE-472) |
 
-## Sintesi
+## 📌 Sintesi
 
 Dopo il login come `wiener:peter`, l'applicazione inviava un flag
 di ruolo modificabile dal client (`Admin=false`). Portandolo a
 `Admin=true` in Burp Repeater ho aperto `/admin` ed eliminato
 `carlos`.
 
-## Meccanismo e Attacco
+## 🔍 Meccanismo e Attacco
 
 - **Osservazione:** la richiesta autenticata trasportava il flag
   `Admin=false` controllabile liberamente dall'utente.
@@ -41,15 +41,16 @@ Admin=true   -> accesso /admin concesso
 - **Nota:** mai dare per scontato che un flag inviato dal browser
   sia firmato o verificato sul server.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Causa:** il server leggeva il livello di privilegio da un dato
   fornito dal client invece che dallo stato autorevole di sessione.
 - **Fix:** derivare sempre ruoli e permessi lato server dalla
   sessione/DB; ignorare o rigettare flag di ruolo dal client.
 
-## Riflesso su SaaS B2B
+## 🏢 Riflesso su SaaS B2B
 
-Nei portali multi-tenant, cookie o parametri tipo `isAdmin`, `role`
-o `tier` non firmati aprono privilege escalation immediate e bypass
-di limiti di piano su interi workspace.
+> [!IMPORTANT]
+> Nei portali multi-tenant, cookie o parametri tipo `isAdmin`, `role`
+> o `tier` non firmati aprono privilege escalation immediate e bypass
+> di limiti di piano su interi workspace.

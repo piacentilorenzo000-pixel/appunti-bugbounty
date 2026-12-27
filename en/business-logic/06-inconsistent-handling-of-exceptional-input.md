@@ -2,7 +2,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea043?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0d9488?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
 [Italiano](../../business-logic/06-inconsistent-handling-of-exceptional-input.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
@@ -16,7 +16,7 @@
 | **Tool** | Burp Suite Community (Repeater, Email client) |
 | **Class** | Input Truncation / Logic Flaw (CWE-20, CWE-840) |
 
-## Summary
+## 📌 Summary
 
 Registration validates and delivers mail using the full address, but
 the backend silently truncates the stored email to 255 characters. By
@@ -25,7 +25,7 @@ sending `255 - 17 = 238` prefix characters followed by
 the controlled mail server while the stored value ends with
 `@dontwannacry.com`, granting admin privileges.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** submitting an oversized local-part before `@`
   causes no error, yet the account page displays the email truncated
@@ -46,7 +46,7 @@ username=test&email=<238x 'a'>%40dontwannacry.com.<subdomain>&password=test
 # Stored value (255 chars): <238x 'a'>@dontwannacry.com
 ```
 
-## Prevention & VDP Notes
+## 🔧 Prevention & VDP Notes
 
 - Never trust a `200`/`302` `POST` response alone: always diff the
   **stored** value (`GET` profile/API) and test boundary lengths

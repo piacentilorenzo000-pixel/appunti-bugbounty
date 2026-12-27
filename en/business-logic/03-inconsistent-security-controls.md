@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0d9488?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 [Italiano](../../business-logic/03-inconsistent-security-controls.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,14 +16,14 @@
 | **Tool** | Browser (no HTTP tampering needed) |
 | **Class** | Inconsistent Security Controls / Privilege Escalation (CWE-840, CWE-863) |
 
-## Summary
+## 📌 Summary
 
 Admin panel access relied solely on the user's email domain suffix, a
 shared requirement exposed by the site. While signup enforced email
 verification, updating the email inside account settings skipped it:
 swapping the domain suffix granted immediate access to the admin panel.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** the site disclosed the shared domain value gating
   the admin panel, and the account email update flow did not re-verify
@@ -44,7 +44,7 @@ swapping the domain suffix granted immediate access to the admin panel.
   lenses: two endpoints mutating the same attribute (`email`) under
   inconsistent security checks.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Cause:** inconsistent verification between signup (verified email)
   and profile update (unverified email), paired with authorization
@@ -54,9 +54,10 @@ swapping the domain suffix granted immediate access to the admin panel.
   RBAC; enforce identical re-verification on every write path affecting
   trust-bearing attributes and hold privileges until confirmed.
 
-## B2B SaaS Takeaway
+## 🏢 B2B SaaS Takeaway
 
-In SaaS apps with domain-based auto-join or email-gated roles
-(`@company.com`), inspect every secondary write path (profile update,
-SSO fallback, invites, `PATCH /users/me`): a single unverified route
-opens tenant takeover or privilege escalation.
+> [!IMPORTANT]
+> In SaaS apps with domain-based auto-join or email-gated roles
+> (`@company.com`), inspect every secondary write path (profile update,
+> SSO fallback, invites, `PATCH /users/me`): a single unverified route
+> opens tenant takeover or privilege escalation.

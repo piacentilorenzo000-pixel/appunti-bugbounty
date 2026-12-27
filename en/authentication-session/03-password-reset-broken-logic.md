@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-d97706?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 [Italiano](../../authentication-session/03-password-reset-broken-logic.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Proxy / Repeater) |
 | **Class** | Password Reset Broken Logic (CWE-640, CWE-287) |
 
-## Summary
+## 📌 Summary
 
 On `POST /forgot-password`, the reset token
 (`temp-forgot-password-token`) was not bound to its owner on the
 server. Reusing my own valid token while setting `username=carlos` in
 the request body reset the victim's password.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** the reset confirmation request accepted both the
   token and a plaintext `username` field in the `POST` body.
@@ -39,7 +39,7 @@ temp-forgot-password-token=<TOKEN>&username=carlos&new-password-1=peter&new-pass
 - **Note:** always check whether temporary tokens (reset, invite, email
   change) actually bind the target identity server-side.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Cause:** `temp-forgot-password-token` was not tied to an account
   owner; the backend applied the new password to the client-supplied
@@ -48,8 +48,9 @@ temp-forgot-password-token=<TOKEN>&username=carlos&new-password-1=peter&new-pass
   token record (random, single-use, short TTL) and ignore client user
   identifiers.
 
-## B2B SaaS Takeaway
+## 🏢 B2B SaaS Takeaway
 
-On B2B password-reset, email-change, or workspace-invite endpoints,
-accepting `user_id`/`email`/`org_id` alongside a token leads straight
-to account takeover and cross-tenant abuse.
+> [!IMPORTANT]
+> On B2B password-reset, email-change, or workspace-invite endpoints,
+> accepting `user_id`/`email`/`org_id` alongside a token leads straight
+> to account takeover and cross-tenant abuse.

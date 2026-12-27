@@ -1,6 +1,6 @@
 **Italiano** · [English](../en/cheatsheets/server-side-parameter-pollution.md) · [Indice generale](../README.md)
 
-# Server-Side Parameter Pollution (SSPP) & Mappatura API
+# 🧩 Server-Side Parameter Pollution (SSPP) & Mappatura API
 
 > **Obiettivo:** manipolare le richieste HTTP interne generate dal back-end iniettando sintassi URL codificata e sfruttare i messaggi di errore dell'API per ricostruire parametri e campi nascosti.
 

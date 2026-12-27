@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 [Italiano](../../access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | IDOR with Unpredictable IDs (CWE-639, CWE-200) |
 
-## Summary
+## 📌 Summary
 
 Even with unpredictable identifiers (UUIDs or random strings), the app
 leaked the target's ID in public HTTP responses and lacked backend
 authorization checks on the profile endpoint.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** the user ID could not be enumerated sequentially,
   but it appeared in plaintext across other app responses.
@@ -38,15 +38,16 @@ authorization checks on the profile endpoint.
 - **Note:** before trying to guess or brute-force an identifier, map
   every endpoint where the application already discloses it.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Cause:** relying on UUID unpredictability without backend AuthZ,
   combined with exposing internal IDs in public responses.
 - **Fix:** enforce session authorization server-side on every profile
   lookup and stop leaking unnecessary internal identifiers.
 
-## B2B SaaS Takeaway
+## 🏢 B2B SaaS Takeaway
 
-UUIDv4 IDs do not stop BOLA when they leak inside mentions, comments,
-share links, webhooks, or list APIs—finding the leak source turns it
-straight into cross-account access.
+> [!IMPORTANT]
+> UUIDv4 IDs do not stop BOLA when they leak inside mentions, comments,
+> share links, webhooks, or list APIs—finding the leak source turns it
+> straight into cross-account access.

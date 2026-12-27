@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 **Italiano** · [English](../en/access-control/08-user-id-controlled-by-request-parameter-in-post.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,13 +16,13 @@
 | **Strumento** | Burp Suite (Proxy, HTTP history, Repeater) |
 | **Classe** | Broken Access Control / IDOR in POST (CWE-284, CWE-639) |
 
-## Sintesi
+## 📌 Sintesi
 
 La richiesta `POST` di aggiornamento password accettava un parametro
 identificativo modificabile lato client. Impostando il valore esatto
 atteso dall'applicazione (`administrator`) in Repeater ho chiuso il lab.
 
-## Meccanismo e Attacco
+## 🔍 Meccanismo e Attacco
 
 - **Osservazione:** analisi in `Proxy -> HTTP history -> Repeater`
   della richiesta `POST` di cambio password.
@@ -43,15 +43,16 @@ POST aggiornamento password -> campo impostato su administrator
   `administrator`. Controllare sempre ortografia e formato atteso prima
   di formulare ipotesi complesse.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Causa:** il server applicava la modifica password sull'account
   indicato nel parametro `POST` senza vincolarlo alla sessione attiva.
 - **Fix:** derivare l'account target esclusivamente dalla sessione
   autenticata lato server e ignorare identificativi utente dal body.
 
-## Riflesso su SaaS B2B
+## 🏢 Riflesso su SaaS B2B
 
-Negli endpoint mutativi (`POST`/`PATCH` cambio password, email o ruoli)
-basta un singolo valore esatto (`administrator`, ID org reale) per
-trasformare una prova apparentemente fallita in account takeover.
+> [!IMPORTANT]
+> Negli endpoint mutativi (`POST`/`PATCH` cambio password, email o ruoli)
+> basta un singolo valore esatto (`administrator`, ID org reale) per
+> trasformare una prova apparentemente fallita in account takeover.

@@ -2,7 +2,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea043?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0d9488?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
 **Italiano** · [English](../en/business-logic/09-authentication-bypass-via-flawed-state-machine.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite (Proxy Intercept) |
 | **Classe** | Broken Authentication / State Machine Flaw (CWE-288, CWE-841) |
 
-## Sintesi
+## 📌 Sintesi
 
 Dopo 20 minuti di tentativi ho consultato per la prima volta la soluzione
 ufficiale e dedicato 5 minuti a studiare Burp Intercept. In 3 minuti ho
@@ -24,7 +24,7 @@ aggirato il flusso intercettando la richiesta di login, inoltrandola e
 droppando la `GET` del ruolo: ricaricando la home via URL l'accesso è
 risultato come admin, permettendo di eliminare `carlos`.
 
-## Meccanismo e Attacco
+## 🔍 Meccanismo e Attacco
 
 - **Osservazione:** il flusso di autenticazione non blocca l'accesso
   privilegiato quando, dopo il login, viene droppata la
@@ -43,7 +43,7 @@ Host: <lab-id>.web-security-academy.net
 # 3. Ricarica la home tramite URL -> sessione con privilegi admin -> /admin
 ```
 
-## Prevenzione e Note VDP
+## 🔧 Prevenzione e Note VDP
 
 - Validare ruolo, identità e completamento di ogni passaggio in modo
   atomico sul server, senza affidarsi a transizioni parziali o

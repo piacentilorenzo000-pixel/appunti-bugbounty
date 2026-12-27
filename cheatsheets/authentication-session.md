@@ -1,6 +1,6 @@
 **Italiano** · [English](../en/cheatsheets/authentication-session.md) · [Indice generale](../README.md)
 
-# Authentication & Session — Guida Operativa (High-ROI)
+# 🔑 Authentication & Session — Guida Operativa (High-ROI)
 
 Raccolta pratica delle tecniche ad alta resa su login, gestione sessioni, 2FA e flussi di password reset (focus su **Apprentice** e **Practitioner**).
 

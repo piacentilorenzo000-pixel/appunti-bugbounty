@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0d9488?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 **Italiano** · [English](../en/business-logic/04-flawed-enforcement-of-business-rules.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,7 +16,7 @@
 | **Strumento** | Browser (nessuna alterazione HTTP richiesta) |
 | **Classe** | Flawed Enforcement of Business Rules / Coupon Reuse (CWE-840, CWE-841) |
 
-## Sintesi
+## 📌 Sintesi
 
 Il carrello bloccava il riutilizzo consecutivo dello stesso codice
 sconto, ma ricordava solo l'ultimo coupon applicato anziché lo storico
@@ -24,7 +24,7 @@ dei codici già usati sull'ordine. Alternando `NEWCUST5` (`-$5.00`) e
 `SIGNUP30` (`-$401.10`, 30% di `$1337.00`) cinque volte ciascuno ho
 azzerato il totale della giacca fino a `$0.00`, chiudendo poi l'ordine.
 
-## Meccanismo e Attacco
+## 🔍 Meccanismo e Attacco
 
 - **Osservazione:** il sito esponeva il codice `NEWCUST5` nel banner e
   offriva il codice `SIGNUP30` (`-$401.10`). Verificando subito se il
@@ -57,7 +57,7 @@ azzerato il totale della giacca fino a `$0.00`, chiudendo poi l'ordine.
   della lente *FSM / memoria di stato*: il controllo ricorda solo
   l'ultima transizione invece dell'insieme di coupon già applicati.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Causa:** il server impedisce solo la ripetizione *adiacente* dello
   stesso codice (confronto con l'ultimo coupon applicato) e ricalcola
@@ -68,9 +68,10 @@ azzerato il totale della giacca fino a `$0.00`, chiudendo poi l'ordine.
   regole esplicite di cumulabilità e limiti di utilizzo per account e
   ricalcolare l'importo finale in modo idempotente prima dell'addebito.
 
-## Riflesso su SaaS B2B
+## 🏢 Riflesso su SaaS B2B
 
-Nei flussi di promo code, credit voucher, trial extension o referral
-stacking, non testare solo la doppia applicazione identica `A -> A`:
-prova sempre la sequenza alternata `A -> B -> A` e verifica se gli
-sconti percentuali continuano a scalare dal listino pieno.
+> [!IMPORTANT]
+> Nei flussi di promo code, credit voucher, trial extension o referral
+> stacking, non testare solo la doppia applicazione identica `A -> A`:
+> prova sempre la sequenza alternata `A -> B -> A` e verifica se gli
+> sconti percentuali continuano a scalare dal listino pieno.

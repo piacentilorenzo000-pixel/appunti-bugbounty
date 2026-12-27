@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 [Italiano](../../access-control/08-user-id-controlled-by-request-parameter-in-post.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (Proxy, HTTP history, Repeater) |
 | **Class** | Broken Access Control / IDOR in POST (CWE-284, CWE-639) |
 
-## Summary
+## 📌 Summary
 
 The password-update `POST` request trusted a client-supplied user
 identifier. Setting the exact value expected by the application
 (`administrator`) in Burp Repeater solved the lab.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** inspected the password-update `POST` request via
   `Proxy -> HTTP history -> Repeater`.
@@ -43,15 +43,16 @@ POST password update -> target field set to administrator
   Always verify exact spelling and expected format before spinning up
   complex hypotheses.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Cause:** backend updated the account specified in the `POST` body
   without binding it to the authenticated session user.
 - **Fix:** derive the target account strictly from server-side session
   state and ignore user identifiers sent in the request body.
 
-## B2B SaaS Takeaway
+## 🏢 B2B SaaS Takeaway
 
-On state-changing endpoints (`POST`/`PATCH` for password, email, or
-roles), testing the exact expected identifier keeps valid BOLA/ATO
-hypotheses from looking like false negatives.
+> [!IMPORTANT]
+> On state-changing endpoints (`POST`/`PATCH` for password, email, or
+> roles), testing the exact expected identifier keeps valid BOLA/ATO
+> hypotheses from looking like false negatives.

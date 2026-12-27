@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0d9488?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
 [Italiano](../../business-logic/05-low-level-logic-flaw.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,7 +16,7 @@
 | **Tool** | Burp Suite (Repeater, Turbo Intruder) |
 | **Class** | Integer Overflow / Low-Level Logic Flaw (CWE-190, CWE-840) |
 
-## Summary
+## 📌 Summary
 
 `POST /cart` capped per-request quantity (`quantity=99`; larger values
 triggered `Quantity invalid`), yet allowed unlimited serial additions
@@ -25,7 +25,7 @@ and stored the running total in cents as a **signed 32-bit integer
 total past $2^{31}-1$ cents into negative territory, then cheaper items
 brought it back up to `$33.71` (under the `$100.00` store credit).
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** raising `quantity` on a single request returned a
   validation error (`quantity invalid`), pointing to a per-request cap
@@ -62,7 +62,7 @@ productId=1&quantity=99&redir=CART
   Grin* units sums to `4,294,970,667` cents (`4,294,970,667 - 2^32 =
   3,371`, i.e., `$33.71`).
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Cause:** the monetary total is accumulated in a signed 32-bit
   integer without arithmetic overflow checks or an aggregate cart cap
@@ -72,9 +72,10 @@ productId=1&quantity=99&redir=CART
   (`addExact` / `multiplyExact`), enforce cart-wide quantity limits, and
   reject negative or anomalous totals at checkout.
 
-## B2B SaaS Takeaway
+## 🏢 B2B SaaS Takeaway
 
-In SaaS billing engines, API usage counters, seat additions, or prepaid
-credits, always test **repeated accumulation** even when single calls
-enforce a cap (`max=99`): per-request limits do not stop `int32`
-wrap-around across cumulative line totals.
+> [!IMPORTANT]
+> In SaaS billing engines, API usage counters, seat additions, or prepaid
+> credits, always test **repeated accumulation** even when single calls
+> enforce a cap (`max=99`): per-request limits do not stop `int32`
+> wrap-around across cumulative line totals.

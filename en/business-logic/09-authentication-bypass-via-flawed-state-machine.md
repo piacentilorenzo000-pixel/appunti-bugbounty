@@ -2,7 +2,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea043?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business%20Logic-0969da?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Business%20Logic-0d9488?style=flat-square)
 ![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
 [Italiano](../../business-logic/09-authentication-bypass-via-flawed-state-machine.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
@@ -16,7 +16,7 @@
 | **Tool** | Burp Suite (Proxy Intercept) |
 | **Class** | Broken Authentication / State Machine Flaw (CWE-288, CWE-841) |
 
-## Summary
+## 📌 Summary
 
 After 20 minutes I checked the official solution for the first time
 and spent 5 minutes learning Burp Intercept. In 3 minutes I bypassed
@@ -24,7 +24,7 @@ the state machine by intercepting and forwarding the login request and
 dropping the role `GET`; reloading home via URL granted admin access
 to delete `carlos`.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** the authentication state machine fails to enforce
   role resolution when, after login, the `GET /role-selector` is dropped.
@@ -42,7 +42,7 @@ Host: <lab-id>.web-security-academy.net
 # 3. Reload home via URL -> admin session -> /admin
 ```
 
-## Prevention & VDP Notes
+## 🔧 Prevention & VDP Notes
 
 - Enforce authentication state, identity, and role checks strictly
   server-side across every transition rather than trusting skipped or

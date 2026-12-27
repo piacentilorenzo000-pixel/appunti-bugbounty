@@ -1,6 +1,6 @@
 [Italiano](../../cheatsheets/metodi-http.md) · **English** · [Main index](../../README.en.md)
 
-# Cheatsheet: HTTP Methods (Verbs) & Functions
+# 📘 Cheatsheet: HTTP Methods (Verbs) & Functions
 
 > [!NOTE]
 > **Operational reference:** quick lookup covering behavior, properties, and attack vectors of standard HTTP verbs when testing web applications and REST APIs in Burp Suite.
@@ -11,15 +11,15 @@
 
 | Verb | Purpose | Where Data Travels | Safe? | Idempotent? | Practical Notes for Web Security & APIs |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| `GET` | Reads or retrieves a resource | Query string (`?k=v`) | Yes | Yes | Often excluded from block rules designed only for state-changing actions |
-| `HEAD` | Same as `GET`, returns headers only | Query string (`?k=v`) | Yes | Yes | Useful for probing endpoints or bypassing filters targeting only `GET` |
-| `POST` | Creates resources or triggers actions | Body (or query string) | No | No | Standard verb for forms and actions; usually protected by ACL/CSRF |
-| `PUT` | Replaces or creates a resource from scratch | Request body | No | Yes | Left unprotected, may allow arbitrary file upload or resource overwrite |
-| `PATCH` | Partially updates an existing resource | Body (often JSON) | No | No | Common in REST APIs; can bypass checks applied exclusively to `POST`/`PUT` |
-| `DELETE` | Deletes the specified resource | URL path / Query / Body | No | Yes | Frequently exposed on REST routes (`/api/user/<id>`) without auth checks |
-| `OPTIONS` | Queries which HTTP methods are supported | None | Yes | Yes | Reveals active verbs in the `Allow` header and CORS configuration |
-| `TRACE` | Echoes back the received request | None | Yes | Yes | Useful to check whether intermediate proxies inject sensitive headers |
-| `CONNECT` | Opens a TCP tunnel (e.g., HTTPS via proxy) | Authority (`host:port`) | No | No | Used to test proxy behavior and routing rules |
+| `GET` | Reads or retrieves a resource | Query string (`?k=v`) | ✅ Yes | ✅ Yes | Often excluded from block rules designed only for state-changing actions |
+| `HEAD` | Same as `GET`, returns headers only | Query string (`?k=v`) | ✅ Yes | ✅ Yes | Useful for probing endpoints or bypassing filters targeting only `GET` |
+| `POST` | Creates resources or triggers actions | Body (or query string) | ❌ No | ❌ No | Standard verb for forms and actions; usually protected by ACL/CSRF |
+| `PUT` | Replaces or creates a resource from scratch | Request body | ❌ No | ✅ Yes | Left unprotected, may allow arbitrary file upload or resource overwrite |
+| `PATCH` | Partially updates an existing resource | Body (often JSON) | ❌ No | ❌ No | Common in REST APIs; can bypass checks applied exclusively to `POST`/`PUT` |
+| `DELETE` | Deletes the specified resource | URL path / Query / Body | ❌ No | ✅ Yes | Frequently exposed on REST routes (`/api/user/<id>`) without auth checks |
+| `OPTIONS` | Queries which HTTP methods are supported | None | ✅ Yes | ✅ Yes | Reveals active verbs in the `Allow` header and CORS configuration |
+| `TRACE` | Echoes back the received request | None | ✅ Yes | ✅ Yes | Useful to check whether intermediate proxies inject sensitive headers |
+| `CONNECT` | Opens a TCP tunnel (e.g., HTTPS via proxy) | Authority (`host:port`) | ❌ No | ❌ No | Used to test proxy behavior and routing rules |
 
 ---
 

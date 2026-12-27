@@ -1,6 +1,6 @@
 [Italiano](../../cheatsheets/README.md) · **English** · [Main index](../../README.en.md)
 
-# Cheatsheets
+# 📚 Cheatsheets
 
 | Sheet | What's inside |
 | :--- | :--- |

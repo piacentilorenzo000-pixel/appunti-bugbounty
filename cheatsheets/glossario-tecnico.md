@@ -1,6 +1,6 @@
 **Italiano** · [English](../en/cheatsheets/technical-glossary.md) · [Indice generale](../README.md)
 
-# Glossario Tecnico: Web Security & Protocollo HTTP
+# 📖 Glossario Tecnico: Web Security & Protocollo HTTP
 
 > [!NOTE]
 > **Perché questo file:** raccolta pratica dei concetti chiave di architettura web, HTTP, controllo d'accesso e API testing spiegati in modo diretto e operativo, per avere sempre chiaro cosa succede tra client, proxy e server durante l'analisi di un target.
@@ -45,9 +45,9 @@ Cookie: session=xyz123
 ### Idempotenza in pratica
 | Richiesta | Idempotente? | Effetto ripetendo la chiamata più volte |
 | :--- | :---: | :--- |
-| `DELETE /api/utenti/42` | Sì | La prima chiamata elimina l'utente `42`; dalle successive lo stato finale non cambia. |
-| `PUT /api/utenti/42` (`nome=Luca`) | Sì | Impostare il nome su `Luca` una o cinque volte produce lo stesso identico stato. |
-| `POST /api/ordini` | No | Inviare due volte la richiesta crea due ordini distinti nel database. |
+| `DELETE /api/utenti/42` | ✅ Sì | La prima chiamata elimina l'utente `42`; dalle successive lo stato finale non cambia. |
+| `PUT /api/utenti/42` (`nome=Luca`) | ✅ Sì | Impostare il nome su `Luca` una o cinque volte produce lo stesso identico stato. |
+| `POST /api/ordini` | ❌ No | Inviare due volte la richiesta crea due ordini distinti nel database. |
 
 ### Header e status code utili
 | Termine | Uso / Significato | Esempio pratico |

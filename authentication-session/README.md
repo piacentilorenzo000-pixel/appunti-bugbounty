@@ -1,4 +1,4 @@
-# Authentication & Session — Log Lab (Fast-Track)
+# 🔑 Authentication & Session — Log Lab (Fast-Track)
 
 **Italiano** · [English](../en/authentication-session/README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
@@ -6,7 +6,7 @@ Appunti essenziali dei laboratori **Apprentice (`3 / 3`)** e **Practitioner (`5 
 
 ---
 
-## Apprentice (`3 / 3`)
+## 🟢 Apprentice (`3 / 3`)
 
 ### 01 - Enumerazione username tramite risposte diverse
 * **Endpoint:** `POST /login` -> **Difetto:** Messaggio di errore distinto tra utente inesistente (`Invalid username`) e utente valido (`Incorrect password`) -> **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Sniper)
@@ -20,19 +20,19 @@ Appunti essenziali dei laboratori **Apprentice (`3 / 3`)** e **Practitioner (`5 
 
 ---
 
-## Practitioner (`5 / 9`)
+## 🟡 Practitioner (`5 / 9`)
 
 Write-up completi:
 
-- [04 - Enumerazione username tramite risposte leggermente diverse](04-username-enumeration-subtly-different-responses.md)
-- [05 - Enumerazione username tramite tempi di risposta](05-username-enumeration-response-timing.md)
-- [06 - Protezione brute-force difettosa: blocco IP](06-broken-brute-force-ip-block.md)
-- [07 - Enumerazione username tramite blocco account](07-username-enumeration-account-lock.md)
-- [08 - Logica difettosa nella 2FA](08-2fa-broken-logic.md)
+- ✅ [04 - Enumerazione username tramite risposte leggermente diverse](04-username-enumeration-subtly-different-responses.md)
+- ✅ [05 - Enumerazione username tramite tempi di risposta](05-username-enumeration-response-timing.md)
+- ✅ [06 - Protezione brute-force difettosa: blocco IP](06-broken-brute-force-ip-block.md)
+- ✅ [07 - Enumerazione username tramite blocco account](07-username-enumeration-account-lock.md)
+- ✅ [08 - Logica difettosa nella 2FA](08-2fa-broken-logic.md)
 
 In pausa:
 
-- 09 - Brute-force del cookie stay-logged-in
-- 10 - Cracking offline della password
-- 11 - Avvelenamento del reset password tramite middleware
-- 12 - Brute-force della password tramite cambio password
+- ⏸️ 09 - Brute-force del cookie stay-logged-in
+- ⏸️ 10 - Cracking offline della password
+- ⏸️ 11 - Avvelenamento del reset password tramite middleware
+- ⏸️ 12 - Brute-force della password tramite cambio password

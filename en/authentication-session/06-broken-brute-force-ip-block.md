@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-f59e0b?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-d97706?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
 
 [Italiano](../../authentication-session/06-broken-brute-force-ip-block.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 
@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Intruder — Pitchfork) |
 | **Class** | Broken Brute-Force Protection / Counter Reset (CWE-307) |
 
-## Summary
+## 📌 Summary
 
 The IP-based brute-force lockout reset whenever a valid login occurred.
 Once the flaw was clear (**2 min**), a **Pitchfork** attack in Intruder
 (**8 min** due to Community Edition throttling) recovered `carlos`'s
 password.
 
-## Mechanism & Attack
+## 🔍 Mechanism & Attack
 
 - **Observation:** alternating valid credentials (`wiener:peter`) with
   failed guesses kept the lockout off because the successful login
@@ -44,15 +44,16 @@ password.
 - **Note:** 10 min net lab time; total session wall-clock time was
   extended by setting up local AI in parallel.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Cause:** a valid login on an arbitrary account (`wiener`) cleared a
   shared counter governing attempts against other users (`carlos`).
 - **Fix:** track failures per `(account, IP)`, disallow cross-account
   resets, enforce independent rate limiting/backoff, and require MFA.
 
-## B2B SaaS Takeaway
+## 🏢 B2B SaaS Takeaway
 
-On real targets, probe shared per-IP or per-tenant anti-abuse counters
-where a legitimate request on your own account resets or weakens limits
-for actions targeting another user or resource.
+> [!IMPORTANT]
+> On real targets, probe shared per-IP or per-tenant anti-abuse counters
+> where a legitimate request on your own account resets or weakens limits
+> for actions targeting another user or resource.

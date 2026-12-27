@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-0969da?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-22c55e?style=flat-square)
+![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
+![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
 
 **Italiano** · [English](../en/access-control/05-user-id-controlled-by-request-parameter.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 
@@ -16,13 +16,13 @@
 | **Strumento** | Burp Suite (Proxy / Repeater) |
 | **Classe** | IDOR / Broken Access Control (CWE-284, CWE-639) |
 
-## Sintesi
+## 📌 Sintesi
 
 La pagina account identificava l'utente tramite il parametro `id` nella
 richiesta senza controllare il proprietario della sessione. Cambiandolo
 da `wiener` a `carlos` ho letto la sua API key e chiuso il lab.
 
-## Meccanismo e Attacco
+## 🔍 Meccanismo e Attacco
 
 - **Osservazione:** loggandomi con `wiener:peter`, l'endpoint account
   usava lo username in chiaro come valore del parametro `id`.
@@ -39,15 +39,16 @@ id=carlos  -> dati profilo e API key di carlos esposti
 - **Nota:** controllare sempre se il backend incrocia il parametro
   ricevuto con l'identità associata al token di sessione.
 
-## Root Cause & Fix
+## 🔧 Root Cause & Fix
 
 - **Causa:** riferimento diretto all'oggetto utente (`id`) privo di
   verifica di proprietà rispetto alla sessione autenticata.
 - **Fix:** derivare l'utente corrente dalla sessione lato server oppure
   verificare l'autorizzazione esplicita su ogni `id` richiesto.
 
-## Riflesso su SaaS B2B
+## 🏢 Riflesso su SaaS B2B
 
-Nei SaaS multi-tenant, parametri leggibili come `user_id`, `email` o
-`accountId` su endpoint di profilo/fatturazione vanno sempre testati tra
-due account distinti per rilevare accessi incrociati (BOLA/IDOR).
+> [!IMPORTANT]
+> Nei SaaS multi-tenant, parametri leggibili come `user_id`, `email` o
+> `accountId` su endpoint di profilo/fatturazione vanno sempre testati tra
+> due account distinti per rilevare accessi incrociati (BOLA/IDOR).

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-label="Bug Bounty &amp; Web Security Notes">
+  <clipPath id="card"><rect width="1200" height="250" rx="16"/></clipPath>
+  <g clip-path="url(#card)" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="1200" height="250" fill="#0d1117"/>
+  <text x="60" y="86" font-size="44" font-weight="700" fill="#f0f6fc">Bug Bounty &amp; Web Security Notes</text>
+  <text x="60" y="128" font-size="21" fill="#9da7b3">PortSwigger Web Security Academy · write-ups in Italian and English</text>
+  <rect x="60" y="168" width="194" height="40" rx="20" fill="#1f6feb"/>
+  <text x="157" y="194" font-size="17" font-weight="600" text-anchor="middle" fill="#ffffff">Access Control</text>
+  <rect x="270" y="168" width="161" height="40" rx="20" fill="#8957e5"/>
+  <text x="350" y="194" font-size="17" font-weight="600" text-anchor="middle" fill="#ffffff">API Testing</text>
+  <rect x="447" y="168" width="304" height="40" rx="20" fill="#d97706"/>
+  <text x="599" y="194" font-size="17" font-weight="600" text-anchor="middle" fill="#ffffff">Authentication &amp; Session</text>
+  <rect x="767" y="168" width="194" height="40" rx="20" fill="#0d9488"/>
+  <text x="864" y="194" font-size="17" font-weight="600" text-anchor="middle" fill="#ffffff">Business Logic</text>
+  <rect x="0" y="244" width="300" height="6" fill="#1f6feb"/><rect x="300" y="244" width="300" height="6" fill="#8957e5"/><rect x="600" y="244" width="300" height="6" fill="#d97706"/><rect x="900" y="244" width="300" height="6" fill="#0d9488"/>
+  </g>
+</svg>
