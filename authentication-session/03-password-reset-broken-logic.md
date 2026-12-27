@@ -1,9 +1,9 @@
 # Lab 03 — Logica difettosa nel reset della password
 
-![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-d97706?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
+![Status: Solved](../assets/badges/Status-Solved.svg)
+![Platform: PortSwigger Academy](../assets/badges/Platform-PortSwigger_Academy.svg)
+![Category: Authentication & Session](../assets/badges/Category-authentication-session.svg)
+![Difficulty: Apprentice](../assets/badges/Difficulty-Apprentice.svg)
 
 **Italiano** · [English](../en/authentication-session/03-password-reset-broken-logic.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 

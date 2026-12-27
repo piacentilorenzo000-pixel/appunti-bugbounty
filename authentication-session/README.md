@@ -4,9 +4,26 @@
 
 Appunti essenziali dei laboratori **Apprentice (`3 / 3`)** e **Practitioner (`5 / 9`)** — formato rapido: `Endpoint` -> `Difetto` -> `Payload / Bypass`.
 
+| # | Lab | Livello | Stato |
+| :-: | :--- | :--- | :--- |
+| 01 | [Enumerazione username tramite risposte diverse](01-username-enumeration-different-responses.md) | ![Apprentice](../assets/badges/Apprentice.svg) | ✅ Completato |
+| 02 | [Bypass semplice della 2FA](02-2fa-simple-bypass.md) | ![Apprentice](../assets/badges/Apprentice.svg) | ✅ Completato |
+| 03 | [Logica difettosa nel reset della password](03-password-reset-broken-logic.md) | ![Apprentice](../assets/badges/Apprentice.svg) | ✅ Completato |
+| 04 | [Enumerazione username tramite risposte leggermente diverse](04-username-enumeration-subtly-different-responses.md) | ![Practitioner](../assets/badges/Practitioner.svg) | ✅ Completato |
+| 05 | [Enumerazione username tramite tempi di risposta](05-username-enumeration-response-timing.md) | ![Practitioner](../assets/badges/Practitioner.svg) | ✅ Completato |
+| 06 | [Protezione brute-force difettosa: blocco IP](06-broken-brute-force-ip-block.md) | ![Practitioner](../assets/badges/Practitioner.svg) | ✅ Completato |
+| 07 | [Enumerazione username tramite blocco account](07-username-enumeration-account-lock.md) | ![Practitioner](../assets/badges/Practitioner.svg) | ✅ Completato |
+| 08 | [Logica difettosa nella 2FA](08-2fa-broken-logic.md) | ![Practitioner](../assets/badges/Practitioner.svg) | ✅ Completato |
+| 09 | Brute-force del cookie stay-logged-in | ![Practitioner](../assets/badges/Practitioner.svg) | ⏸️ In pausa |
+| 10 | Cracking offline della password | ![Practitioner](../assets/badges/Practitioner.svg) | ⏸️ In pausa |
+| 11 | Avvelenamento del reset password tramite middleware | ![Practitioner](../assets/badges/Practitioner.svg) | ⏸️ In pausa |
+| 12 | Brute-force della password tramite cambio password | ![Practitioner](../assets/badges/Practitioner.svg) | ⏸️ In pausa |
+
+> **In pausa:** focus su **Business Logic**; Lab `09–12` fermi.
+
 ---
 
-## 🟢 Apprentice (`3 / 3`)
+## Apprentice (`3 / 3`)
 
 ### 01 - Enumerazione username tramite risposte diverse
 * **Endpoint:** `POST /login` -> **Difetto:** Messaggio di errore distinto tra utente inesistente (`Invalid username`) e utente valido (`Incorrect password`) -> **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Sniper)
@@ -20,7 +37,7 @@ Appunti essenziali dei laboratori **Apprentice (`3 / 3`)** e **Practitioner (`5 
 
 ---
 
-## 🟡 Practitioner (`5 / 9`)
+## Practitioner (`5 / 9`)
 
 Write-up completi:
 

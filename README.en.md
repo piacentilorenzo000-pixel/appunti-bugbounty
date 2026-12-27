@@ -5,34 +5,98 @@
   <img src="assets/banner.en.svg" width="100%" alt="Bug Bounty &amp; Web Security Notes">
 </picture>
 
+I study web security and practise on the PortSwigger labs. For every lab I finish I write down what I noticed, the request I changed, the cause and how to fix it.
+
+![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: AI Hacking](assets/badges/Focus-AI_Hacking.svg)
+
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
-![Platform](https://img.shields.io/badge/Platform-PortSwigger_Academy-ff6633?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs_Completed-37-2ea44f?style=flat-square)
-![Language](https://img.shields.io/badge/Docs-IT_%7C_EN-0969da?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
-![Focus](https://img.shields.io/badge/Focus-AI_Hacking-8957e5?style=flat-square)
+## ⏱️ If you have 2 minutes
 
-> Everything here comes from training labs. Use these techniques only where you are authorized.
+Three write-ups to start from:
+
+<a href="en/business-logic/05-low-level-logic-flaw.md"><picture><source media="(max-width: 640px)" srcset="assets/picks/pick-overflow-phone.en.svg"><img src="assets/picks/pick-overflow.en.svg" width="100%" alt="Business Logic 05: 4,294,970,667 cents → $33.71"></picture></a>
+
+<a href="en/api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md"><picture><source media="(max-width: 640px)" srcset="assets/picks/pick-sspp-phone.en.svg"><img src="assets/picks/pick-sspp.en.svg" width="100%" alt="API Testing 05, Expert: v2 → v1, passwordResetToken"></picture></a>
+
+<a href="en/authentication-session/07-username-enumeration-account-lock.md"><picture><source media="(max-width: 640px)" srcset="assets/picks/pick-lockout-phone.en.svg"><img src="assets/picks/pick-lockout.en.svg" width="100%" alt="Authentication 07: 3441 B → 3310 B"></picture></a>
+
+And two results from my other repo, where I measure local and cloud AI models:
+
+<a href="https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/docs/en/openrouter-costs.md"><picture><source media="(max-width: 640px)" srcset="assets/picks/pick-cost-phone.en.svg"><img src="assets/picks/pick-cost.en.svg" width="100%" alt="ai-optimization-lab: $0.01148 → $0.00284 per call"></picture></a>
+
+<a href="https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/docs/en/local-stack.md"><picture><source media="(max-width: 640px)" srcset="assets/picks/pick-vram-phone.en.svg"><img src="assets/picks/pick-vram.en.svg" width="100%" alt="ai-optimization-lab: 12k ~36.4 tok/s → 8k ~45 tok/s"></picture></a>
 
 **Related project:** [ai-optimization-lab](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab), local and cloud LLMs for recon, business logic and triage.
 
-[![Access Control](https://img.shields.io/badge/Access_Control-1f6feb?style=for-the-badge)](#-access-control)
-[![API Testing](https://img.shields.io/badge/API_Testing-8957e5?style=for-the-badge)](#-api-testing)
-[![Authentication & Session](https://img.shields.io/badge/Authentication_%26_Session-d97706?style=for-the-badge)](#-authentication--session)
-[![Business Logic](https://img.shields.io/badge/Business_Logic-0d9488?style=for-the-badge)](#-business-logic)
-
-[📊 Progress](#-progress) · [📚 Cheatsheets](#-cheatsheets)
-
 ## 📊 Progress
 
-| Module | 🟢 Apprentice | 🟡 Practitioner | 🔴 Expert | Status |
-| :--- | :---: | :---: | :---: | :--- |
-| 🔐 [Access Control](#-access-control) | 9 / 9 | 4 / 4 | — | ✅ Completed |
-| 🔌 [API Testing](#-api-testing) | 1 / 1 | 3 / 3 | 1 / 1 | ✅ Completed |
-| 🔑 [Authentication & Session](#-authentication--session) | 3 / 3 | 5 / 9 | — | ⏸️ Paused |
-| 🧠 [Business Logic](#-business-logic) | 4 / 4 | 7 / 7 | 0 / 1 | ⏳ Expert to do |
-| **Total** | | | | **37 labs** |
+**37 labs** completed. Each square is a lab: light for Apprentice, solid for Practitioner, yellow for Expert, dashed for still to do. Click a module for its full index.
+
+<a href="en/access-control/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/access-control-phone.en.svg"><img src="assets/progress/access-control.en.svg" width="100%" alt="Access Control: 13 of 13 labs, completed"></picture></a>
+
+<a href="en/api-testing/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/api-testing-phone.en.svg"><img src="assets/progress/api-testing.en.svg" width="100%" alt="API Testing: 5 of 5 labs, completed"></picture></a>
+
+<a href="en/authentication-session/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/authentication-session-phone.en.svg"><img src="assets/progress/authentication-session.en.svg" width="100%" alt="Authentication & Session: 8 of 12 labs, paused"></picture></a>
+
+<a href="en/business-logic/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/business-logic-phone.en.svg"><img src="assets/progress/business-logic.en.svg" width="100%" alt="Business Logic: 11 of 12 labs, Expert to do"></picture></a>
+
+## 🗺️ Map
+
+Which labs each technique comes from, and which cheatsheet covers it. Numbers are the lab numbers in each module.
+
+```mermaid
+flowchart LR
+  AC_t1["Access Control<br/>01 · 02"] --> t1(["Exposed panels and routes"])
+  AC_t2["Access Control<br/>10 · 11 · 13"] --> t2(["HTTP verb or header<br/>the server trusts"])
+  API_t2["API Testing<br/>01 · 03"] --> t2(["HTTP verb or header<br/>the server trusts"])
+  AC_t3["Access Control<br/>04"] --> t3(["Mass assignment"])
+  API_t3["API Testing<br/>04"] --> t3(["Mass assignment"])
+  AC_t4["Access Control<br/>05–09"] --> t4(["IDOR: changing the ID"])
+  AC_t5["Access Control<br/>03"] --> t5(["Role or identity<br/>set by the client"])
+  AU_t5["Authentication<br/>03 · 08"] --> t5(["Role or identity<br/>set by the client"])
+  BL_t5["Business Logic<br/>07"] --> t5(["Role or identity<br/>set by the client"])
+  AC_t6["Access Control<br/>12"] --> t6(["Skipped steps in a flow"])
+  AU_t6["Authentication<br/>02"] --> t6(["Skipped steps in a flow"])
+  BL_t6["Business Logic<br/>08 · 09"] --> t6(["Skipped steps in a flow"])
+  AU_t7["Authentication<br/>01 · 04–07"] --> t7(["Enumeration<br/>and brute-force"])
+  API_t8["API Testing<br/>02 · 05"] --> t8(["Parameters injected<br/>into an internal API"])
+  BL_t9["Business Logic<br/>01 · 02 · 04 · 05 · 10"] --> t9(["Prices, quantities, coupons"])
+  BL_t10["Business Logic<br/>03 · 06 · 11"] --> t10(["Same data,<br/>different checks"])
+  h[["HTTP methods"]]
+  g[["Technical glossary"]]
+  a[["Authentication<br/>& Session"]]
+  s[["Server-Side<br/>Parameter Pollution"]]
+  n["no cheatsheet<br/>yet"]
+  t1 --> g
+  t2 --> h
+  t2 --> g
+  t3 --> g
+  t4 --> g
+  t5 --> g
+  t5 --> a
+  t6 --> a
+  t7 --> a
+  t8 --> s
+  t8 --> g
+  t9 -.-> n
+  t10 -.-> n
+  classDef AC fill:#2a3fd6,stroke:#2a3fd6,color:#ffffff
+  class AC_t1,AC_t2,AC_t3,AC_t4,AC_t5,AC_t6 AC
+  classDef API fill:#7429b5,stroke:#7429b5,color:#ffffff
+  class API_t2,API_t3,API_t8 API
+  classDef AU fill:#b8400e,stroke:#b8400e,color:#ffffff
+  class AU_t5,AU_t6,AU_t7 AU
+  classDef BL fill:#a51d5d,stroke:#a51d5d,color:#ffffff
+  class BL_t5,BL_t6,BL_t9,BL_t10 BL
+  classDef tec fill:#e8ebff,stroke:#8790b5,color:#14161c
+  class t1,t2,t3,t4,t5,t6,t7,t8,t9,t10 tec
+  classDef sh fill:#e6f24a,stroke:#a9b51c,color:#14161c
+  class h,g,a,s sh
+  classDef no fill:transparent,stroke:#8790b5,stroke-dasharray:5 4
+  class n no
+  linkStyle default stroke:#8790b5
+```
 
 ## 📚 Cheatsheets
 
@@ -43,107 +107,6 @@
 | [Server-Side Parameter Pollution (SSPP) & API Mapping](en/cheatsheets/server-side-parameter-pollution.md) | URL-encoded syntax table (`%26`, `%23`), internal flow diagram, and verbose error playbook in Burp Repeater. |
 | [Authentication & Session: Enumeration, 2FA, Cookies & Reset](en/cheatsheets/authentication-session.md) | Burp Intruder modes (*Sniper*, *Pitchfork*, *Grep - Match*) and high-ROI vectors for login, sessions, and password reset. |
 
-## 🔐 Access Control
+---
 
-9 Apprentice and 4 Practitioner, completed · [Module index](en/access-control/README.md)
-
-| # | Lab | Level |
-| :-: | :--- | :--- |
-| 01 | [Unprotected admin functionality](en/access-control/01-unprotected-admin.md) | 🟢 Apprentice |
-| 02 | [Unprotected admin functionality with unpredictable URL](en/access-control/02-unpredictable-admin-url.md) | 🟢 Apprentice |
-| 03 | [User role controlled by request parameter](en/access-control/03-user-role-request-parameter.md) | 🟢 Apprentice |
-| 04 | [User role can be modified in user profile](en/access-control/04-user-role-can-be-modified-in-user-profile.md) | 🟢 Apprentice |
-| 05 | [User ID controlled by request parameter](en/access-control/05-user-id-controlled-by-request-parameter.md) | 🟢 Apprentice |
-| 06 | [User ID controlled by request parameter, with unpredictable user IDs](en/access-control/06-user-id-controlled-by-request-parameter-unpredictable-ids.md) | 🟢 Apprentice |
-| 07 | [User ID controlled by request parameter with data leakage in redirect](en/access-control/07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md) | 🟢 Apprentice |
-| 08 | [User ID controlled by request parameter with password disclosure](en/access-control/08-user-id-controlled-by-request-parameter-in-post.md) | 🟢 Apprentice |
-| 09 | [Insecure direct object references in chat transcripts](en/access-control/09-idor-chat-transcripts.md) | 🟢 Apprentice |
-| 10 | [URL-based access control can be circumvented](en/access-control/10-url-based-access-control-can-be-circumvented.md) | 🟡 Practitioner |
-| 11 | [Method-based access control can be circumvented](en/access-control/11-method-based-access-control.md) | 🟡 Practitioner |
-| 12 | [Multi-step process with no access control on one step](en/access-control/12-multi-step-process-no-access-control-on-one-step.md) | 🟡 Practitioner |
-| 13 | [Referer-based access control](en/access-control/13-referer-based-access-control.md) | 🟡 Practitioner |
-
-<details>
-<summary>Final retrospective: Apprentice</summary>
-
-I completed all 9 Apprentice-level labs. Overall, the progression went smoothly, with the only two real slowdowns in **Lab 05** and **Lab 08**: in both cases, my attack logic was right from the start, but I got stuck due to simple spelling mistakes in parameter names and values (such as typing `admin` instead of `administrator`).
-
-From this first phase, I take away two concrete lessons:
-* **Technical precision and formal syntax:** always verify the exact syntax expected by the application (usernames, parameters, paths) before building complex hypotheses or switching strategies in Burp Repeater.
-* **Lateral thinking:** never stop at the visible UI; observe indirect clues in server responses — such as sequential numbers in file URLs (`2.txt` hinting at `1.txt`), redirects, or pre-filled fields in the source code.
-
-</details>
-
-<details>
-<summary>Final retrospective: Practitioner</summary>
-
-I also wrapped up the Practitioner labs to round out the Access Control module.
-Through these labs, I learned to better understand and leverage Access Control technical terminology and developed the ability to automatically spot, solve, and abuse simpler, recurring patterns—giving me bonus time to dig deeper into how things work under the hood.
-
-</details>
-
-## 🔌 API Testing
-
-1 Apprentice, 3 Practitioner and 1 Expert, completed · [Module index](en/api-testing/README.md)
-
-| # | Lab | Level |
-| :-: | :--- | :--- |
-| 01 | [Exploiting an API endpoint using documentation](en/api-testing/01-exploiting-api-endpoint-using-documentation.md) | 🟢 Apprentice |
-| 02 | [Exploiting server-side parameter pollution in a query string](en/api-testing/02-exploiting-server-side-parameter-pollution-in-query-string.md) | 🟡 Practitioner |
-| 03 | [Finding and exploiting an unused API endpoint](en/api-testing/03-finding-and-exploiting-unused-api-endpoint.md) | 🟡 Practitioner |
-| 04 | [Exploiting a mass assignment vulnerability](en/api-testing/04-exploiting-a-mass-assignment-vulnerability.md) | 🟡 Practitioner |
-| 05 | [Exploiting server-side parameter pollution in a REST URL](en/api-testing/05-exploiting-server-side-parameter-pollution-in-a-rest-url.md) | 🔴 Expert |
-
-<details>
-<summary>Final retrospective: Practitioner</summary>
-
-Completed all 3 Practitioner labs (query-string SSPP, HTTP method switching on unused endpoints, and checkout Mass Assignment), sharpening API response inspection and clean JSON payload construction in Burp Repeater.
-
-</details>
-
-<details>
-<summary>Final retrospective: Expert</summary>
-
-I also completed the Expert lab on Server-Side Parameter Pollution in RESTful paths, though with extreme difficulty: combining path traversal (`../../`) to step out of `v2` and pivot into the legacy `v1` exposed via `openapi.json` took significant effort. Because of how demanding this lab was, I will revisit internal path normalization and routing across API versions with a fresh mind to solidify the mechanics.
-
-</details>
-
-## 🔑 Authentication & Session
-
-3 Apprentice completed, 5 of 9 Practitioner · [Module index](en/authentication-session/README.md)
-
-| # | Lab | Level | Status |
-| :-: | :--- | :--- | :--- |
-| 01 | [Username enumeration via different responses](en/authentication-session/01-username-enumeration-different-responses.md) | 🟢 Apprentice | ✅ Completed |
-| 02 | [2FA simple bypass](en/authentication-session/02-2fa-simple-bypass.md) | 🟢 Apprentice | ✅ Completed |
-| 03 | [Password reset broken logic](en/authentication-session/03-password-reset-broken-logic.md) | 🟢 Apprentice | ✅ Completed |
-| 04 | [Username enumeration via subtly different responses](en/authentication-session/04-username-enumeration-subtly-different-responses.md) | 🟡 Practitioner | ✅ Completed |
-| 05 | [Username enumeration via response timing](en/authentication-session/05-username-enumeration-response-timing.md) | 🟡 Practitioner | ✅ Completed |
-| 06 | [Broken brute-force protection, IP block](en/authentication-session/06-broken-brute-force-ip-block.md) | 🟡 Practitioner | ✅ Completed |
-| 07 | [Username enumeration via account lock](en/authentication-session/07-username-enumeration-account-lock.md) | 🟡 Practitioner | ✅ Completed |
-| 08 | [2FA broken logic](en/authentication-session/08-2fa-broken-logic.md) | 🟡 Practitioner | ✅ Completed |
-| 09 | Brute-forcing a stay-logged-in cookie | 🟡 Practitioner | ⏸️ Paused |
-| 10 | Offline password cracking | 🟡 Practitioner | ⏸️ Paused |
-| 11 | Password reset poisoning via middleware | 🟡 Practitioner | ⏸️ Paused |
-| 12 | Password brute-force via password change | 🟡 Practitioner | ⏸️ Paused |
-
-> **Paused:** focus on **Business Logic**; Labs `09–12` on hold.
-
-## 🧠 Business Logic
-
-4 Apprentice and 7 Practitioner completed, Expert to do · [Module index](en/business-logic/README.md)
-
-| # | Lab | Level | Status |
-| :-: | :--- | :--- | :--- |
-| 01 | [Excessive trust in client-side controls](en/business-logic/01-excessive-trust-in-client-side-controls.md) | 🟢 Apprentice | ✅ Completed |
-| 02 | [High-level logic vulnerability](en/business-logic/02-high-level-logic-vulnerability.md) | 🟢 Apprentice | ✅ Completed |
-| 03 | [Inconsistent security controls](en/business-logic/03-inconsistent-security-controls.md) | 🟢 Apprentice | ✅ Completed |
-| 04 | [Flawed enforcement of business rules](en/business-logic/04-flawed-enforcement-of-business-rules.md) | 🟢 Apprentice | ✅ Completed |
-| 05 | [Low-level logic flaw](en/business-logic/05-low-level-logic-flaw.md) | 🟡 Practitioner | ✅ Completed |
-| 06 | [Inconsistent handling of exceptional input](en/business-logic/06-inconsistent-handling-of-exceptional-input.md) | 🟡 Practitioner | ✅ Completed |
-| 07 | [Weak isolation on dual-use endpoint](en/business-logic/07-weak-isolation-on-dual-use-endpoint.md) | 🟡 Practitioner | ✅ Completed |
-| 08 | [Insufficient workflow validation](en/business-logic/08-insufficient-workflow-validation.md) | 🟡 Practitioner | ✅ Completed |
-| 09 | [Authentication bypass via flawed state machine](en/business-logic/09-authentication-bypass-via-flawed-state-machine.md) | 🟡 Practitioner | ✅ Completed |
-| 10 | [Infinite money logic flaw](en/business-logic/10-infinite-money-logic-flaw.md) | 🟡 Practitioner | ✅ Completed |
-| 11 | [Authentication bypass via encryption oracle](en/business-logic/11-authentication-bypass-via-encryption-oracle.md) | 🟡 Practitioner | ✅ Completed (with walkthrough) |
-| 12 | Bypassing access controls using email address parsing discrepancies | 🔴 Expert | ⏳ To do |
+> Everything here comes from training labs. Use these techniques only where you are authorized.

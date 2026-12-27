@@ -1,9 +1,9 @@
 # Lab 05 — Low-level logic flaw
 
-![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business%20Logic-0d9488?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
+![Status: Solved](../../assets/badges/Status-Solved.svg)
+![Platform: PortSwigger Academy](../../assets/badges/Platform-PortSwigger_Academy.svg)
+![Category: Business Logic](../../assets/badges/Category-business-logic.svg)
+![Difficulty: Practitioner](../../assets/badges/Difficulty-Practitioner.svg)
 
 [Italiano](../../business-logic/05-low-level-logic-flaw.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 

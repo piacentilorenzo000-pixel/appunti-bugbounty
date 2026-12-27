@@ -1,9 +1,9 @@
 # Lab 08 — User ID controlled by request parameter in POST
 
-![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
+![Status: Solved](../../assets/badges/Status-Solved.svg)
+![Platform: PortSwigger Academy](../../assets/badges/Platform-PortSwigger_Academy.svg)
+![Category: Access Control](../../assets/badges/Category-access-control.svg)
+![Difficulty: Apprentice](../../assets/badges/Difficulty-Apprentice.svg)
 
 [Italiano](../../access-control/08-user-id-controlled-by-request-parameter-in-post.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 

@@ -1,9 +1,9 @@
 # Lab 04 — Enumerazione username tramite risposte leggermente diverse
 
-![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Authentication%20%26%20Session-d97706?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
+![Status: Solved](../assets/badges/Status-Solved.svg)
+![Platform: PortSwigger Academy](../assets/badges/Platform-PortSwigger_Academy.svg)
+![Category: Authentication & Session](../assets/badges/Category-authentication-session.svg)
+![Difficulty: Practitioner](../assets/badges/Difficulty-Practitioner.svg)
 
 **Italiano** · [English](../en/authentication-session/04-username-enumeration-subtly-different-responses.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/authentication-session.md)
 

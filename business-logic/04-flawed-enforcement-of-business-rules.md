@@ -1,9 +1,9 @@
 # Lab 04 — Applicazione difettosa delle regole di business
 
-![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Business%20Logic-0d9488?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Apprentice-2ea44f?style=flat-square)
+![Status: Solved](../assets/badges/Status-Solved.svg)
+![Platform: PortSwigger Academy](../assets/badges/Platform-PortSwigger_Academy.svg)
+![Category: Business Logic](../assets/badges/Category-business-logic.svg)
+![Difficulty: Apprentice](../assets/badges/Difficulty-Apprentice.svg)
 
 **Italiano** · [English](../en/business-logic/04-flawed-enforcement-of-business-rules.md) · [Indice del modulo](README.md) · [Indice generale](../README.md) · [Cheatsheet](../cheatsheets/)
 

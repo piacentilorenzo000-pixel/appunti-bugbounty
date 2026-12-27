@@ -4,9 +4,26 @@
 
 Concise notes for **Apprentice (`3 / 3`)** and **Practitioner (`5 / 9`)** labs — fast-track format: `Endpoint` -> `Flaw` -> `Payload / Bypass`.
 
+| # | Lab | Level | Status |
+| :-: | :--- | :--- | :--- |
+| 01 | [Username enumeration via different responses](01-username-enumeration-different-responses.md) | ![Apprentice](../../assets/badges/Apprentice.svg) | ✅ Completed |
+| 02 | [2FA simple bypass](02-2fa-simple-bypass.md) | ![Apprentice](../../assets/badges/Apprentice.svg) | ✅ Completed |
+| 03 | [Password reset broken logic](03-password-reset-broken-logic.md) | ![Apprentice](../../assets/badges/Apprentice.svg) | ✅ Completed |
+| 04 | [Username enumeration via subtly different responses](04-username-enumeration-subtly-different-responses.md) | ![Practitioner](../../assets/badges/Practitioner.svg) | ✅ Completed |
+| 05 | [Username enumeration via response timing](05-username-enumeration-response-timing.md) | ![Practitioner](../../assets/badges/Practitioner.svg) | ✅ Completed |
+| 06 | [Broken brute-force protection, IP block](06-broken-brute-force-ip-block.md) | ![Practitioner](../../assets/badges/Practitioner.svg) | ✅ Completed |
+| 07 | [Username enumeration via account lock](07-username-enumeration-account-lock.md) | ![Practitioner](../../assets/badges/Practitioner.svg) | ✅ Completed |
+| 08 | [2FA broken logic](08-2fa-broken-logic.md) | ![Practitioner](../../assets/badges/Practitioner.svg) | ✅ Completed |
+| 09 | Brute-forcing a stay-logged-in cookie | ![Practitioner](../../assets/badges/Practitioner.svg) | ⏸️ Paused |
+| 10 | Offline password cracking | ![Practitioner](../../assets/badges/Practitioner.svg) | ⏸️ Paused |
+| 11 | Password reset poisoning via middleware | ![Practitioner](../../assets/badges/Practitioner.svg) | ⏸️ Paused |
+| 12 | Password brute-force via password change | ![Practitioner](../../assets/badges/Practitioner.svg) | ⏸️ Paused |
+
+> **Paused:** focus on **Business Logic**; Labs `09–12` on hold.
+
 ---
 
-## 🟢 Apprentice (`3 / 3`)
+## Apprentice (`3 / 3`)
 
 ### 01 - Username enumeration via different responses
 * **Endpoint:** `POST /login` -> **Flaw:** Distinct error message between non-existent user (`Invalid username`) and valid user (`Incorrect password`) -> **Payload:** `username=<VALID_USER>&password=<FUZZ_LIST>` (Sniper)
@@ -20,7 +37,7 @@ Concise notes for **Apprentice (`3 / 3`)** and **Practitioner (`5 / 9`)** labs �
 
 ---
 
-## 🟡 Practitioner (`5 / 9`)
+## Practitioner (`5 / 9`)
 
 Full write-ups:
 

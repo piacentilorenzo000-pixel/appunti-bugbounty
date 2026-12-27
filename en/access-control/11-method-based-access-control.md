@@ -1,9 +1,9 @@
 # Lab 11 — Method-based access control can be circumvented
 
-![Status](https://img.shields.io/badge/Status-Solved-2ea44f?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-PortSwigger%20Academy-ff6633?style=flat-square)
-![Category](https://img.shields.io/badge/Category-Access%20Control-1f6feb?style=flat-square)
-![Difficulty](https://img.shields.io/badge/Difficulty-Practitioner-d29922?style=flat-square)
+![Status: Solved](../../assets/badges/Status-Solved.svg)
+![Platform: PortSwigger Academy](../../assets/badges/Platform-PortSwigger_Academy.svg)
+![Category: Access Control](../../assets/badges/Category-access-control.svg)
+![Difficulty: Practitioner](../../assets/badges/Difficulty-Practitioner.svg)
 
 [Italiano](../../access-control/11-controllo-accesso-metodo.md) · **English** · [Module index](README.md) · [Main index](../../README.en.md) · [Cheatsheet](../cheatsheets/)
 
