@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Intruder — Sniper) |
 | **Class** | Username Enumeration via Different Responses (CWE-204) |
 
-## 📌 Summary
+## Summary
 
 On `POST /login`, the app returned distinct errors for nonexistent
 users (`Invalid username`) vs valid users with a wrong password
 (`Incorrect password`). After isolating the username, I brute-forced
 the password list with **Sniper**.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** error wording clearly revealed whether the submitted
   username existed in the database.
@@ -39,14 +39,14 @@ POST /login
 - **Note:** sorting by `Length` or using `Grep - Match` on the error
   string immediately highlights the outlier.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** asymmetric authentication error messages leaking whether
   an account exists.
 - **Fix:** return one generic error message for both cases, plus rate
   limiting and progressive backoff.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In multi-tenant login and password-reset flows, distinct error strings

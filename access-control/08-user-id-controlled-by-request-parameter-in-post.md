@@ -16,13 +16,13 @@
 | **Strumento** | Burp Suite (Proxy, HTTP history, Repeater) |
 | **Classe** | Broken Access Control / IDOR in POST (CWE-284, CWE-639) |
 
-## 📌 Sintesi
+## Sintesi
 
 La richiesta `POST` di aggiornamento password accettava un parametro
 identificativo modificabile lato client. Impostando il valore esatto
 atteso dall'applicazione (`administrator`) in Repeater ho chiuso il lab.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** analisi in `Proxy -> HTTP history -> Repeater`
   della richiesta `POST` di cambio password.
@@ -43,14 +43,14 @@ POST aggiornamento password -> campo impostato su administrator
   `administrator`. Controllare sempre ortografia e formato atteso prima
   di formulare ipotesi complesse.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** il server applicava la modifica password sull'account
   indicato nel parametro `POST` senza vincolarlo alla sessione attiva.
 - **Fix:** derivare l'account target esclusivamente dalla sessione
   autenticata lato server e ignorare identificativi utente dal body.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Negli endpoint mutativi (`POST`/`PATCH` cambio password, email o ruoli)

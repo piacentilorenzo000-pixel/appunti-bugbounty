@@ -16,7 +16,7 @@
 | **Tool** | Burp Suite Community (Intruder — Sniper) |
 | **Class** | Business Logic Flaw / Credit Cycle Abuse (CWE-840) |
 
-## 📌 Summary
+## Summary
 
 The `SIGNUP30` welcome coupon (30% off) can be reused on every order,
 including gift card purchases. Buying discounted gift cards and
@@ -24,7 +24,7 @@ redeeming them at full face value via Burp Intruder grows store credit
 until it covers `Lightweight "l33t" Leather Jacket` (`$935.90` total
 with `SIGNUP30`, `-$401.10`).
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** `SIGNUP30` is not single-use and discounts gift
   cards while redemption still credits their full nominal value.
@@ -46,7 +46,7 @@ csrf=<csrf-token>&gift-card=<gift-card-code>
 # 3. Redeem until reaching $935.90 ($1337.00 - $401.10 SIGNUP30)
 ```
 
-## 🔧 Prevention & VDP Notes
+## Prevention & VDP Notes
 
 - Exclude gift cards from promo discounts, enforce single-use coupon
   redemption per account server-side, and track paid vs. credited

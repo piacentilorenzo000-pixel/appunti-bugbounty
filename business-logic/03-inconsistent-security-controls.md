@@ -16,7 +16,7 @@
 | **Strumento** | Browser (nessuna alterazione HTTP richiesta) |
 | **Classe** | Inconsistent Security Controls / Privilege Escalation (CWE-840, CWE-863) |
 
-## 📌 Sintesi
+## Sintesi
 
 L'accesso al pannello admin era vincolato esclusivamente al suffisso
 (dominio) dell'email aziendale, valore condiviso ed esposto dal sito.
@@ -24,7 +24,7 @@ La registrazione validava la casella email, ma il cambio email dentro
 l'account non applicava lo stesso controllo: sostituendo la parte
 finale dell'email con il dominio admin ho sbloccato subito il pannello.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** il sito esponeva il requisito comune per accedere
   al pannello admin (appartenenza allo stesso dominio email), mentre
@@ -46,7 +46,7 @@ finale dell'email con il dominio admin ho sbloccato subito il pannello.
   *trust boundary*: due endpoint che scrivono lo stesso attributo
   (`email`) con garanzie di verifica diverse.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** controllo di sicurezza incoerente tra registrazione
   (email verificata) e aggiornamento profilo (email non ri-verificata),
@@ -57,7 +57,7 @@ finale dell'email con il dominio admin ho sbloccato subito il pannello.
   identificativo/trust signal, applicare lo stesso flusso di conferma
   e revocare i privilegi finché il nuovo valore non è verificato.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei SaaS con auto-join per dominio aziendale o ruoli legati all'email

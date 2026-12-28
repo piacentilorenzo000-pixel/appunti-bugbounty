@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Intruder — Sniper) |
 | **Class** | Username Enumeration via Subtly Different Responses (CWE-204) |
 
-## 📌 Summary
+## Summary
 
 On `POST /login`, the error differed by a single trailing period
 between nonexistent (`Invalid username or password.`) and valid users
 (`Invalid username or password`). Catching the delta via `Grep -
 Extract/Match` or `Length` led straight to a password **Sniper**.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** the setup was right immediately; checking the first
   5 hint steps exposed the missing trailing period in the grep filter.
@@ -41,14 +41,14 @@ POST /login
 - **Note:** when errors look identical, always check `Length` and exact
   raw punctuation differences.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** single-character discrepancy in the authentication error
   revealing whether an account exists.
 - **Fix:** return a byte-for-byte identical generic error message for
   both cases, plus rate limiting and progressive backoff.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In multi-tenant login and reset flows, even a trailing period, space,

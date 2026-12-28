@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (Proxy / Repeater) |
 | **Class** | IDOR / Broken Access Control (CWE-284, CWE-639) |
 
-## 📌 Summary
+## Summary
 
 The account page selected the user via the `id` request parameter with
 no session-ownership check. Changing it from `wiener` to `carlos`
 exposed the victim's API key and solved the lab.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** logged in as `wiener:peter`, the account request
   passed the plaintext username inside the `id` parameter.
@@ -39,14 +39,14 @@ id=carlos  -> carlos profile and API key exposed
 - **Note:** always verify whether the backend binds the requested
   identifier to the identity stored in the active session.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** direct object reference (`id`) served without validating
   ownership against the authenticated session.
 - **Fix:** resolve the current user from server-side session state, or
   enforce explicit ownership/authorization checks on every `id`.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In multi-tenant SaaS apps, readable params like `user_id`, `email`, or

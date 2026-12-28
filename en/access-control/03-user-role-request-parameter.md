@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (Repeater) |
 | **Class** | Client-Controlled Role Flag (CWE-284, CWE-472) |
 
-## 📌 Summary
+## Summary
 
 After signing in as `wiener:peter`, the app passed a client-editable
 role flag (`Admin=false`). Flipping it to `Admin=true` in Burp
 Repeater unlocked `/admin` and allowed deleting `carlos`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** authenticated requests carried an `Admin=false`
   parameter/flag under full client control.
@@ -40,14 +40,14 @@ Admin=true   -> /admin access granted
 - **Note:** never assume a role flag coming from the browser is
   signed or verified server-side.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** backend trusted privilege state supplied by the client
   instead of reading it from authoritative server-side session data.
 - **Fix:** always resolve roles and permissions from server-side
   session/DB state; ignore or reject client-supplied role flags.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In multi-tenant SaaS apps, unsigned cookies or params like `isAdmin`,

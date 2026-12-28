@@ -16,7 +16,7 @@
 | **Tool** | Burp Suite Community (`Repeater`, `Decoder`) + Python 3 |
 | **Class** | Encryption Oracle / Block Cipher Reuse (Business Logic) |
 
-## 📌 Summary
+## Summary
 
 The application reuses the same key and block cipher for both the
 authentication cookie (`stay-logged-in`) and the notification
@@ -31,7 +31,7 @@ sessions, signed JWTs, or AES-GCM). The useful skill retained is
 recognizing at a glance when two opaque tokens share the same
 encryption format.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 * **Observation:** After `URL-decode` and `Base64-decode`, both
   `notification` and `stay-logged-in` are opaque multiples of 16
@@ -63,7 +63,7 @@ Host: <lab-id>.web-security-academy.net
 Cookie: stay-logged-in=<forged-stay-logged-in>
 ```
 
-## 🔧 Prevention & VDP Notes
+## Prevention & VDP Notes
 
 * **Prevention:** Use authenticated encryption (e.g., AES-GCM) or
   HMAC, isolate keys per feature, and prefer opaque server-side

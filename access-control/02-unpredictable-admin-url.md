@@ -16,13 +16,13 @@
 | **Strumento** | Burp Suite (HTTP history) / DevTools |
 | **Classe** | Unpredictable Admin URL (CWE-284, CWE-200) |
 
-## 📌 Sintesi
+## Sintesi
 
 Il pannello admin usava un URL apparentemente casuale, ma il path
 era inserito nel codice client-side (HTML/JS). Recuperato il
 percorso da HTTP history o DevTools, ho eliminato `carlos`.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** nessuna direttiva utile in vista, ma la risposta
   HTML/JS conteneva il riferimento al path `/admin-...`.
@@ -39,14 +39,14 @@ GET /admin-... -> 200 OK (pannello admin accessibile)
 - **Nota:** qualsiasi risorsa caricata dal browser è ispezionabile
   dall'utente; togliere sempre eventuali filtri su `js` in Burp.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** security through obscurity tramite URL casuale esposto
   al client senza verifica dei privilegi lato server.
 - **Fix:** proteggere le route privilegiate con AuthZ lato server e
   non includere path o flag admin nei bundle distribuiti al client.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei SaaS con SPA moderne, i bundle `.js` pubblici espongono spesso

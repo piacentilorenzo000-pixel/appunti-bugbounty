@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Repeater) |
 | **Class** | Method-Based Access Control Bypass (CWE-284, CWE-650) |
 
-## 📌 Summary
+## Summary
 
 Access control on `/admin-roles` blocked only `POST` (`401 Unauthorized`),
 while the controller accepted the same parameters over `GET` in the
 query string. Converting the method in Repeater promoted `wiener` using
 `carlos`'s session.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** as `administrator:admin`, role upgrades sent
   `POST /admin-roles` with `username=...&action=upgrade`. With
@@ -44,7 +44,7 @@ Cookie: session=<active-carlos-cookie>
   Repeater first (the invalidated admin cookie triggered `Set-Cookie`
   on every response) before questioning the attack idea.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** AuthZ rule bound to `(endpoint, HTTP method)` blocking
   only `POST`, on a *parameter-agnostic* controller executing the same
@@ -52,7 +52,7 @@ Cookie: session=<active-carlos-cookie>
 - **Fix:** enforce authorization at the function/resource level
   regardless of HTTP verb and explicitly disable unused HTTP methods.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > On *parameter-agnostic* controllers and legacy APIs behind edge rules,

@@ -1,6 +1,6 @@
 **Italiano** · [English](../en/report/sample-business-logic-05.md) · [Indice generale](../README.md)
 
-# 📝 Report d'esempio: totale del carrello in overflow
+# Report d'esempio: totale del carrello in overflow
 
 > È un esercizio: il negozio è il laboratorio PortSwigger [Business Logic 05](../business-logic/05-low-level-logic-flaw.md), non un'azienda vera. Segue il mio [template per i report](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/report-template.md).
 

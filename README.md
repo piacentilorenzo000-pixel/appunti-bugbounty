@@ -13,7 +13,7 @@ Studio sicurezza web e mi esercito sui laboratori PortSwigger. Di ogni lab che c
 
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
 
-## ⏱️ Se hai 2 minuti
+## Se hai 2 minuti
 
 Tre write-up da cui partire:
 
@@ -31,14 +31,14 @@ E due risultati dall'altro repo, dove misuro modelli AI in locale e in cloud:
 
 **Progetto collegato:** [ai-optimization-lab](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab), LLM locali e cloud per recon, business logic e triage.
 
-## 🤝 Come lavoro
+## Come lavoro
 
 - **Solo dove posso.** Qui ci sono soltanto laboratori PortSwigger, nessun target reale. Al posto di cookie, token e indirizzi dei lab trovi dei segnaposto.
 - **Scrivo anche cosa non mi è riuscito da solo.** Il [Business Logic 11](business-logic/11-authentication-bypass-via-encryption-oracle.md) l'ho chiuso seguendo un video, e c'è scritto.
 - **Un report completo:** [il carrello in overflow scritto come lo manderei a un'azienda](report/esempio-business-logic-05.md), con impatto, limiti e fix.
 - **Prima di inviare:** una [checklist](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/pre-submit-checklist.md) su scope, account di prova e dati da togliere.
 
-## 📊 Avanzamento
+## Avanzamento
 
 **37 lab** completati. Ogni quadratino è un lab: chiaro Apprentice, pieno Practitioner, giallo Expert, tratteggiato ancora da fare. Clicca un modulo per l'indice completo.
 
@@ -50,11 +50,12 @@ E due risultati dall'altro repo, dove misuro modelli AI in locale e in cloud:
 
 <a href="business-logic/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/business-logic-phone.svg"><img src="assets/progress/business-logic.svg" width="100%" alt="Business Logic: 11 lab su 12, Expert da fare"></picture></a>
 
-## 🗺️ Mappa
+## Mappa
 
 Da quale lab arriva ogni tecnica e in quale cheatsheet la ritrovi. I numeri sulle frecce sono quelli dei lab nel modulo.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 130, "rankSpacing": 34, "nodeSpacing": 14, "padding": 8}, "themeVariables": {"fontSize": "22px"}}}%%
 flowchart LR
   AC["Access Control"]
   API["API Testing"]
@@ -121,7 +122,7 @@ flowchart LR
   class n no
 ```
 
-## 📚 Cheatsheet
+## Cheatsheet
 
 | Scheda | Contenuto |
 | :--- | :--- |

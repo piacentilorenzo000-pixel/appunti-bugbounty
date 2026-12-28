@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite Community (`Repeater`, `Decoder`) + Python 3 |
 | **Classe** | Encryption Oracle / Block Cipher Reuse (Business Logic) |
 
-## 📌 Sintesi
+## Sintesi
 
 L'applicazione riutilizza la stessa chiave e la stessa cifratura a
 blocchi sia per il cookie di autenticazione (`stay-logged-in`) sia
@@ -32,7 +32,7 @@ scelgo di non investirci altro tempo perché nei SaaS moderni è raro
 acquisita l'abilità trasferibile: notare a colpo d'occhio due
 valori opachi cifrati con lo stesso meccanismo/formato.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 * **Osservazione:** `notification` e `stay-logged-in` (dopo
   `URL-decode` e `Base64-decode`) sono entrambi opachi e multipli
@@ -64,7 +64,7 @@ Host: <lab-id>.web-security-academy.net
 Cookie: stay-logged-in=<forged-stay-logged-in>
 ```
 
-## 🔧 Prevenzione e Note VDP
+## Prevenzione e Note VDP
 
 * **Prevenzione:** usare cifratura autenticata (es. AES-GCM) o
   HMAC, separare le chiavi per funzionalità diverse e preferire

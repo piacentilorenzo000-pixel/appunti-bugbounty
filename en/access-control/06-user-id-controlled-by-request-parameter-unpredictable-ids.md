@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | IDOR with Unpredictable IDs (CWE-639, CWE-200) |
 
-## 📌 Summary
+## Summary
 
 Even with unpredictable identifiers (UUIDs or random strings), the app
 leaked the target's ID in public HTTP responses and lacked backend
 authorization checks on the profile endpoint.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** the user ID could not be enumerated sequentially,
   but it appeared in plaintext across other app responses.
@@ -38,14 +38,14 @@ authorization checks on the profile endpoint.
 - **Note:** before trying to guess or brute-force an identifier, map
   every endpoint where the application already discloses it.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** relying on UUID unpredictability without backend AuthZ,
   combined with exposing internal IDs in public responses.
 - **Fix:** enforce session authorization server-side on every profile
   lookup and stop leaking unnecessary internal identifiers.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > UUIDv4 IDs do not stop BOLA when they leak inside mentions, comments,

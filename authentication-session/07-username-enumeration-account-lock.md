@@ -16,13 +16,11 @@
 | **Strumento** | Burp Suite + **Turbo Intruder** (Jython 2.7) |
 | **Classe** | Username Enumeration via Account Lock (CWE-204, CWE-307) |
 
----
-
-## 📌 Sintesi
+## Sintesi
 
 Il blocco account scattava dopo pochi errori solo sugli utenti esistenti. Anche a blocco attivo, la password corretta dava un `200 OK` diverso da errori e blocco. Con **Turbo Intruder** in sequenza (`table.add(req)`) ho trovato prima lo username valido e poi `666666`.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** tutti `Status 200`, ma `Words`, `Length` e `Anomaly` separavano 3 gruppi netti (`TTFB` non affidabile).
 - **Setup:** `concurrentConnections=1`, `requestsPerConnection=100`, `pipeline=False`, `table.add(req)`. Prima 5 tentativi per username, poi `%s` su `password`.
@@ -37,12 +35,12 @@ Il blocco account scattava dopo pochi errori solo sugli utenti esistenti. Anche 
 
 - **Nota:** controllare `Retries: 0`, lista intera e scarti in `Words`/`Length`.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** lockout solo su utenti reali e check password attivo anche durante il blocco.
 - **Fix:** risposte e lockout identici per utenti veri e finti, rate limit per `(account, IP)`, stop alla verifica finché il blocco è attivo, MFA.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei login multi-tenant, risposte asimmetriche a blocco attivo permettono di enumerare email aziendali e trovare password deboli senza redirect `302`. Meglio separare i setup pesanti dalle sessioni di lab.

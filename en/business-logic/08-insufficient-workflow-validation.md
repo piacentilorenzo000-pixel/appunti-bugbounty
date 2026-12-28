@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (Repeater) |
 | **Class** | Logic Flaw / CWE-841 |
 
-## 📌 Summary
+## Summary
 
 The checkout flow does not bind prior budget validation to the cart
 contents at order confirmation, allowing a swapped item to complete on
 the same session.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** checkout and cart share session state without
   re-enforcing store credit on the final transition.
@@ -40,7 +40,7 @@ Host: <lab-id>.web-security-academy.net
 # 3. Replay GET /cart/order-confirmation on the same session
 ```
 
-## 🔧 Prevention & VDP Notes
+## Prevention & VDP Notes
 
 - Atomically re-validate cart contents, pricing, and account balance
   server-side right before committing the order.

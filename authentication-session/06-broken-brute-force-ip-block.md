@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Intruder — Pitchfork) |
 | **Classe** | Broken Brute-Force Protection / Counter Reset (CWE-307) |
 
-## 📌 Sintesi
+## Sintesi
 
 Il blocco anti brute-force basato su IP si azzerava alternando login
 validi e tentativi errati. Individuata la logica (**2 min**), un
 **Pitchfork** in Intruder (**8 min** per i limiti di Community Edition)
 ha trovato la password di `carlos`.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** alternando credenziali valide (`wiener:peter`) ai
   tentativi errati, il blocco non scattava perché il login riuscito
@@ -44,14 +44,14 @@ ha trovato la password di `carlos`.
 - **Nota:** 10 min netti di lab; durata complessiva della sessione
   allungata dal setup parallelo dell'AI locale.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** un login riuscito su un account arbitrario (`wiener`)
   azzera un contatore condiviso anche per tentativi verso altri utenti.
 - **Fix:** tracciare i fallimenti per coppia `(account, IP)`, vietare
   reset cross-account, applicare backoff indipendente e MFA.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Su target reali cercare protezioni anti-abuse condivise per IP o tenant

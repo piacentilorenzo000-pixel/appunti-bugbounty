@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | Client-Side Price Tampering (CWE-602, CWE-472) |
 
-## 📌 Summary
+## Summary
 
 Adding the jacket to the cart sent the `price` parameter directly from
 the client on `POST /cart` without server-side validation. Changing it
 to `price=1` in Burp Repeater (`302 Found` to `/product?productId=1`)
 added the item for one cent (`$0.01`), allowing checkout to succeed.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** intercepting the add-to-cart call for the jacket
   (`productId=1`) revealed a browser-controlled `price` field inside
@@ -50,7 +50,7 @@ productId=1&redir=PRODUCT&quantity=1&price=1
   its catalog. Testing `1` first is a clean baseline check before
   probing `0` or negative numbers.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** the backend trusted a critical client-supplied parameter
   (`price`) from the form body instead of looking it up server-side.
@@ -58,7 +58,7 @@ productId=1&redir=PRODUCT&quantity=1&price=1
   integers) from the client, and resolve authoritative pricing strictly
   on the server at cart and checkout time.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In B2B plan upgrades, add-on purchases, quote forms, or checkout APIs,

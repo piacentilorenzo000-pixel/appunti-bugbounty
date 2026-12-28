@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Repeater) |
 | **Class** | URL-Based Access Control Bypass (CWE-284, CWE-436) |
 
-## 📌 Summary
+## Summary
 
 The front-end blocked `/admin` by checking the request line, while the
 back-end trusted the `X-Original-URL` header. Sending
 `GET /?username=carlos` with `X-Original-URL: /admin/delete` in
 Repeater deleted `carlos`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** direct `/admin` requests were denied by the proxy,
   whereas `GET /` with `X-Original-URL: /admin` returned the admin HTML
@@ -44,7 +44,7 @@ X-Original-URL: /admin/delete          -> carlos deleted
 - **Note:** keep Repeater headers clean (no quotes or leftover HTML)
   and never place `?username=...` inside `X-Original-URL`.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** access control enforced only at the front-end proxy using
   the request line, while the back-end blindly honored untrusted
@@ -53,7 +53,7 @@ X-Original-URL: /admin/delete          -> carlos deleted
   and strip/overwrite internal routing headers (`X-Original-URL`,
   `X-Rewrite-URL`, etc.) at the reverse proxy.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In SaaS stacks behind API gateways or reverse proxies, routing override

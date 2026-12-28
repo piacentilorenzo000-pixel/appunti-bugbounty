@@ -13,7 +13,7 @@ I study web security and practise on the PortSwigger labs. For every lab I finis
 
 > Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
 
-## ⏱️ If you have 2 minutes
+## If you have 2 minutes
 
 Three write-ups to start from:
 
@@ -31,14 +31,14 @@ And two results from my other repo, where I measure local and cloud AI models:
 
 **Related project:** [ai-optimization-lab](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab), local and cloud LLMs for recon, business logic and triage.
 
-## 🤝 How I work
+## How I work
 
 - **Only where I'm allowed to.** This repo has PortSwigger labs only, no real targets. Cookies, tokens and lab addresses are replaced with placeholders.
 - **I also write down what I couldn't do on my own.** I finished [Business Logic 11](en/business-logic/11-authentication-bypass-via-encryption-oracle.md) by following a video, and it says so.
 - **A full report:** [the cart overflow written the way I'd send it to a company](en/report/sample-business-logic-05.md), with impact, limits and fix.
 - **Before submitting:** a [checklist](https://github.com/piacentilorenzo000-pixel/ai-optimization-lab/blob/main/core/pre-submit-checklist.md) (in Italian) on scope, test accounts and data to strip out.
 
-## 📊 Progress
+## Progress
 
 **37 labs** completed. Each square is a lab: light for Apprentice, solid for Practitioner, yellow for Expert, dashed for still to do. Click a module for its full index.
 
@@ -50,11 +50,12 @@ And two results from my other repo, where I measure local and cloud AI models:
 
 <a href="en/business-logic/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/business-logic-phone.en.svg"><img src="assets/progress/business-logic.en.svg" width="100%" alt="Business Logic: 11 of 12 labs, Expert to do"></picture></a>
 
-## 🗺️ Map
+## Map
 
 Which labs each technique comes from, and which cheatsheet covers it. The numbers on the arrows are the lab numbers in each module.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 130, "rankSpacing": 34, "nodeSpacing": 14, "padding": 8}, "themeVariables": {"fontSize": "22px"}}}%%
 flowchart LR
   AC["Access Control"]
   API["API Testing"]
@@ -121,7 +122,7 @@ flowchart LR
   class n no
 ```
 
-## 📚 Cheatsheets
+## Cheatsheets
 
 | Sheet | What's inside |
 | :--- | :--- |

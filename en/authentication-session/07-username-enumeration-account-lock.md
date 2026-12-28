@@ -16,13 +16,11 @@
 | **Tool** | Burp Suite + **Turbo Intruder** (Jython 2.7) |
 | **Class** | Username Enumeration via Account Lock (CWE-204, CWE-307) |
 
----
-
-## 📌 Summary
+## Summary
 
 Account lockout triggered after a few failures only for existing users. Even while locked, the right password returned a distinct `200 OK`. Sequential **Turbo Intruder** runs (`table.add(req)`) isolated the valid user and revealed `666666`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** all `Status 200`, but `Words`, `Length`, and `Anomaly` split into 3 clear groups (`TTFB` unreliable).
 - **Setup:** `concurrentConnections=1`, `requestsPerConnection=100`, `pipeline=False`, `table.add(req)`. First 5 attempts per username, then `%s` on `password`.
@@ -37,12 +35,12 @@ Account lockout triggered after a few failures only for existing users. Even whi
 
 - **Note:** check `Retries: 0`, full wordlist, and `Words`/`Length` deltas.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** lockout only on existing accounts and password checks still active during lockout.
 - **Fix:** identical responses and lockout for real and fake users, rate limit per `(account, IP)`, stop credential checks while locked, MFA.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > On multi-tenant logins, asymmetric lockout responses let attackers enumerate corporate emails and spot weak passwords without `302` redirects. Keep heavy tool setup separate from lab sessions.

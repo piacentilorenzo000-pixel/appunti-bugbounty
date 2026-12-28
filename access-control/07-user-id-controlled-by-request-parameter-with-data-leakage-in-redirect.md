@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Proxy, Repeater) |
 | **Classe** | Broken Access Control / Data Leakage in Redirect (CWE-284, CWE-639) |
 
-## 📌 Sintesi
+## Sintesi
 
 L'applicazione bloccava l'accesso non autorizzato con un redirect HTTP,
 ma includeva comunque i dati sensibili nel corpo della risposta prima
 del reindirizzamento. Manipolando l'ID nel proxy ho letto i dati del
 target.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** cambiando l'ID nell'URL, il browser seguiva il
   redirect ma il body della risposta HTTP grezza in Burp conteneva già
@@ -40,7 +40,7 @@ Risposta HTTP -> redirect, ma body valorizzato con i dati sensibili
 - **Nota:** il browser nasconde il body dei redirect; ispezionare
   sempre la risposta HTTP completa in Burp Proxy o Repeater.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** esecuzione mancata di `exit`/interruzione dopo l'invio
   dell'header di redirect e assenza di controllo autorizzativo sui dati
@@ -48,7 +48,7 @@ Risposta HTTP -> redirect, ma body valorizzato con i dati sensibili
 - **Fix:** terminare immediatamente l'esecuzione dopo il redirect e
   verificare i permessi lato server prima di leggere o inviare dati.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei portali multi-tenant e nelle API legacy, un `302` o un errore UI

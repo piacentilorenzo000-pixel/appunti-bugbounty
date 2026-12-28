@@ -16,13 +16,13 @@
 | **Strumento** | Browser |
 | **Classe** | Unprotected Admin Functionality (CWE-284, CWE-425) |
 
-## 📌 Sintesi
+## Sintesi
 
 Il pannello di amministrazione era accessibile senza autenticazione
 né verifica del ruolo: il percorso compariva in chiaro dentro
 `/robots.txt` e consentiva di eliminare `carlos`.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** `/robots.txt` elencava una direttiva `Disallow`
   verso il percorso del pannello admin.
@@ -38,14 +38,14 @@ GET /administrator-panel-...  -> 200 OK (pannello admin aperto)
 - **Nota:** i file pensati per i crawler non nascondono mai gli
   endpoint; sono leggibili da chiunque.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** assenza di controllo di autorizzazione lato server sul
   pannello admin, affidato al solo oscuramento tramite `/robots.txt`.
 - **Fix:** verificare autenticazione e ruolo admin lato server su
   ogni route sensibile; non elencare path privati in `/robots.txt`.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei SaaS multi-tenant, route interne o di supporto lasciate esposte

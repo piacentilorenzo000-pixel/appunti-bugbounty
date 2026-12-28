@@ -16,7 +16,7 @@
 | **Tool** | Burp Suite (Proxy Intercept) |
 | **Class** | Broken Authentication / State Machine Flaw (CWE-288, CWE-841) |
 
-## 📌 Summary
+## Summary
 
 After 20 minutes I checked the official solution for the first time
 and spent 5 minutes learning Burp Intercept. In 3 minutes I bypassed
@@ -24,7 +24,7 @@ the state machine by intercepting and forwarding the login request and
 dropping the role `GET`; reloading home via URL granted admin access
 to delete `carlos`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** the authentication state machine fails to enforce
   role resolution when, after login, the `GET /role-selector` is dropped.
@@ -42,7 +42,7 @@ Host: <lab-id>.web-security-academy.net
 # 3. Reload home via URL -> admin session -> /admin
 ```
 
-## 🔧 Prevention & VDP Notes
+## Prevention & VDP Notes
 
 - Enforce authentication state, identity, and role checks strictly
   server-side across every transition rather than trusting skipped or

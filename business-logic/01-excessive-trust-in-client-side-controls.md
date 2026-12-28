@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite (Proxy, Repeater) |
 | **Classe** | Client-Side Price Tampering (CWE-602, CWE-472) |
 
-## 📌 Sintesi
+## Sintesi
 
 Aggiungendo la giacca al carrello, il form `POST /cart` trasmetteva
 direttamente il parametro `price` dal client senza validazione lato
@@ -24,7 +24,7 @@ server. Impostando `price=1` in Burp Repeater (`302 Found` su
 `/product?productId=1`), il prodotto è entrato nel carrello a un
 centesimo (`$0,01`) permettendo di chiudere l'ordine.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** intercettando l'aggiunta al carrello della giacca
   (`productId=1`), nel body `application/x-www-form-urlencoded`
@@ -52,7 +52,7 @@ productId=1&redir=PRODUCT&quantity=1&price=1
   listino interno. Usare sempre `1` (positivo minimo) al primo test
   prima di provare `0` o valori negativi.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** il back-end si fida di un valore critico (`price`) inviato
   dal client nei parametri del form invece di leggerlo dal database.
@@ -60,7 +60,7 @@ productId=1&redir=PRODUCT&quantity=1&price=1
   positivi validati) e ricavare il prezzo autorevole esclusivamente
   lato server al momento dell'aggiunta al carrello e del checkout.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei flussi di upgrade piano, acquisto add-on, preventivi o carrelli

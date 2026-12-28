@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | Insecure Direct Object Reference / IDOR (CWE-639, CWE-284) |
 
-## 📌 Summary
+## Summary
 
 The Live Chat served transcript files through predictable sequential
 URLs (`/download-transcript/<id>.txt`) with no ownership check. Swapping
 `2.txt` for `1.txt` exposed `carlos`'s plaintext password and led to
 account takeover.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** during the very first chat session, *View transcript*
   fetched `2.txt`, hinting that `1.txt` already existed in the same
@@ -43,7 +43,7 @@ GET /download-transcript/1.txt HTTP/2  -> 200 OK (carlos password)
 - **Note:** the server returned the file without validating the session
   cookie or ownership of the chat transcript.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** sensitive files exposed via static sequential URLs
   (`/download-transcript/<id>.txt`) with no server-side authorization.
@@ -51,7 +51,7 @@ GET /download-transcript/1.txt HTTP/2  -> 200 OK (carlos password)
   use high-entropy random identifiers (e.g., UUIDv4), and store private
   transcripts outside public static web directories.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > CSV exports, PDF invoices, ticket attachments, and support chat logs in

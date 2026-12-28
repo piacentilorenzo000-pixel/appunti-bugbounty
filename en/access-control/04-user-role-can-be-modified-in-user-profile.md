@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | Privilege Escalation via Profile Update (CWE-284, CWE-915) |
 
-## 📌 Summary
+## Summary
 
 The JSON profile-update request accepted a role field (`roleid`) with
 no server-side filtering. Setting `roleid:2` in Burp Repeater
 escalated privileges, unlocked `/admin`, and allowed deleting `carlos`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** after logging in as `wiener:peter`, the profile JSON
   response exposed the `roleid` field.
@@ -40,14 +40,14 @@ escalated privileges, unlocked `/admin`, and allowed deleting `carlos`.
   (`js,gif,jpg,png,ico,css,woff,woff2,ttf,svg`) and verify JSON syntax
   first (one missing comma stalled the attempt for a long time).
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** mass assignment / missing allowlist on sensitive fields
   accepted inside the profile-update payload.
 - **Fix:** enforce a strict server-side allowlist of user-editable
   fields; reject or ignore `roleid` and privilege attributes.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > B2B `PATCH /profile` and `PUT /users/me` endpoints often bind JSON

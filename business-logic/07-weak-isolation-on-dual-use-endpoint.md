@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite (Repeater) |
 | **Classe** | Broken Access Control / Logic Flaw (CWE-285, CWE-840) |
 
-## 📌 Sintesi
+## Sintesi
 
 L'endpoint `POST /my-account/change-password` gestisce sia gli utenti
 standard sia il reset lato amministratore, ma assume che l'assenza del
@@ -25,7 +25,7 @@ Rimuovendo quel parametro e cambiando `username` da `wiener` ad
 `administrator`, è possibile impostare una nuova password arbitraria,
 accedere al pannello admin ed eliminare `carlos`.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** il backend accetta richieste di cambio password
   contenenti solo la nuova password (senza verificare quella attuale).
@@ -47,7 +47,7 @@ csrf=<csrf-token>&username=administrator&new-password-1=<nuova-password>&new-pas
 # 2. Accesso a /admin -> Delete carlos
 ```
 
-## 🔧 Prevenzione e Note VDP
+## Prevenzione e Note VDP
 
 - Separare gli endpoint di cambio password utente da quelli di reset
   amministrativo e verificare sempre ruolo e identità dalla sessione

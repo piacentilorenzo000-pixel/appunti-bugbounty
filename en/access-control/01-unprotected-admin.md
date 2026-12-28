@@ -16,13 +16,13 @@
 | **Tool** | Browser |
 | **Class** | Unprotected Admin Functionality (CWE-284, CWE-425) |
 
-## 📌 Summary
+## Summary
 
 The admin panel was reachable with no authentication or role check:
 its path appeared in plaintext inside `/robots.txt`, allowing
 direct deletion of `carlos`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** `/robots.txt` listed a `Disallow` rule pointing
   to the admin panel URL.
@@ -38,14 +38,14 @@ GET /administrator-panel-...  -> 200 OK (admin panel exposed)
 - **Note:** crawler directive files never protect endpoints; anyone
   can fetch and read them.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** missing server-side authorization on admin routes,
   relying only on hiding paths via `/robots.txt`.
 - **Fix:** enforce server-side authentication and admin role checks
   on every privileged route; omit internal paths from `/robots.txt`.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In multi-tenant SaaS apps, internal or back-office paths listed in

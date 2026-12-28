@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (HTTP history) / DevTools |
 | **Class** | Unpredictable Admin URL (CWE-284, CWE-200) |
 
-## 📌 Summary
+## Summary
 
 The admin panel used a randomized path, but the full URL was
 embedded in client-side HTML/JS. After extracting it from HTTP
 history or DevTools, I accessed the panel and deleted `carlos`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** reviewing HTML/JS responses revealed a hardcoded
   reference to `/admin-...`.
@@ -39,14 +39,14 @@ GET /admin-... -> 200 OK (admin panel accessible)
 - **Note:** anything shipped to the browser is user-readable; keep
   Burp HTTP history from hiding `js` responses during recon.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** reliance on security through obscurity with a random
   URL leaked to the client and no server-side role verification.
 - **Fix:** enforce server-side AuthZ on every privileged route and
   keep internal routes out of public client-side bundles.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > Modern SPA JavaScript bundles routinely expose admin routes, hidden

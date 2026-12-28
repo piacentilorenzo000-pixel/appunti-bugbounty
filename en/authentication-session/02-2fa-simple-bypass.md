@@ -16,13 +16,13 @@
 | **Tool** | Burp Suite (Proxy / Repeater) / Browser |
 | **Class** | 2FA Simple Bypass (CWE-287, CWE-288) |
 
-## 📌 Summary
+## Summary
 
 The server issued a valid authenticated session right after step 1
 (`POST /login`) without verifying completion of `/login2`. Requesting
 `GET /my-account?id=carlos` directly bypassed 2FA completely.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** after submitting credentials, the redirect to `/login2`
   only guided the UI flow rather than gating protected endpoints.
@@ -38,14 +38,14 @@ GET /my-account?id=carlos  -> access granted without 2FA
 - **Note:** on multi-step login flows, always probe protected routes
   immediately after step 1 before trusting MFA enforcement.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** session was marked fully authenticated before completing
   2FA, and protected endpoints did not verify an MFA-completed state.
 - **Fix:** issue full session privileges (or set `mfa_verified=true`)
   only after 2FA passes, and enforce that check on every protected route.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In SaaS apps with MFA or step-up auth for sensitive actions, a single

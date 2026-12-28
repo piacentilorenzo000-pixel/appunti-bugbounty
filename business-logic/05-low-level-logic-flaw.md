@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite (Repeater, Turbo Intruder) |
 | **Classe** | Integer Overflow / Low-Level Logic Flaw (CWE-190, CWE-840) |
 
-## 📌 Sintesi
+## Sintesi
 
 L'endpoint `POST /cart` limitava la quantità della singola richiesta
 (`quantity=99`; valori superiori restituivano `Quantity invalid`), ma
@@ -26,7 +26,7 @@ da **integer overflow a 32 bit con segno (`int32`)**. Ripetendo `POST
 ripartendo in negativo fino a permettere di calibrare la somma a
 `$33.71` (sotto i `$100.00` di store credit).
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** alzando `quantity` nella singola richiesta è
   comparso l'errore di validazione (`quantity invalid`), segnalando un
@@ -64,7 +64,7 @@ productId=1&quantity=99&redir=CART
   aritmetico a `4.294.970.667` centesimi (`4.294.970.667 - 2^32 = 3371`,
   cioè `$33.71`).
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** il totale monetario è accumulato come intero a 32 bit con
   segno senza controlli di overflow aritmetico e senza un tetto massimo
@@ -75,7 +75,7 @@ productId=1&quantity=99&redir=CART
   un limite massimo aggregato di unità e rifiutare qualsiasi totale
   negativo o inferiore al prezzo minimo atteso al checkout.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Sui billing engine, contatori di quote API, acquisto seat o crediti

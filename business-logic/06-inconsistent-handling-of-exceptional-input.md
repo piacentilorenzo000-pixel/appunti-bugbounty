@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite Community (Repeater, Email client) |
 | **Classe** | Input Truncation / Logic Flaw (CWE-20, CWE-840) |
 
-## 📌 Sintesi
+## Sintesi
 
 La registrazione valida e consegna la mail sull'indirizzo completo,
 ma il backend salva il campo email troncandolo silenziosamente a 255
@@ -25,7 +25,7 @@ caratteri. Con un prefisso da `255 - 17 = 238` caratteri seguito da
 server email mentre il valore salvato termina con `@dontwannacry.com`,
 sbloccando i privilegi admin.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** inviando una email molto lunga prima della `@`, la
   risposta non va in errore ma nel profilo compare troncata a **255
@@ -46,7 +46,7 @@ username=test&email=<238x 'a'>%40dontwannacry.com.<sottodominio>&password=test
 # Risultato salvato (255 char): <238x 'a'>@dontwannacry.com
 ```
 
-## 🔧 Prevenzione e Note VDP
+## Prevenzione e Note VDP
 
 - Non fidarsi dello status `200`/`302` della `POST`: ricontrollare
   sempre il valore **salvato** (`GET` profilo/API) e testare limiti

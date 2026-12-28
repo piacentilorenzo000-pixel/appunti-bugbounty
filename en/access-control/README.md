@@ -1,24 +1,24 @@
 [Italiano](../../access-control/README.md) · **English** · [Main index](../../README.en.md)
 
-# 🔐 Access Control
+# Access Control
 
 Write-ups of PortSwigger Web Security Academy labs: 9 Apprentice and 4 Practitioner, completed.
 
-| # | Lab | Level |
-| :-: | :--- | :--- |
-| 01 | [Unprotected admin functionality](01-unprotected-admin.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 02 | [Unprotected admin functionality with unpredictable URL](02-unpredictable-admin-url.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 03 | [User role controlled by request parameter](03-user-role-request-parameter.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 04 | [User role can be modified in user profile](04-user-role-can-be-modified-in-user-profile.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 05 | [User ID controlled by request parameter](05-user-id-controlled-by-request-parameter.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 06 | [User ID controlled by request parameter, with unpredictable user IDs](06-user-id-controlled-by-request-parameter-unpredictable-ids.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 07 | [User ID controlled by request parameter with data leakage in redirect](07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 08 | [User ID controlled by request parameter with password disclosure](08-user-id-controlled-by-request-parameter-in-post.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 09 | [Insecure direct object references in chat transcripts](09-idor-chat-transcripts.md) | ![Apprentice](../../assets/badges/Apprentice.svg) |
-| 10 | [URL-based access control can be circumvented](10-url-based-access-control-can-be-circumvented.md) | ![Practitioner](../../assets/badges/Practitioner.svg) |
-| 11 | [Method-based access control can be circumvented](11-method-based-access-control.md) | ![Practitioner](../../assets/badges/Practitioner.svg) |
-| 12 | [Multi-step process with no access control on one step](12-multi-step-process-no-access-control-on-one-step.md) | ![Practitioner](../../assets/badges/Practitioner.svg) |
-| 13 | [Referer-based access control](13-referer-based-access-control.md) | ![Practitioner](../../assets/badges/Practitioner.svg) |
+| # | Lab · Level |
+| :-: | :--- |
+| 01 | [Unprotected admin functionality](01-unprotected-admin.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 02 | [Unprotected admin functionality with unpredictable URL](02-unpredictable-admin-url.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 03 | [User role controlled by request parameter](03-user-role-request-parameter.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 04 | [User role can be modified in user profile](04-user-role-can-be-modified-in-user-profile.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 05 | [User ID controlled by request parameter](05-user-id-controlled-by-request-parameter.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 06 | [User ID controlled by request parameter, with unpredictable user IDs](06-user-id-controlled-by-request-parameter-unpredictable-ids.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 07 | [User ID controlled by request parameter with data leakage in redirect](07-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 08 | [User ID controlled by request parameter with password disclosure](08-user-id-controlled-by-request-parameter-in-post.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 09 | [Insecure direct object references in chat transcripts](09-idor-chat-transcripts.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 10 | [URL-based access control can be circumvented](10-url-based-access-control-can-be-circumvented.md)<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> |
+| 11 | [Method-based access control can be circumvented](11-method-based-access-control.md)<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> |
+| 12 | [Multi-step process with no access control on one step](12-multi-step-process-no-access-control-on-one-step.md)<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> |
+| 13 | [Referer-based access control](13-referer-based-access-control.md)<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> |
 
 <details>
 <summary>Final retrospective: Apprentice</summary>

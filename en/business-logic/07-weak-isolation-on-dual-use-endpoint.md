@@ -16,7 +16,7 @@
 | **Tool** | Burp Suite (Repeater) |
 | **Class** | Broken Access Control / Logic Flaw (CWE-285, CWE-840) |
 
-## 📌 Summary
+## Summary
 
 The `POST /my-account/change-password` endpoint serves both regular
 users and privileged resets, assuming that omitting `current-password`
@@ -24,7 +24,7 @@ indicates an admin action. By removing that parameter and switching
 `username` from `wiener` to `administrator`, an attacker can set a
 known password, log into the admin panel, and delete `carlos`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** the backend accepts password-change requests that
   supply only the new password without checking the existing one.
@@ -46,7 +46,7 @@ csrf=<csrf-token>&username=administrator&new-password-1=<new-password>&new-passw
 # 2. Open /admin -> Delete carlos
 ```
 
-## 🔧 Prevention & VDP Notes
+## Prevention & VDP Notes
 
 - Split user password-change and admin reset endpoints, and derive
   identity and privileges strictly from the server-side session rather

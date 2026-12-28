@@ -1,16 +1,16 @@
 **Italiano** · [English](../en/api-testing/README.md) · [Indice generale](../README.md)
 
-# 🔌 API Testing
+# API Testing
 
 Write-up dei laboratori PortSwigger Web Security Academy: 1 Apprentice, 3 Practitioner e 1 Expert, completati.
 
-| # | Lab | Livello |
-| :-: | :--- | :--- |
-| 01 | [Sfruttamento di un endpoint API tramite la documentazione](01-exploiting-api-endpoint-using-documentation.md) | ![Apprentice](../assets/badges/Apprentice.svg) |
-| 02 | [Server-Side Parameter Pollution nella query string](02-exploiting-server-side-parameter-pollution-in-query-string.md) | ![Practitioner](../assets/badges/Practitioner.svg) |
-| 03 | [Individuazione e sfruttamento di un endpoint API inutilizzato](03-finding-and-exploiting-unused-api-endpoint.md) | ![Practitioner](../assets/badges/Practitioner.svg) |
-| 04 | [Sfruttamento di una vulnerabilità di mass assignment](04-exploiting-a-mass-assignment-vulnerability.md) | ![Practitioner](../assets/badges/Practitioner.svg) |
-| 05 | [Sfruttamento della server-side parameter pollution in un URL REST](05-exploiting-server-side-parameter-pollution-in-a-rest-url.md) | ![Expert](../assets/badges/Expert.svg) |
+| # | Lab · Livello |
+| :-: | :--- |
+| 01 | [Sfruttamento di un endpoint API tramite la documentazione](01-exploiting-api-endpoint-using-documentation.md)<br><img src="../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> |
+| 02 | [Server-Side Parameter Pollution nella query string](02-exploiting-server-side-parameter-pollution-in-query-string.md)<br><img src="../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> |
+| 03 | [Individuazione e sfruttamento di un endpoint API inutilizzato](03-finding-and-exploiting-unused-api-endpoint.md)<br><img src="../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> |
+| 04 | [Sfruttamento di una vulnerabilità di mass assignment](04-exploiting-a-mass-assignment-vulnerability.md)<br><img src="../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> |
+| 05 | [Sfruttamento della server-side parameter pollution in un URL REST](05-exploiting-server-side-parameter-pollution-in-a-rest-url.md)<br><img src="../assets/badges/Expert.svg" alt="Expert" align="absmiddle"> |
 
 <details>
 <summary>Bilancio finale: Practitioner</summary>

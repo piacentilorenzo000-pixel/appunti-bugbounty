@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Proxy, Repeater) |
 | **Classe** | Missing Access Control in Multi-Step Process (CWE-284, CWE-862) |
 
-## 📌 Sintesi
+## Sintesi
 
 L'assegnazione ruoli su `POST /admin-roles` attraversava più step con
 conferma finale (`confirmed=true`). Con `wiener` lo step diretto dava
 `401`, ma sfruttando il passaggio privo di controlli osservato nel
 flusso di downgrade ho promosso `wiener` ad `administrator`.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** come `administrator:admin`, il cambio ruolo
   passava da una conferma finale `POST /admin-roles` (`action`,
@@ -44,14 +44,14 @@ POST /admin-roles  (action, confirmed=true, username)
 - **Nota:** quando un flusso è bloccato, mappare sempre anche le azioni
   inverse o secondarie (es. downgrade) per isolare gli step scoperti.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** controllo di autorizzazione applicato allo step iniziale o
   di conferma ma assente su uno degli step intermedi del cambio ruolo.
 - **Fix:** verificare privilegi e coerenza dello stato di sessione su
   ogni singolo step del processo, non solo sul primo o sull'ultimo.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei workflow multi-step B2B (approvazioni, inviti, billing, cambi di

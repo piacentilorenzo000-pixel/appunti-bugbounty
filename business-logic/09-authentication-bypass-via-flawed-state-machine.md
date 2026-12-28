@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite (Proxy Intercept) |
 | **Classe** | Broken Authentication / State Machine Flaw (CWE-288, CWE-841) |
 
-## 📌 Sintesi
+## Sintesi
 
 Dopo 20 minuti di tentativi ho consultato per la prima volta la soluzione
 ufficiale e dedicato 5 minuti a studiare Burp Intercept. In 3 minuti ho
@@ -24,7 +24,7 @@ aggirato il flusso intercettando la richiesta di login, inoltrandola e
 droppando la `GET` del ruolo: ricaricando la home via URL l'accesso è
 risultato come admin, permettendo di eliminare `carlos`.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** il flusso di autenticazione non blocca l'accesso
   privilegiato quando, dopo il login, viene droppata la
@@ -43,7 +43,7 @@ Host: <lab-id>.web-security-academy.net
 # 3. Ricarica la home tramite URL -> sessione con privilegi admin -> /admin
 ```
 
-## 🔧 Prevenzione e Note VDP
+## Prevenzione e Note VDP
 
 - Validare ruolo, identità e completamento di ogni passaggio in modo
   atomico sul server, senza affidarsi a transizioni parziali o

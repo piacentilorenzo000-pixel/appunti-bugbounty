@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Intruder — Pitchfork, Repeater) |
 | **Classe** | Username Enumeration via Response Timing (CWE-208, CWE-204) |
 
-## 📌 Sintesi
+## Sintesi
 
 Il blocco IP leggeva il primo indirizzo di `X-Forwarded-For`. Ruotando
 l'ultimo ottetto dell'IP con **Pitchfork** ho isolato lo username dal
 picco di latenza (ms superiori alla baseline), poi ho ripetuto
 **Pitchfork** sulle password fino al `302` / `Length` diversa.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** l'header `X-Forwarded-For` azzerava il rate limit
   per IP; gli utenti esistenti mostravano tempi di risposta più alti.
@@ -43,7 +43,7 @@ username=§user§&password=§pass§
 - **Nota:** anti-jitter in Repeater (3 invii o password lunga). Oltre
   254 tentativi ruotare il 3° ottetto o usare uno script Python stdlib.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** verifica/hashing della password eseguiti solo per account
   esistenti (side-channel temporale) e rate limit legato all'header
@@ -51,7 +51,7 @@ username=§user§&password=§pass§
 - **Fix:** flussi di autenticazione constant-time (hash fittizio se
   utente assente) e IP estratto solo da proxy trusted.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Su target reali dietro load balancer o proxy, se il backend legge l'IP

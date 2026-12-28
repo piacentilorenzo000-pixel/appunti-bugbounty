@@ -16,14 +16,14 @@
 | **Tool** | Browser (no HTTP tampering needed) |
 | **Class** | Inconsistent Security Controls / Privilege Escalation (CWE-840, CWE-863) |
 
-## 📌 Summary
+## Summary
 
 Admin panel access relied solely on the user's email domain suffix, a
 shared requirement exposed by the site. While signup enforced email
 verification, updating the email inside account settings skipped it:
 swapping the domain suffix granted immediate access to the admin panel.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** the site disclosed the shared domain value gating
   the admin panel, and the account email update flow did not re-verify
@@ -44,7 +44,7 @@ swapping the domain suffix granted immediate access to the admin panel.
   lenses: two endpoints mutating the same attribute (`email`) under
   inconsistent security checks.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** inconsistent verification between signup (verified email)
   and profile update (unverified email), paired with authorization
@@ -54,7 +54,7 @@ swapping the domain suffix granted immediate access to the admin panel.
   RBAC; enforce identical re-verification on every write path affecting
   trust-bearing attributes and hold privileges until confirmed.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In SaaS apps with domain-based auto-join or email-gated roles

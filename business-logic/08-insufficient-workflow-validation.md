@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite (Repeater) |
 | **Classe** | Logic Flaw / CWE-841 |
 
-## 📌 Sintesi
+## Sintesi
 
 Il flusso di acquisto non lega l'autorizzazione di spesa allo stato
 effettivo del carrello al momento della conferma: completando prima un
@@ -24,7 +24,7 @@ ordine entro il budget e poi sostituendo nel carrello l'articolo con
 `Lightweight "l33t" Leather Jacket`, la conferma finale accetta il
 nuovo contenuto sul lato sessione.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** il checkout e il carrello condividono la stessa
   sessione senza ri-verificare il totale contro il credito residuo.
@@ -43,7 +43,7 @@ Host: <lab-id>.web-security-academy.net
 # 3. Reinvia GET /cart/order-confirmation sulla stessa sessione
 ```
 
-## 🔧 Prevenzione e Note VDP
+## Prevenzione e Note VDP
 
 - Ricalcolare e verificare credito, prezzo e integrità del carrello in
   modo atomico sul server immediatamente prima della conferma ordine.

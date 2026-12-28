@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Intruder — Pitchfork) |
 | **Class** | Broken Brute-Force Protection / Counter Reset (CWE-307) |
 
-## 📌 Summary
+## Summary
 
 The IP-based brute-force lockout reset whenever a valid login occurred.
 Once the flaw was clear (**2 min**), a **Pitchfork** attack in Intruder
 (**8 min** due to Community Edition throttling) recovered `carlos`'s
 password.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** alternating valid credentials (`wiener:peter`) with
   failed guesses kept the lockout off because the successful login
@@ -44,14 +44,14 @@ password.
 - **Note:** 10 min net lab time; total session wall-clock time was
   extended by setting up local AI in parallel.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** a valid login on an arbitrary account (`wiener`) cleared a
   shared counter governing attempts against other users (`carlos`).
 - **Fix:** track failures per `(account, IP)`, disallow cross-account
   resets, enforce independent rate limiting/backoff, and require MFA.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > On real targets, probe shared per-IP or per-tenant anti-abuse counters

@@ -16,14 +16,14 @@
 | **Tool** | Burp Suite (Proxy, Repeater) |
 | **Class** | Missing Access Control in Multi-Step Process (CWE-284, CWE-862) |
 
-## 📌 Summary
+## Summary
 
 Role updates on `POST /admin-roles` used a multi-step flow with a final
 confirmation (`confirmed=true`). Direct replay as `wiener` returned
 `401`, yet tampering the unprotected role-change step spotted via the
 downgrade flow promoted `wiener` to `administrator`.
 
-## 🔍 Mechanism & Attack
+## Mechanism & Attack
 
 - **Observation:** as `administrator:admin`, role changes ended with a
   confirmation `POST /admin-roles` (`action`, `confirmed=true`,
@@ -43,14 +43,14 @@ POST /admin-roles  (action, confirmed=true, username)
 - **Note:** when an endpoint is blocked, inspect inverse or secondary
   actions (like downgrade) to expose which steps lack AuthZ checks.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Cause:** authorization enforced on initial/confirmation steps while
   omitted on a specific role-change step in the multi-step workflow.
 - **Fix:** validate caller permissions and session workflow state
   server-side on every individual step, not only the first or last.
 
-## 🏢 B2B SaaS Takeaway
+## B2B SaaS Takeaway
 
 > [!IMPORTANT]
 > In multi-step B2B workflows (approvals, invites, billing, role edits),

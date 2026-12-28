@@ -1,20 +1,16 @@
 [Italiano](../../cheatsheets/authentication-session.md) · **English** · [Main index](../../README.en.md)
 
-# 🔑 Authentication & Session — Field Guide
+# Authentication & Session — Field Guide
 
 Practical notes on the most useful techniques across login flows, session management, 2FA, and password reset (focused on **Apprentice** and **Practitioner**).
 
----
-
 ## 1. Burp Intruder & Key Signals
 
-| Attack Mode | Best Use Case | Signals to Watch |
-| :--- | :--- | :--- |
-| **Sniper** (`1` position `§payload§`) | Username wordlists or 2FA codes (`0000`–`9999`) | **Status**, **Length** (even a 1-byte diff), **Response received (ms)** |
-| **Pitchfork** (`2+` positions `1-to-1`) | Paired lists (e.g., `X-Forwarded-For` rotation + credentials) | Exact row-by-row pairing across lists |
-| **Grep - Match** (*Settings -> Grep - Match*) | Flag responses containing strings like `Invalid username` | Highlights anomalies automatically without manual inspection |
-
----
+| Attack Mode | Best Use Case |
+| :--- | :--- |
+| **Sniper** (`1` position `§payload§`) | Username wordlists or 2FA codes (`0000`–`9999`)<br>**Signals to Watch:** **Status**, **Length** (even a 1-byte diff), **Response received (ms)** |
+| **Pitchfork** (`2+` positions `1-to-1`) | Paired lists (e.g., `X-Forwarded-For` rotation + credentials)<br>**Signals to Watch:** Exact row-by-row pairing across lists |
+| **Grep - Match** (*Settings -> Grep - Match*) | Flag responses containing strings like `Invalid username`<br>**Signals to Watch:** Highlights anomalies automatically without manual inspection |
 
 ## 2. Key Attack Vectors
 

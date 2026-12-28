@@ -1,20 +1,16 @@
 **Italiano** · [English](../en/cheatsheets/authentication-session.md) · [Indice generale](../README.md)
 
-# 🔑 Authentication & Session — Guida Operativa
+# Authentication & Session — Guida Operativa
 
 Raccolta pratica delle tecniche ad alta resa su login, gestione sessioni, 2FA e flussi di password reset (focus su **Apprentice** e **Practitioner**).
 
----
-
 ## 1. Burp Intruder & Segnali da Monitorare
 
-| Modalità | Quando usarla | Segnali chiave nei risultati |
-| :--- | :--- | :--- |
-| **Sniper** (`1` posizione `§payload§`) | Lista di username o codici 2FA (`0000`–`9999`) | **Status**, **Length** (anche 1 byte diverso), **Response received (ms)** |
-| **Pitchfork** (`2+` posizioni `1-a-1`) | Coppie sincronizzate (es. header `X-Forwarded-For` + credenziali) | Allineamento riga 1 lista A con riga 1 lista B |
-| **Grep - Match** (*Settings -> Grep - Match*) | Filtrare risposte con stringhe specifiche (es. `Invalid username`) | Evidenzia subito le eccezioni senza aprire ogni risposta |
-
----
+| Modalità | Quando usarla |
+| :--- | :--- |
+| **Sniper** (`1` posizione `§payload§`) | Lista di username o codici 2FA (`0000`–`9999`)<br>**Segnali chiave nei risultati:** **Status**, **Length** (anche 1 byte diverso), **Response received (ms)** |
+| **Pitchfork** (`2+` posizioni `1-a-1`) | Coppie sincronizzate (es. header `X-Forwarded-For` + credenziali)<br>**Segnali chiave nei risultati:** Allineamento riga 1 lista A con riga 1 lista B |
+| **Grep - Match** (*Settings -> Grep - Match*) | Filtrare risposte con stringhe specifiche (es. `Invalid username`)<br>**Segnali chiave nei risultati:** Evidenzia subito le eccezioni senza aprire ogni risposta |
 
 ## 2. Vettori ad Alta Resa
 

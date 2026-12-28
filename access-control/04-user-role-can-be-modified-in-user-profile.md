@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Proxy, Repeater) |
 | **Classe** | Privilege Escalation via Profile Update (CWE-284, CWE-915) |
 
-## 📌 Sintesi
+## Sintesi
 
 La richiesta JSON di aggiornamento profilo accettava un campo di ruolo
 (`roleid`) non filtrato lato server. Impostandolo a `roleid:2` in
 Burp Repeater ho scalato i privilegi, aperto `/admin` ed eliminato
 `carlos`.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** loggandomi con `wiener:peter`, la risposta JSON
   del profilo mostrava il campo `roleid`.
@@ -41,14 +41,14 @@ Burp Repeater ho scalato i privilegi, aperto `/admin` ed eliminato
   (`js,gif,jpg,png,ico,css,woff,woff2,ttf,svg`) e controllare sempre la
   sintassi JSON (una virgola mancante ha bloccato a lungo il test).
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** mass assignment / mancato filtraggio dei campi sensibili
   nel payload di aggiornamento profilo.
 - **Fix:** allowlist esplicita lato server dei soli campi modificabili
   dall'utente; escludere `roleid` e attributi di privilegio.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei portali B2B gli endpoint `PATCH /profile` o `PUT /users/me` spesso

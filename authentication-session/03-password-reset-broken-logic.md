@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Proxy / Repeater) |
 | **Classe** | Password Reset Broken Logic (CWE-640, CWE-287) |
 
-## 📌 Sintesi
+## Sintesi
 
 Su `POST /forgot-password` il token di reset
 (`temp-forgot-password-token`) non era associato al legittimo
 proprietario lato server. Usando un token valido mio e sovrascrivendo
 `username=carlos` nel body ho cambiato la password della vittima.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** il modulo di conferma reset accettava sia il token
   sia lo `username` in chiaro dentro il body `POST`.
@@ -39,7 +39,7 @@ temp-forgot-password-token=<TOKEN>&username=carlos&new-password-1=peter&new-pass
 - **Nota:** verificare sempre se i token temporanei (reset, inviti,
   conferma email) vincolano davvero l'identità lato server.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** mancata associazione tra `temp-forgot-password-token` e
   account proprietario; il backend applicava il cambio allo `username`
@@ -48,7 +48,7 @@ temp-forgot-password-token=<TOKEN>&username=carlos&new-password-1=peter&new-pass
   server del token (casuale, monouso e a scadenza breve) e ignorare
   identificativi utente inviati dal client.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei flussi di reset password, cambio email o accettazione inviti B2B,

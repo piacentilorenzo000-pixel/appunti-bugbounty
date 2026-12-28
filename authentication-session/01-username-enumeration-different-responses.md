@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Intruder — Sniper) |
 | **Classe** | Username Enumeration via Different Responses (CWE-204) |
 
-## 📌 Sintesi
+## Sintesi
 
 Su `POST /login` l'applicazione restituiva due messaggi diversi tra
 utente inesistente (`Invalid username`) e utente valido con password
 errata (`Incorrect password`). Trovato lo username, ho completato il
 lab testando la wordlist delle password in **Sniper**.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** il testo di errore distingueva nettamente se lo
   username esisteva oppure no nel database.
@@ -39,14 +39,14 @@ POST /login
 - **Nota:** filtrare i risultati su `Length` o con `Grep - Match` sul
   messaggio di errore isola subito il valore anomalo.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** risposta di autenticazione asimmetrica che rivela se lo
   username richiesto è registrato.
 - **Fix:** restituire un messaggio generico identico per entrambi i
   casi (es. credenziali non valide) e applicare rate limit e backoff.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei login e form di reset multi-tenant, errori distinti permettono di

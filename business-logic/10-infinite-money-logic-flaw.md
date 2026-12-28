@@ -16,7 +16,7 @@
 | **Strumento** | Burp Suite Community (Intruder — Sniper) |
 | **Classe** | Business Logic Flaw / Credit Cycle Abuse (CWE-840) |
 
-## 📌 Sintesi
+## Sintesi
 
 Il coupon di benvenuto `SIGNUP30` (30% di sconto) è riutilizzabile su
 ogni ordine e si applica anche all'acquisto delle gift card. Comprando
@@ -24,7 +24,7 @@ gift card scontate e riscattandole al valore nominale pieno tramite
 Burp Intruder, il credito sale fino a coprire `Lightweight "l33t"
 Leather Jacket` (totale `$935.90` con `SIGNUP30`, `-$401.10`).
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** il codice `SIGNUP30` non è monouso e riduce il
   prezzo delle gift card pur mantenendone intatto il valore al riscatto.
@@ -47,7 +47,7 @@ csrf=<csrf-token>&gift-card=<gift-card-code>
 # 3. Riscatta fino a coprire $935.90 ($1337.00 - $401.10 SIGNUP30)
 ```
 
-## 🔧 Prevenzione e Note VDP
+## Prevenzione e Note VDP
 
 - Escludere le gift card dagli sconti promozionali, legare i coupon di
   registrazione a un solo utilizzo per account e verificare la

@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Repeater) + **Turbo Intruder** (Jython 2.7) |
 | **Classe** | Broken 2FA Logic / Auth Bypass (CWE-287, CWE-307) |
 
-## 📌 Sintesi
+## Sintesi
 
 Il backend si fidava del cookie client-side `verify` per decidere
 quale utente verificare nello step 2FA. Sostituendo `verify=wiener`
 con `verify=carlos` ho generato il codice per la vittima e l'ho
 trovato con **Turbo Intruder** (nessun limite ai tentativi).
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** dopo lo Step 1 con `wiener:peter`, lo Step 2
   leggeva `Cookie: verify=wiener` senza controllare la sessione.
@@ -41,7 +41,7 @@ trovato con **Turbo Intruder** (nessun limite ai tentativi).
 - **Nota:** combinare trust su identificativo client e assenza di rate
   limit trasforma una 2FA a 4 cifre in account takeover diretto.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** fiducia nel cookie `verify` controllabile dal client allo
   Step 2 e nessuna protezione anti brute-force sul codice a 4 cifre.
@@ -49,7 +49,7 @@ trovato con **Turbo Intruder** (nessun limite ai tentativi).
   Step 1, invalidare/limitare il codice dopo pochi errori e rafforzare
   l'entropia del token.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei flussi multi-step (2FA, reset password, verifica email/telefono),

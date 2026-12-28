@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Proxy, Repeater) |
 | **Classe** | Referer-Based Access Control (CWE-284, CWE-293) |
 
-## 📌 Sintesi
+## Sintesi
 
 Il controllo d'accesso si affidava all'header HTTP `Referer` anziché
 verificare i permessi lato server. Intercettando il `downgrade` in
 `GET` dal flusso admin e sostituendo `downgrade` con `upgrade` in
 Repeater con la sessione di `wiener`, ho promosso l'account ad admin.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** applicando la simmetria del Lab 12, il downgrade
   eseguito dal flusso amministrativo passava da una chiamata `GET`.
@@ -40,14 +40,14 @@ downgrade  ->  upgrade  (account promosso ad administrator)
 - **Nota:** osservare le azioni inverse mette subito in luce metodi
   insoliti (`GET`) e controlli basati solo sulla provenienza del flusso.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** autorizzazione legata all'header `Referer` o al percorso
   di navigazione atteso, entrambi falsificabili lato client.
 - **Fix:** ignorare `Referer` per decisioni di sicurezza e verificare
   sempre autenticazione e ruolo autorevole lato server sull'azione.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei pannelli interni e negli endpoint amministrativi legacy, controlli

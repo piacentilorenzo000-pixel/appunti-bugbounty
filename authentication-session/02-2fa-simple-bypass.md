@@ -16,14 +16,14 @@
 | **Strumento** | Burp Suite (Proxy / Repeater) / Browser |
 | **Classe** | 2FA Simple Bypass (CWE-287, CWE-288) |
 
-## 📌 Sintesi
+## Sintesi
 
 Il server emetteva una sessione già valida subito dopo il primo step
 (`POST /login`), senza verificare che l'utente avesse completato il
 secondo fattore su `/login2`. Richiedendo direttamente
 `GET /my-account?id=carlos` la 2FA veniva saltata del tutto.
 
-## 🔍 Meccanismo e Attacco
+## Meccanismo e Attacco
 
 - **Osservazione:** superato il primo login, il reindirizzamento verso
   `/login2` era solo un passaggio del flusso, non un blocco enforced
@@ -40,7 +40,7 @@ GET /my-account?id=carlos  -> accesso senza completare 2FA
 - **Nota:** sui flussi multi-step verificare sempre ogni pagina protetta
   dopo il solo step 1, prima di assumere che la 2FA regga.
 
-## 🔧 Root Cause & Fix
+## Root Cause & Fix
 
 - **Causa:** la sessione veniva promossa a completamente autenticata
   prima della verifica 2FA, e gli endpoint interni non controllavano
@@ -49,7 +49,7 @@ GET /my-account?id=carlos  -> accesso senza completare 2FA
   solo dopo la validazione del secondo fattore e verificarlo su ogni
   route protetta.
 
-## 🏢 Riflesso su SaaS B2B
+## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
 > Nei SaaS con MFA/SSO opzionale o step-up su azioni critiche, basta che
