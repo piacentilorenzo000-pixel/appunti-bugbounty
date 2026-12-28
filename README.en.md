@@ -9,6 +9,8 @@
 
 I study web security and practise on the PortSwigger labs. For every lab I finish I write down what I noticed, the request I changed, the cause and how to fix it.
 
+<p><img src="assets/avatar.png" width="96" alt="Avatar: Daredevil"></p>
+
 _Conceived, written and prompted by me. Mapped with Claude Code._
 
 ![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: Web & API](assets/badges/Focus-Web_API.svg)
