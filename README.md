@@ -9,6 +9,8 @@
 
 Studio sicurezza web e mi esercito sui laboratori PortSwigger. Di ogni lab che chiudo scrivo cosa ho notato, la richiesta che ho cambiato, la causa e come si corregge.
 
+_Ideato, scritto e promptato da me. Mappato con Claude Code._
+
 ![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: Web & API](assets/badges/Focus-Web_API.svg)
 
 > Raccolta personale di metodologie di test, appunti tecnici e write-up ragionati dei laboratori **PortSwigger Web Security Academy**.
@@ -52,75 +54,9 @@ E due risultati dall'altro repo, dove misuro modelli AI in locale e in cloud:
 
 ## Mappa
 
-Da quale lab arriva ogni tecnica e in quale cheatsheet la ritrovi. I numeri sulle frecce sono quelli dei lab nel modulo.
+Da quale lab arriva ogni tecnica e in quale cheatsheet la ritrovi. Accanto a ogni modulo ci sono i numeri dei suoi lab.
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 130, "rankSpacing": 34, "nodeSpacing": 14, "padding": 8}, "themeVariables": {"fontSize": "22px"}}}%%
-flowchart LR
-  AC["Access Control"]
-  API["API Testing"]
-  AU["Authentication"]
-  BL["Business Logic"]
-  t4(["IDOR: cambiare l'ID"])
-  t1(["Pannelli e rotte esposti"])
-  t3(["Mass assignment"])
-  t2(["Verbo HTTP o header fidato"])
-  t8(["Parametri in un'API interna"])
-  t5(["Ruolo o identità dal client"])
-  t6(["Step saltati in un flusso"])
-  t7(["Enumerazione e brute-force"])
-  t9(["Prezzi, quantità e coupon"])
-  t10(["Stesso dato, controlli diversi"])
-  g["Glossario tecnico"]
-  h["Metodi HTTP"]
-  s["Parameter Pollution"]
-  a["Authentication & Session"]
-  n["ancora senza cheatsheet"]
-  AC -->|"05–09"| t4
-  AC -->|"01 · 02"| t1
-  AC -->|"04"| t3
-  API -->|"04"| t3
-  AC -->|"10 · 11 · 13"| t2
-  API -->|"01 · 03"| t2
-  API -->|"02 · 05"| t8
-  AC -->|"03"| t5
-  AU -->|"03 · 08"| t5
-  BL -->|"07"| t5
-  AC -->|"12"| t6
-  AU -->|"02"| t6
-  BL -->|"08 · 09"| t6
-  AU -->|"01 · 04–07"| t7
-  BL -->|"01 · 02 · 04 · 05 · 10"| t9
-  BL -->|"03 · 06 · 11"| t10
-  t4 --> g
-  t1 --> g
-  t3 --> g
-  t2 --> h
-  t2 --> g
-  t8 --> s
-  t8 --> g
-  t5 --> g
-  t5 --> a
-  t6 --> a
-  t7 --> a
-  t9 -.-> n
-  t10 -.-> n
-  linkStyle default stroke:#8790b5
-  linkStyle 0,1,2,4,7,10 stroke:#2a3fd6,stroke-width:2px
-  linkStyle 3,5,6 stroke:#7429b5,stroke-width:2px
-  linkStyle 8,11,13 stroke:#b8400e,stroke-width:2px
-  linkStyle 9,12,14,15 stroke:#a51d5d,stroke-width:2px
-  style AC fill:#2a3fd6,stroke:#2a3fd6,color:#ffffff
-  style API fill:#7429b5,stroke:#7429b5,color:#ffffff
-  style AU fill:#b8400e,stroke:#b8400e,color:#ffffff
-  style BL fill:#a51d5d,stroke:#a51d5d,color:#ffffff
-  classDef tec fill:#e8ebff,stroke:#8790b5,color:#14161c
-  class t4,t1,t3,t2,t8,t5,t6,t7,t9,t10 tec
-  classDef sh fill:#e6f24a,stroke:#a9b51c,color:#14161c
-  class g,h,s,a sh
-  classDef no fill:transparent,stroke:#8790b5,stroke-dasharray:5 4
-  class n no
-```
+<p align="center"><img src="assets/maps/study-map.svg" width="400" alt="Mappa: ogni tecnica con i lab di provenienza e la cheatsheet"></p>
 
 ## Cheatsheet
 
