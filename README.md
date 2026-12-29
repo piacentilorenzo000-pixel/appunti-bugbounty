@@ -54,6 +54,8 @@ E due risultati dall'altro repo, dove misuro modelli AI in locale e in cloud:
 
 <a href="business-logic/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/business-logic-phone.svg"><img src="assets/progress/business-logic.svg" width="100%" alt="Business Logic: 11 lab su 12, Expert da fare"></picture></a>
 
+<a href="race-conditions/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/race-conditions-phone.svg"><img src="assets/progress/race-conditions.svg" width="100%" alt="Race Conditions: 0 lab su 6, in corso"></picture></a>
+
 ## Mappa
 
 Da quale lab arriva ogni tecnica e in quale cheatsheet la ritrovi. Accanto a ogni modulo ci sono i numeri dei suoi lab.

@@ -54,6 +54,8 @@ And two results from my other repo, where I measure local and cloud AI models:
 
 <a href="en/business-logic/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/business-logic-phone.en.svg"><img src="assets/progress/business-logic.en.svg" width="100%" alt="Business Logic: 11 of 12 labs, Expert to do"></picture></a>
 
+<a href="en/race-conditions/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/race-conditions-phone.en.svg"><img src="assets/progress/race-conditions.en.svg" width="100%" alt="Race Conditions: 0 of 6 labs, in progress"></picture></a>
+
 ## Map
 
 Which labs each technique comes from, and which cheatsheet covers it. Next to each module are its lab numbers.
