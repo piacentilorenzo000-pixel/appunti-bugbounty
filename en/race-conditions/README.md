@@ -3,7 +3,7 @@
 # Race Conditions
 
 ![Status: In progress](../../assets/badges/Status-In_progress.svg)
-![Progress: 1 6](../../assets/badges/Progress-1_6.svg)
+![Progress: 2 6](../../assets/badges/Progress-2_6.svg)
 ![Platform: PortSwigger](../../assets/badges/Platform-PortSwigger.svg)
 ![Docs: EN](../../assets/badges/Docs-EN.svg)
 
@@ -17,7 +17,7 @@
 | # | Lab · Level · Status |
 | :-: | :--- |
 | 01 | [Limit overrun race conditions](01-limit-overrun-race-conditions.md)<br><img src="../../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> Completed |
-| 02 | Bypassing rate limits via race conditions<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> To do |
+| 02 | [Bypassing rate limits via race conditions](02-bypassing-rate-limits-via-race-conditions.md)<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> Completed |
 | 03 | Multi-endpoint race conditions<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> To do |
 | 04 | Single-endpoint race conditions<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> To do |
 | 05 | Exploiting time-sensitive vulnerabilities<br><img src="../../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> To do |
