@@ -18,21 +18,19 @@
 
 ## Summary
 
-The cart blocked immediate reuse of the same coupon, but tracked only
-the *last* applied code instead of the full history of codes used on
-the order. Alternating `NEWCUST5` (`-$5.00`) and `SIGNUP30` (`-$401.10`,
-30% of `$1337.00`) five times each dropped the jacket total to `$0.00`
-for checkout.
+The cart didn't accept the same coupon twice in a row, but it only
+remembered the last one. I alternated `NEWCUST5` (`-$5.00`) and `SIGNUP30`
+(`-$401.10`, 30% of `$1337.00`) five times each, the total got to `$0.00`
+and I finished the order.
 
 ## Mechanism & Attack
 
-- **Observation:** `NEWCUST5` appeared in the store banner and
-  `SIGNUP30` gave `-$401.10`. Testing right away whether the reuse
-  counter reset when switching codes showed the backend only checked
-  the most recent coupon.
-- **Setup:** added *Lightweight "l33t" Leather Jacket* (`$1337.00`) to
-  the cart, alternated `NEWCUST5` and `SIGNUP30` via the browser
-  `Coupon` form until `Total: $0.00`, then submitted `Place order`.
+- **Observation:** `NEWCUST5` was in the banner and the site also gave out `SIGNUP30`
+  (`-$401.10`). I tried switching codes straight away to see if the check
+  reset, and it did: it only looked at the last one entered.
+- **Setup:** I put the *Lightweight "l33t" Leather Jacket* (`$1337.00`) in the cart,
+  alternated `NEWCUST5` and `SIGNUP30` in the browser's `Coupon` field until
+  `Total: $0.00`, then `Place order`.
 
 ~~~text
 # Cart: 1x Lightweight "l33t" Leather Jacket ($1337.00)
@@ -52,23 +50,20 @@ for checkout.
 # Store credit untouched: $100.00 -> Place order
 ~~~
 
-- **Note:** **50 s** without even opening Burp Suite — textbook *FSM /
-  state memory* flaw where only the last transition is remembered
-  instead of the set of redeemed coupons.
+- **Note:** **50 s** without even opening Burp Suite. The check only remembers the
+  last step, not all the coupons already used (*FSM / state memory*).
 
 ## Root Cause & Fix
 
-- **Cause:** the backend rejected only *consecutive* duplicates
-  (comparing against the last applied code) and recalculated percentage
-  discounts off the full list price without tracking unique redemptions.
-- **Fix:** store the set of redeemed coupon codes per cart/order/user
-  with uniqueness constraints, enforce explicit stacking and usage
-  rules, and recompute the final price idempotently at checkout.
+- **Cause:** the server only compared the code with the last one entered, and the 30%
+  was always worked out on the full price.
+- **Fix:** save every code already used on the cart, order and user (with a `UNIQUE`
+  constraint), decide which ones can be combined and work out the total
+  again before charging.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In promo code, credit voucher, trial extension, or referral stacking
-> flows, never stop at testing `A -> A`: always probe `A -> B -> A` and
-> check whether percentage discounts keep deducting from the original
-> list price.
+> With promo codes, vouchers, trial extensions or referrals I don't only try
+> `A -> A`, but also `A -> B -> A`. Then I check if the percentage is still
+> worked out on the full price.

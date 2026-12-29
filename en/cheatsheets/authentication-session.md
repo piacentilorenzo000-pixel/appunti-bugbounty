@@ -2,7 +2,7 @@
 
 # Authentication & Session — Field Guide
 
-Practical notes on the most useful techniques across login flows, session management, 2FA, and password reset (focused on **Apprentice** and **Practitioner**).
+The techniques I use most on login, session management, 2FA and password reset (focused on **Apprentice** and **Practitioner**).
 
 ## 1. Burp Intruder & Key Signals
 

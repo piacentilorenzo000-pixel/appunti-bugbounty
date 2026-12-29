@@ -18,39 +18,35 @@
 
 ## Sintesi
 
-Su `POST /forgot-password` il token di reset
-(`temp-forgot-password-token`) non era associato al legittimo
-proprietario lato server. Usando un token valido mio e sovrascrivendo
-`username=carlos` nel body ho cambiato la password della vittima.
+In `POST /forgot-password` il token (`temp-forgot-password-token`) non era
+legato all'utente che l'aveva chiesto. Ho usato un token mio, ho scritto
+`username=carlos` e gli ho cambiato la password.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** il modulo di conferma reset accettava sia il token
-  sia lo `username` in chiaro dentro il body `POST`.
-- **Setup:** richiesto un token legittimo sul proprio account, poi
-  inviata la `POST /forgot-password` in Repeater sostituendo solo il
-  campo `username` con `carlos`.
+- **Osservazione:** la richiesta finale del reset mandava nel body sia il token sia lo
+  `username`.
+- **Setup:** ho chiesto un reset per il mio account, ho mandato `POST /forgot-password`
+  in Repeater e ho cambiato solo `username` in `carlos`.
 
 ~~~text
 POST /forgot-password
 temp-forgot-password-token=<TOKEN>&username=carlos&new-password-1=peter&new-password-2=peter
 ~~~
 
-- **Nota:** verificare sempre se i token temporanei (reset, inviti,
-  conferma email) vincolano davvero l'identità lato server.
+- **Nota:** con i token temporanei (reset, inviti, conferma email) va sempre
+  controllato se sono davvero legati a un utente.
 
 ## Root Cause & Fix
 
-- **Causa:** mancata associazione tra `temp-forgot-password-token` e
-  account proprietario; il backend applicava il cambio allo `username`
-  fornito dal client.
-- **Fix:** derivare l'utente da aggiornare esclusivamente dal record
-  server del token (casuale, monouso e a scadenza breve) e ignorare
-  identificativi utente inviati dal client.
+- **Causa:** il server non guardava di chi fosse `temp-forgot-password-token` e
+  cambiava la password dello `username` scritto nella richiesta.
+- **Fix:** ricavare l'utente dal token salvato sul server (casuale, monouso e con
+  scadenza breve) e ignorare lo username che arriva dal client.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei flussi di reset password, cambio email o accettazione inviti B2B,
-> accettare `user_id`/`email`/`org_id` insieme al token apre account
-> takeover diretto e cross-tenant.
+> Se un reset, un cambio email o un invito manda `user_id`, `email` o
+> `org_id` insieme al token, provo a cambiarli: può essere un account
+> takeover, anche tra tenant diversi.

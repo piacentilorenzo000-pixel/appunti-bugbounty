@@ -18,16 +18,16 @@
 
 ## Summary
 
-The JSON profile-update request accepted a role field (`roleid`) with
-no server-side filtering. Setting `roleid:2` in Burp Repeater
-escalated privileges, unlocked `/admin`, and allowed deleting `carlos`.
+The JSON request that updates the profile also accepted the role field,
+`roleid`. With `roleid:2` I became admin, opened `/admin` and deleted
+`carlos`.
 
 ## Mechanism & Attack
 
-- **Observation:** after logging in as `wiener:peter`, the profile JSON
-  response exposed the `roleid` field.
-- **Setup:** sent the update request to Repeater, added/changed
-  `roleid:2` in the JSON body, reloaded the browser, and opened `/admin`.
+- **Observation:** after logging in with `wiener:peter`, the profile JSON response also
+  showed `roleid`.
+- **Setup:** I sent the update request to Repeater, added `roleid:2` to the JSON, then
+  reloaded the page and opened `/admin`.
 
 ~~~text
 # Login wiener:peter -> profile update in Burp Repeater
@@ -36,20 +36,24 @@ escalated privileges, unlocked `/admin`, and allowed deleting `carlos`.
 # Browser reload -> /admin unlocked -> delete carlos
 ~~~
 
-- **Note:** remove `js` from HTTP history filter
-  (`js,gif,jpg,png,ico,css,woff,woff2,ttf,svg`) and verify JSON syntax
-  first (one missing comma stalled the attempt for a long time).
+- **Note:** I had the `js,gif,jpg,png,ico,css,woff,woff2,ttf,svg` filter on in HTTP
+  history, and it was hiding the JavaScript files that would have helped me
+  understand what was going on. Removing `js` (and leaving images and other
+  static files) let me see the picture better. I lost a lot of time (after
+  having the right idea almost straight away) because I hadn't put the comma
+  between the key-value pairs in the JSON. Always check the exact payload
+  syntax before thinking the idea is wrong.
 
 ## Root Cause & Fix
 
-- **Cause:** mass assignment / missing allowlist on sensitive fields
-  accepted inside the profile-update payload.
-- **Fix:** enforce a strict server-side allowlist of user-editable
-  fields; reject or ignore `roleid` and privilege attributes.
+- **Cause:** mass assignment: the server saved every field in the JSON without removing
+  the ones a user shouldn't touch.
+- **Fix:** keep a list on the server of the fields a user can edit, and leave out
+  `roleid` and anything else that gives permissions.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> B2B `PATCH /profile` and `PUT /users/me` endpoints often bind JSON
-> directly to ORM models: replaying fields seen in responses (`roleid`,
-> `isAdmin`, `orgRole`) frequently uncovers privilege escalation.
+> Endpoints like `PATCH /profile` or `PUT /users/me` sometimes save the JSON
+> as it is. If I see `roleid`, `isAdmin` or `orgRole` in a response, I try
+> sending them back in the request.

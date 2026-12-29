@@ -18,16 +18,17 @@
 
 ## Sintesi
 
-La pagina account identificava l'utente tramite il parametro `id` nella
-richiesta senza controllare il proprietario della sessione. Cambiandolo
-da `wiener` a `carlos` ho letto la sua API key e chiuso il lab.
+La pagina account sceglieva l'utente dal parametro `id`, senza controllare
+di chi fosse la sessione. Ho cambiato `wiener` in `carlos`, ho letto la sua
+API key e ho chiuso il lab.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** loggandomi con `wiener:peter`, l'endpoint account
-  usava lo username in chiaro come valore del parametro `id`.
-- **Setup:** sostituzione di `id=wiener` con `id=carlos` nella richiesta
-  verso l'account ed estrazione dell'API key dalla risposta.
+- **Osservazione:** L'ho capito quando continuavo a vedere che nell'`id` bastava il nome:
+  provando a cambiare il riferimento verso `carlos` ho visto subito che il
+  backend rispondeva senza bloccare l'accesso incrociato.
+- **Setup:** login con `wiener:peter`, cambiato `id=wiener` in `id=carlos` nella
+  richiesta dell'account e presa l'API key dalla risposta.
 
 ~~~text
 # Baseline autenticata come wiener:peter
@@ -36,19 +37,19 @@ id=wiener  -> dati profilo e API key di wiener
 id=carlos  -> dati profilo e API key di carlos esposti
 ~~~
 
-- **Nota:** controllare sempre se il backend incrocia il parametro
-  ricevuto con l'identità associata al token di sessione.
+- **Nota:** Il server deve verificare che l'utente autenticato nella sessione abbia
+  effettivamente diritto ad accedere alla risorsa richiesta.
 
 ## Root Cause & Fix
 
-- **Causa:** riferimento diretto all'oggetto utente (`id`) privo di
-  verifica di proprietà rispetto alla sessione autenticata.
-- **Fix:** derivare l'utente corrente dalla sessione lato server oppure
-  verificare l'autorizzazione esplicita su ogni `id` richiesto.
+- **Causa:** il server usava `id` per scegliere l'account e non controllava che fosse
+  quello di chi aveva fatto il login.
+- **Fix:** prendere l'utente dalla sessione, oppure controllare i permessi ogni volta
+  che arriva un `id`.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei SaaS multi-tenant, parametri leggibili come `user_id`, `email` o
-> `accountId` su endpoint di profilo/fatturazione vanno sempre testati tra
-> due account distinti per rilevare accessi incrociati (BOLA/IDOR).
+> Quando vedo parametri leggibili come `user_id`, `email` o `accountId` su
+> profilo o fatturazione, li provo con due account miei: se uno vede i dati
+> dell'altro è BOLA/IDOR.

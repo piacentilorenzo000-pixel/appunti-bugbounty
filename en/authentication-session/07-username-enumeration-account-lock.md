@@ -43,4 +43,6 @@ Account lockout triggered after a few failures only for existing users. Even whi
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> On multi-tenant logins, asymmetric lockout responses let attackers enumerate corporate emails and spot weak passwords without `302` redirects. Keep heavy tool setup separate from lab sessions.
+> In logins with several tenants, if responses still change while the block
+> is on, you can find company emails and weak passwords without ever seeing
+> a `302`. It's better to keep heavy setups away from lab sessions.

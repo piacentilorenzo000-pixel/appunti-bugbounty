@@ -3,7 +3,7 @@
 # Cheatsheet: Metodi (Verbi) HTTP e Funzioni
 
 > [!NOTE]
-> **Promemoria operativo:** riferimento rapido su comportamento, proprietà e vettori d'attacco dei principali verbi HTTP durante l'analisi di applicazioni web e API REST in Burp Suite.
+> **Promemoria:** cosa fanno i verbi HTTP principali, che proprietà hanno e come provarli in Burp Suite su applicazioni web e API REST.
 
 ## Tabella di Riferimento Rapido
 

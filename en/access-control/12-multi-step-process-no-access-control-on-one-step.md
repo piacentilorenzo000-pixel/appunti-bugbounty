@@ -18,19 +18,22 @@
 
 ## Summary
 
-Role updates on `POST /admin-roles` used a multi-step flow with a final
-confirmation (`confirmed=true`). Direct replay as `wiener` returned
-`401`, yet tampering the unprotected role-change step spotted via the
-downgrade flow promoted `wiener` to `administrator`.
+Changing a role took several steps, with a final confirmation
+(`confirmed=true`). Sending the confirmation directly as `wiener` gave
+`401`, but one of the steps didn't check permissions: I found it by doing
+the downgrade, and promoted `wiener` to `administrator`.
 
 ## Mechanism & Attack
 
-- **Observation:** as `administrator:admin`, role changes ended with a
-  confirmation `POST /admin-roles` (`action`, `confirmed=true`,
-  `username`). Replaying it as `wiener` returned `401 Unauthorized`.
-- **Setup:** performed a **downgrade** on my own account to map all
-  flow requests, then replayed the role-change step in Repeater using
-  `wiener`'s session to trigger an upgrade.
+- **Observation:** I logged in with the test admin account (`administrator:admin`) and
+  watched how roles are assigned in the admin panel. At first I tried
+  sending the final confirmation directly (`POST /admin-roles` with
+  `action`, `confirmed=true` and `username`) with `wiener`'s session, but
+  the server answered `401 Unauthorized` because that step was protected.
+- **Setup:** looking better at the options I had after changing the privileges, I
+  noticed I could **downgrade** my own account: so I did it, intercepted it
+  and sent the request to **Burp Repeater**. From there I changed the
+  parameters with `wiener`'s session and did the upgrade.
 
 ~~~text
 # Multi-step endpoint observed as admin
@@ -40,19 +43,21 @@ POST /admin-roles  (action, confirmed=true, username)
 # Replay on unprotected step (from downgrade flow) -> upgrade succeeded
 ~~~
 
-- **Note:** when an endpoint is blocked, inspect inverse or secondary
-  actions (like downgrade) to expose which steps lack AuthZ checks.
+- **Note:** even though I found the flaw and understood how to use it, I want to look
+  in more detail at how the back-end handled the intermediate session states
+  between the steps.
 
 ## Root Cause & Fix
 
-- **Cause:** authorization enforced on initial/confirmation steps while
-  omitted on a specific role-change step in the multi-step workflow.
-- **Fix:** validate caller permissions and session workflow state
-  server-side on every individual step, not only the first or last.
+- **Cause:** permissions were checked on some steps, but one of the role change steps
+  was left uncovered.
+- **Fix:** check permissions and session state at every step, not only the first or
+  the last one.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In multi-step B2B workflows (approvals, invites, billing, role edits),
-> final `confirm=true` steps often assume earlier gates ran and skip
-> AuthZ. Follow-up: review exact server-side intermediate state handling.
+> In flows with several steps (approvals, invites, billing, role changes) I
+> try each request on its own, including the final one with `confirm=true`.
+> Sometimes the server assumes the earlier steps were already done. If one
+> way is blocked I look at the opposite action, like the downgrade.

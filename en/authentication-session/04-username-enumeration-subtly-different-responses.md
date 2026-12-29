@@ -18,17 +18,19 @@
 
 ## Summary
 
-On `POST /login`, the error differed by a single trailing period
-between nonexistent (`Invalid username or password.`) and valid users
-(`Invalid username or password`). Catching the delta via `Grep -
-Extract/Match` or `Length` led straight to a password **Sniper**.
+On `POST /login` the two errors were almost the same: `Invalid username or
+password.` if the user didn't exist, `Invalid username or password` with no
+full stop if it did. You can see the difference with `Grep - Extract/Match`
+or `Length`.
 
 ## Mechanism & Attack
 
-- **Observation:** the setup was right immediately; checking the first
-  5 hint steps exposed the missing trailing period in the grep filter.
-- **Setup:** two Intruder `Sniper` runs: first on `username`, then on
-  `password` with the valid user fixed until hitting `302 Found`.
+- **Observation:** I had already understood and set up the right flow from the start — it
+  seemed strange not to see any difference. Checking the first 5 steps as a
+  hint, I found the classic typo in my grep (I hadn't put the final full
+  stop).
+- **Setup:** as soon as I noticed it, one `Sniper` on the `password` of the `username`
+  I had found was enough to solve the lab (`302 Found`).
 
 ~~~text
 POST /login
@@ -38,19 +40,18 @@ POST /login
 # Phase 2: username=<VALID_USER>&password=<FUZZ_LIST> -> 302 Found
 ~~~
 
-- **Note:** when errors look identical, always check `Length` and exact
-  raw punctuation differences.
+- **Note:** if the responses look the same, check the `Length` column and the
+  punctuation in the raw response.
 
 ## Root Cause & Fix
 
-- **Cause:** single-character discrepancy in the authentication error
-  revealing whether an account exists.
-- **Fix:** return a byte-for-byte identical generic error message for
-  both cases, plus rate limiting and progressive backoff.
+- **Cause:** one different character in the message was enough to tell if a username
+  existed.
+- **Fix:** use exactly the same message in both cases and limit the attempts.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In multi-tenant login and reset flows, even a trailing period, space,
-> or markup difference can confirm valid corporate emails for targeted
-> phishing or credential stuffing.
+> Even a different space, full stop or HTML tag is enough to tell which
+> company emails exist. From there you get to phishing or credential
+> stuffing.

@@ -18,16 +18,14 @@
 
 ## Summary
 
-After signing in as `wiener:peter`, the app passed a client-editable
-role flag (`Admin=false`). Flipping it to `Admin=true` in Burp
-Repeater unlocked `/admin` and allowed deleting `carlos`.
+After login the browser sent a role flag, `Admin=false`, and the server
+trusted it. Changing it to `Admin=true` was enough.
 
 ## Mechanism & Attack
 
-- **Observation:** authenticated requests carried an `Admin=false`
-  parameter/flag under full client control.
-- **Setup:** sent the request to Burp Repeater, flipped the role
-  value, and requested `/admin`.
+- **Observation:** the logged-in request had `Admin=false` in it, and I could change it.
+- **Setup:** logged in with `wiener:peter`, sent the request to Repeater, changed
+  `Admin=false` to `Admin=true`, opened `/admin` and deleted `carlos`.
 
 ~~~text
 # Baseline as wiener:peter
@@ -37,19 +35,19 @@ Admin=true   -> /admin access granted
 # Final action: delete user carlos
 ~~~
 
-- **Note:** never assume a role flag coming from the browser is
-  signed or verified server-side.
+- **Note:** don't trust role flags sent by the client; check the role on the server
+  from the session.
 
 ## Root Cause & Fix
 
-- **Cause:** backend trusted privilege state supplied by the client
-  instead of reading it from authoritative server-side session data.
-- **Fix:** always resolve roles and permissions from server-side
-  session/DB state; ignore or reject client-supplied role flags.
+- **Cause:** the server decided if I was admin from a value I sent, instead of looking
+  at the session.
+- **Fix:** take roles and permissions from the session or the DB and ignore role
+  flags coming from the client.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In multi-tenant SaaS apps, unsigned cookies or params like `isAdmin`,
-> `role`, or `tier` allow direct privilege escalation and billing-tier
-> bypass across workspaces.
+> If a SaaS app has unsigned cookies or parameters like `isAdmin`, `role` or
+> `tier`, I try changing them: they can give admin permissions or unlock a
+> paid plan.

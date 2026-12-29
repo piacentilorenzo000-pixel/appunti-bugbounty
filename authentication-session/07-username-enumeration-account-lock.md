@@ -43,4 +43,6 @@ Il blocco account scattava dopo pochi errori solo sugli utenti esistenti. Anche 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei login multi-tenant, risposte asimmetriche a blocco attivo permettono di enumerare email aziendali e trovare password deboli senza redirect `302`. Meglio separare i setup pesanti dalle sessioni di lab.
+> Nei login con più tenant, se le risposte cambiano anche a blocco attivo si
+> possono trovare email aziendali e password deboli senza mai vedere un
+> `302`. Meglio separare i setup pesanti dalle sessioni di lab.

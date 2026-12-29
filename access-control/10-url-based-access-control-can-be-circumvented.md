@@ -18,17 +18,19 @@
 
 ## Sintesi
 
-Il front-end bloccava `/admin` leggendo la request line, ma il back-end
-onorava l'header `X-Original-URL`. Inviando `GET /?username=carlos` con
-`X-Original-URL: /admin/delete` in Repeater ho eliminato `carlos`.
+Il front-end bloccava `/admin` guardando solo la prima riga della richiesta,
+ma il back-end dava retta all'header `X-Original-URL`. Con `GET
+/?username=carlos` e `X-Original-URL: /admin/delete` ho eliminato `carlos`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** accesso diretto a `/admin` negato dal proxy, mentre
-  `GET /` con `X-Original-URL: /admin` restituiva l'HTML del pannello
-  admin e rivelava `/admin/delete?username=carlos`.
-- **Setup:** separare il percorso dalla query string: parametri nella
-  request line e solo path nell'header `X-Original-URL`.
+- **Osservazione:** `/admin` diretto veniva bloccato. Con `GET /` e `X-Original-URL: /admin`
+  invece arrivava l'HTML del pannello, e lì ho trovato
+  `/admin/delete?username=carlos`.
+- **Setup:** I parametri della query string (es. `?username=carlos`) vanno sempre
+  inseriti nella **prima riga della richiesta HTTP** (`GET /?username=carlos
+  HTTP/2`), lasciando dentro l'header `X-Original-URL` esclusivamente il
+  percorso (`path`).
 
 ~~~text
 # 1. Verifica bypass lettura pannello admin
@@ -40,21 +42,21 @@ GET /?username=carlos HTTP/2
 X-Original-URL: /admin/delete          -> eliminazione carlos
 ~~~
 
-- **Nota:** pulire gli header in Repeater (no virgolette o HTML residuo)
-  e non mettere mai `?username=...` dentro `X-Original-URL`.
+- **Nota:** Essendo il primo laboratorio di livello *Practitioner*, mi sono preso del
+  tempo per leggere e prendere mano con i concetti nuovi (architettura a due
+  livelli front-end/back-end) e con la sintassi corretta degli header HTTP
+  in Burp Repeater (evitando virgolette o testo HTML residuo).
 
 ## Root Cause & Fix
 
-- **Causa:** controllo accessi delegato solo al proxy/front-end sulla
-  request line, mentre il back-end accettava `X-Original-URL` da client
-  non fidati per riscrivere il routing interno.
-- **Fix:** applicare sempre l'AuthZ sul server applicativo (back-end) e
-  far rimuovere/sovrascrivere dal reverse proxy header di routing
-  interno come `X-Original-URL` e `X-Rewrite-URL`.
+- **Causa:** il controllo lo faceva solo il front-end, mentre il back-end accettava
+  `X-Original-URL` da chiunque e cambiava pagina.
+- **Fix:** controllare i permessi anche sul back-end e far togliere al reverse proxy
+  gli header come `X-Original-URL` e `X-Rewrite-URL` che arrivano da fuori.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei SaaS dietro gateway/reverse proxy, discrepanze di routing e header
-> di override (`X-Original-URL`, `X-Rewrite-URL`) aprono bypass di WAF e
-> pannelli interni ogni volta che la policy vive solo sul layer edge.
+> Se davanti all'app c'è un gateway o un reverse proxy che blocca una
+> pagina, provo `X-Original-URL` e `X-Rewrite-URL`: se il controllo sta solo
+> lì, si salta.

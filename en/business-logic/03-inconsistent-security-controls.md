@@ -18,19 +18,17 @@
 
 ## Summary
 
-Admin panel access relied solely on the user's email domain suffix, a
-shared requirement exposed by the site. While signup enforced email
-verification, updating the email inside account settings skipped it:
-swapping the domain suffix granted immediate access to the admin panel.
+To get into the admin panel you only needed an email with the company's
+domain, which the site showed. At registration the email had to be
+confirmed, but not when changing it from the account. I put in the admin
+domain and the panel unlocked.
 
 ## Mechanism & Attack
 
-- **Observation:** the site disclosed the shared domain value gating
-  the admin panel, and the account email update flow did not re-verify
-  ownership of the new address.
-- **Setup:** registered normally with a personal email, logged in,
-  opened account settings, and replaced only the email domain suffix
-  with the privileged value.
+- **Observation:** the site said which email domain you needed for the admin panel, and when
+  you changed your email from the profile it didn't ask you to confirm it.
+- **Setup:** normal registration with my email, login, account page and changed only
+  the last part of the address to the admin domain.
 
 ~~~text
 # 1. Register account with personal email (verification completed)
@@ -40,24 +38,20 @@ swapping the domain suffix granted immediate access to the admin panel.
 # 4. Immediate access to the unlocked admin panel
 ~~~
 
-- **Note:** solved in **80 s** via the `t0 -> t1` and trust-boundary
-  lenses: two endpoints mutating the same attribute (`email`) under
-  inconsistent security checks.
+- **Note:** solved in **80 s** by looking at two things, `t0 -> t1` and *trust
+  boundary*: two endpoints write the same `email`, but only one checks it.
 
 ## Root Cause & Fix
 
-- **Cause:** inconsistent verification between signup (verified email)
-  and profile update (unverified email), paired with authorization
-  derived from a user-modifiable email suffix instead of server-side
-  roles.
-- **Fix:** decouple authorization from email domains using server-side
-  RBAC; enforce identical re-verification on every write path affecting
-  trust-bearing attributes and hold privileges until confirmed.
+- **Cause:** the email was verified at registration but not when you changed it, and
+  the admin permissions depended on that email.
+- **Fix:** give permissions with roles on the server (RBAC), not with the email
+  domain. If the email changes it has to be confirmed again, and until then
+  the permissions should be removed.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In SaaS apps with domain-based auto-join or email-gated roles
-> (`@company.com`), inspect every secondary write path (profile update,
-> SSO fallback, invites, `PATCH /users/me`): a single unverified route
-> opens tenant takeover or privilege escalation.
+> If a SaaS app automatically lets in anyone with the company email
+> (`@company.com`), I try every place where it can be changed: profile, SSO,
+> invites, APIs like `PATCH /users/me`. One without confirmation is enough.

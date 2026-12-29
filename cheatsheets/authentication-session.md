@@ -2,7 +2,7 @@
 
 # Authentication & Session — Guida Operativa
 
-Raccolta pratica delle tecniche ad alta resa su login, gestione sessioni, 2FA e flussi di password reset (focus su **Apprentice** e **Practitioner**).
+Le tecniche che mi servono di più su login, gestione sessioni, 2FA e password reset (focus su **Apprentice** e **Practitioner**).
 
 ## 1. Burp Intruder & Segnali da Monitorare
 

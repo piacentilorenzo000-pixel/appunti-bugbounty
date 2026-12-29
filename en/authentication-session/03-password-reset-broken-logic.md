@@ -18,39 +18,35 @@
 
 ## Summary
 
-On `POST /forgot-password`, the reset token
-(`temp-forgot-password-token`) was not bound to its owner on the
-server. Reusing my own valid token while setting `username=carlos` in
-the request body reset the victim's password.
+In `POST /forgot-password` the token (`temp-forgot-password-token`) wasn't
+tied to the user who had asked for it. I used a token of mine, wrote
+`username=carlos` and changed his password.
 
 ## Mechanism & Attack
 
-- **Observation:** the reset confirmation request accepted both the
-  token and a plaintext `username` field in the `POST` body.
-- **Setup:** obtained a legitimate token for my account, then replayed
-  `POST /forgot-password` in Repeater swapping only `username` to
-  `carlos`.
+- **Observation:** the final reset request sent both the token and the `username` in the
+  body.
+- **Setup:** I asked for a reset on my own account, sent `POST /forgot-password` to
+  Repeater and only changed `username` to `carlos`.
 
 ~~~text
 POST /forgot-password
 temp-forgot-password-token=<TOKEN>&username=carlos&new-password-1=peter&new-password-2=peter
 ~~~
 
-- **Note:** always check whether temporary tokens (reset, invite, email
-  change) actually bind the target identity server-side.
+- **Note:** with temporary tokens (reset, invites, email confirmation) always check if
+  they are really tied to a user.
 
 ## Root Cause & Fix
 
-- **Cause:** `temp-forgot-password-token` was not tied to an account
-  owner; the backend applied the new password to the client-supplied
-  `username`.
-- **Fix:** derive the target user exclusively from the server-side
-  token record (random, single-use, short TTL) and ignore client user
-  identifiers.
+- **Cause:** the server didn't look at whose `temp-forgot-password-token` it was and
+  changed the password of the `username` in the request.
+- **Fix:** get the user from the token saved on the server (random, single use, short
+  expiry) and ignore the username coming from the client.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> On B2B password-reset, email-change, or workspace-invite endpoints,
-> accepting `user_id`/`email`/`org_id` alongside a token leads straight
-> to account takeover and cross-tenant abuse.
+> If a reset, an email change or an invite sends `user_id`, `email` or
+> `org_id` together with the token, I try changing them: it can be an
+> account takeover, even across tenants.

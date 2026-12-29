@@ -18,18 +18,17 @@
 
 ## Summary
 
-The backend trusted the client-side `verify` cookie to pick which user
-was completing 2FA. Swapping `verify=wiener` for `verify=carlos`
-triggered a fresh victim code, which **Turbo Intruder** brute-forced
-with no attempt throttling.
+In the second step of the 2FA the server looked at the `verify` cookie to
+know who I was. I changed `verify=wiener` to `verify=carlos`, got a code
+generated for him and found it with **Turbo Intruder**, because there was no
+limit on attempts.
 
 ## Mechanism & Attack
 
-- **Observation:** after Step 1 as `wiener:peter`, Step 2 relied on
-  `Cookie: verify=wiener` without binding it to the session.
-- **Setup:** requested `GET /login2` with `verify=carlos` to generate
-  the code, then brute-forced `0000`–`9999` on `POST /login2` using
-  **Turbo Intruder**.
+- **Observation:** after Step 1 with `wiener:peter`, Step 2 read `Cookie: verify=wiener` and
+  didn't check the session.
+- **Setup:** `GET /login2` with `verify=carlos` to generate the code, then brute-force
+  from `0000` to `9999` on `POST /login2` with **Turbo Intruder**.
 
 ~~~text
 # 1. Login Step 1 with wiener:peter
@@ -38,19 +37,19 @@ with no attempt throttling.
 #    -> no attempt limit -> access to carlos account
 ~~~
 
-- **Note:** client-controlled identity plus missing rate limiting turns
-  a 4-digit MFA code into direct account takeover.
+- **Note:** a 4-digit code with no limit on attempts is quick to find. If I can also
+  pick the user from the cookie, the account is taken.
 
 ## Root Cause & Fix
 
-- **Cause:** trusting the client-modifiable `verify` cookie in Step 2
-  with zero brute-force protection on the 4-digit code.
-- **Fix:** bind pending MFA verification to server-side state created
-  in Step 1, expire/lock codes after few failures, and raise entropy.
+- **Cause:** the server trusted the `verify` cookie, which I could change, and didn't
+  limit attempts on the 4-digit code.
+- **Fix:** save on the server who did Step 1, block the code after a few errors and
+  use a longer one.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In multi-step flows (2FA, password reset, email/phone verification),
-> passing user identity to Step 2 via cookies or client parameters lets
-> attackers skip the password and attack the token directly.
+> When a flow has several steps (2FA, password reset, email or phone
+> verification) I look at how the user is passed to the second one. If it's
+> in a cookie or a parameter, I try changing it.

@@ -18,15 +18,15 @@
 
 ## Sintesi
 
-Il blocco IP leggeva il primo indirizzo di `X-Forwarded-For`. Ruotando
-l'ultimo ottetto dell'IP con **Pitchfork** ho isolato lo username dal
-picco di latenza (ms superiori alla baseline), poi ho ripetuto
-**Pitchfork** sulle password fino al `302` / `Length` diversa.
+Il blocco IP leggeva il primo indirizzo di `X-Forwarded-For`, quindi bastava
+cambiarlo a ogni tentativo. Con **Pitchfork** ho trovato lo username dal
+tempo di risposta più alto, poi ho rifatto **Pitchfork** sulle password fino
+al `302` / `Length` diversa.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** l'header `X-Forwarded-For` azzerava il rate limit
-  per IP; gli utenti esistenti mostravano tempi di risposta più alti.
+- **Osservazione:** cambiando `X-Forwarded-For` il limite per IP ripartiva da zero, e con gli
+  utenti esistenti la risposta era più lenta.
 - **Setup:** doppio attacco `Pitchfork`:
   - Fase 1 (user enum): Set 1 = `Numbers` (1–N), Set 2 = wordlist user.
   - Fase 2 (pass brute): Set 1 = `Numbers` (1–N), Set 2 = wordlist pass.
@@ -40,20 +40,20 @@ Content-Type: application/x-www-form-urlencoded
 username=§user§&password=§pass§
 ~~~
 
-- **Nota:** anti-jitter in Repeater (3 invii o password lunga). Oltre
-  254 tentativi ruotare il 3° ottetto o usare uno script Python stdlib.
+- **Nota:** conferma il picco in Repeater (3 invii o password lunga). Oltre 254
+  tentativi ruota il 3° ottetto o usa Python stdlib.
 
 ## Root Cause & Fix
 
-- **Causa:** verifica/hashing della password eseguiti solo per account
-  esistenti (side-channel temporale) e rate limit legato all'header
-  `X-Forwarded-For` controllabile dal client.
-- **Fix:** flussi di autenticazione constant-time (hash fittizio se
-  utente assente) e IP estratto solo da proxy trusted.
+- **Causa:** la password veniva controllata solo se l'utente esisteva, e quel tempo in
+  più si vedeva. In più il limite usava `X-Forwarded-For`, che può scrivere
+  chiunque.
+- **Fix:** far durare il login lo stesso tempo anche se l'utente non esiste (con un
+  hash finto) e prendere l'IP solo da proxy fidati.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Su target reali dietro load balancer o proxy, se il backend legge l'IP
-> più a sinistra (`split(',')[0]`) in `X-Forwarded-For` è facile
-> eludere i blocchi IP e condurre enumerazione via timing.
+> Su target reali funziona se il server legge l'IP a sinistra
+> (`split(',')[0]`) in `X-Forwarded-For`. In quel caso il blocco IP non
+> serve a molto.

@@ -18,17 +18,15 @@
 
 ## Sintesi
 
-Su `POST /login` l'applicazione restituiva due messaggi diversi tra
-utente inesistente (`Invalid username`) e utente valido con password
-errata (`Incorrect password`). Trovato lo username, ho completato il
-lab testando la wordlist delle password in **Sniper**.
+Su `POST /login` il messaggio cambiava: `Invalid username` se l'utente non
+esisteva, `Incorrect password` se esisteva. Trovato lo username, ho provato
+la lista delle password con **Sniper**.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** il testo di errore distingueva nettamente se lo
-  username esisteva oppure no nel database.
-- **Setup:** attacco `Sniper` in Intruder prima sul parametro
-  `username`, poi sul parametro `password` fissando l'utente valido.
+- **Osservazione:** dal testo dell'errore si capiva se lo username esisteva oppure no.
+- **Setup:** `Sniper` in Intruder, prima su `username` e poi su `password` con l'utente
+  trovato.
 
 ~~~text
 POST /login
@@ -36,19 +34,19 @@ POST /login
 # Fase 2: username=<VALID_USER>&password=<FUZZ_LIST> (Sniper)
 ~~~
 
-- **Nota:** filtrare i risultati su `Length` o con `Grep - Match` sul
-  messaggio di errore isola subito il valore anomalo.
+- **Nota:** ordinando per `Length` o usando `Grep - Match` sul messaggio di errore, il
+  risultato diverso si vede subito.
 
 ## Root Cause & Fix
 
-- **Causa:** risposta di autenticazione asimmetrica che rivela se lo
-  username richiesto è registrato.
-- **Fix:** restituire un messaggio generico identico per entrambi i
-  casi (es. credenziali non valide) e applicare rate limit e backoff.
+- **Causa:** il login rispondeva in modo diverso a seconda che lo username fosse
+  registrato o no.
+- **Fix:** dare lo stesso messaggio in tutti e due i casi (es. credenziali non
+  valide) e mettere un limite ai tentativi.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei login e form di reset multi-tenant, errori distinti permettono di
-> validare email aziendali reali prima di tentare credential stuffing o
-> phishing mirato.
+> Se login e reset danno errori diversi, si può scoprire quali email
+> aziendali esistono davvero, e poi usarle per il credential stuffing o il
+> phishing.

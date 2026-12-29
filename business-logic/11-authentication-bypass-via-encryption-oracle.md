@@ -18,19 +18,17 @@
 
 ## Sintesi
 
-L'applicazione riutilizza la stessa chiave e la stessa cifratura a
-blocchi sia per il cookie di autenticazione (`stay-logged-in`) sia
-per il cookie dei messaggi di notifica (`notification`). Inserendo
-un'email costruita ad hoc nel form dei commenti si sfrutta la pagina
-come oracle di cifratura, si tagliano i primi byte grezzi del
-prefisso fisso e si sostituisce il cookie `stay-logged-in`.
+Il sito usava la stessa chiave e la stessa cifratura a blocchi per il cookie
+di login (`stay-logged-in`) e per quello dei messaggi (`notification`). Con
+un'email costruita apposta nel form dei commenti si fa cifrare al sito
+quello che si vuole, si tagliano i primi byte del prefisso fisso e si mette
+il risultato in `stay-logged-in`.
 
-Chiuso tramite il video walkthrough di Rana Khalil: al momento non
-ho le basi di crittografia applicata per rifarlo in autonomia e
-scelgo di non investirci altro tempo perché nei SaaS moderni è raro
-(sessioni server-side opache, JWT firmati o AES-GCM). Resta invece
-acquisita l'abilità trasferibile: notare a colpo d'occhio due
-valori opachi cifrati con lo stesso meccanismo/formato.
+Chiuso tramite il video walkthrough di Rana Khalil: al momento non ho le
+basi di crittografia applicata per rifarlo in autonomia e scelgo di non
+investirci altro tempo perché nei SaaS moderni è raro (sessioni server-side
+opache, JWT firmati o AES-GCM). Mi porto comunque a casa il colpo d'occhio
+per riconoscere quando due valori diversi sono cifrati allo stesso modo.
 
 ## Meccanismo e Attacco
 
@@ -66,10 +64,10 @@ Cookie: stay-logged-in=<forged-stay-logged-in>
 
 ## Prevenzione e Note VDP
 
-* **Prevenzione:** usare cifratura autenticata (es. AES-GCM) o
-  HMAC, separare le chiavi per funzionalità diverse e preferire
-  sessioni server-side opache.
-* **Nota VDP:** non perdere tempo su padding/taglio blocchi AES a
-  mano; nei target reali controlla invece subito in `Decoder` se
-  due token provenienti da feature diverse condividono formato o
-  codifica e distingui encoding, cifratura e firma.
+- **Prevenzione:** usare una cifratura autenticata (es. AES-GCM) o HMAC,
+  chiavi diverse per funzioni diverse e, se si può, sessioni salvate sul
+  server.
+- **Nota VDP:** non perdere tempo su padding/taglio blocchi AES a mano; nei
+  target reali controlla invece subito in `Decoder` se due token presi da
+  funzioni diverse hanno lo stesso formato, e se sono solo codificati,
+  cifrati o firmati.

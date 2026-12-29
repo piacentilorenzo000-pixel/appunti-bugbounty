@@ -18,16 +18,16 @@
 
 ## Summary
 
-The server issued a valid authenticated session right after step 1
-(`POST /login`) without verifying completion of `/login2`. Requesting
-`GET /my-account?id=carlos` directly bypassed 2FA completely.
+After the first step (`POST /login`) I was already in. The server didn't
+check that I had entered the code on `/login2`, so `GET
+/my-account?id=carlos` skipped the 2FA.
 
 ## Mechanism & Attack
 
-- **Observation:** after submitting credentials, the redirect to `/login2`
-  only guided the UI flow rather than gating protected endpoints.
-- **Setup:** completed step 1 (`POST /login`), then requested
-  `GET /my-account?id=carlos` directly without going through `/login2`.
+- **Observation:** after the first login the site sent me to `/login2`, but it was only a
+  redirect: the other pages opened anyway.
+- **Setup:** I did the first step (`POST /login`) and then opened
+  `/my-account?id=carlos` directly, without going through `/login2`.
 
 ~~~text
 # 1. Complete step 1 (POST /login) -> session already authenticated
@@ -35,19 +35,18 @@ The server issued a valid authenticated session right after step 1
 GET /my-account?id=carlos  -> access granted without 2FA
 ~~~
 
-- **Note:** on multi-step login flows, always probe protected routes
-  immediately after step 1 before trusting MFA enforcement.
+- **Note:** when a login has several steps, after the first one I try opening the
+  protected pages before saying the 2FA works.
 
 ## Root Cause & Fix
 
-- **Cause:** session was marked fully authenticated before completing
-  2FA, and protected endpoints did not verify an MFA-completed state.
-- **Fix:** issue full session privileges (or set `mfa_verified=true`)
-  only after 2FA passes, and enforce that check on every protected route.
+- **Cause:** the session was already valid before the 2FA code, and the internal pages
+  didn't check if it had been entered.
+- **Fix:** only give the full session (or the `mfa_verified` flag) after the code,
+  and check it on every protected page.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In SaaS apps with MFA or step-up auth for sensitive actions, a single
-> API endpoint or legacy route missing the `mfa_verified` check turns
-> into a complete second-factor bypass.
+> One API or old page that doesn't check `mfa_verified` is enough to make
+> the 2FA useless. That's why you have to try them one by one.

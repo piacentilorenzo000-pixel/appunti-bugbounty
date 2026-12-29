@@ -18,16 +18,15 @@
 
 ## Sintesi
 
-Il pannello admin usava un URL apparentemente casuale, ma il path
-era inserito nel codice client-side (HTML/JS). Recuperato il
-percorso da HTTP history o DevTools, ho eliminato `carlos`.
+L'URL del pannello admin sembrava casuale, ma era scritto nel codice HTML/JS
+della pagina. L'ho trovato e ho eliminato `carlos`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** nessuna direttiva utile in vista, ma la risposta
-  HTML/JS conteneva il riferimento al path `/admin-...`.
-- **Setup:** ispezione di codice sorgente e traffico in Burp HTTP
-  history / DevTools, poi accesso diretto all'endpoint trovato.
+- **Osservazione:** a prima vista non c'era niente di utile, ma nella risposta HTML/JS
+  compariva il percorso `/admin-...`.
+- **Setup:** Analizzato HTML e JS (HTTP history / DevTools), trovato percorso
+  `/admin-...` e eliminato `carlos`.
 
 ~~~text
 # Analisi sorgente HTML / JavaScript client-side
@@ -36,19 +35,20 @@ GET /admin-... -> 200 OK (pannello admin accessibile)
 # Azione finale: eliminazione account carlos
 ~~~
 
-- **Nota:** qualsiasi risorsa caricata dal browser è ispezionabile
-  dall'utente; togliere sempre eventuali filtri su `js` in Burp.
+- **Nota:** Il codice client-side è leggibile; un URL casuale non sostituisce il
+  controllo permessi lato server. In Burp conviene togliere il filtro su
+  `js`, se è attivo.
 
 ## Root Cause & Fix
 
-- **Causa:** security through obscurity tramite URL casuale esposto
-  al client senza verifica dei privilegi lato server.
-- **Fix:** proteggere le route privilegiate con AuthZ lato server e
-  non includere path o flag admin nei bundle distribuiti al client.
+- **Causa:** il pannello era protetto solo da un URL difficile da indovinare, che però
+  finiva nel codice mandato al browser.
+- **Fix:** controllare i permessi lato server sulle pagine admin e non mettere
+  percorsi o flag admin nel codice che arriva al client.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei SaaS con SPA moderne, i bundle `.js` pubblici espongono spesso
-> rotte admin, feature flag e endpoint deprecati che diventano
-> vulnerabilità reali appena manca il controllo ruolo sul backend.
+> Nei SaaS i file `.js` sono pubblici e spesso ci si trovano pagine admin,
+> feature flag e vecchi endpoint. Diventano un problema vero quando il
+> backend non controlla il ruolo.

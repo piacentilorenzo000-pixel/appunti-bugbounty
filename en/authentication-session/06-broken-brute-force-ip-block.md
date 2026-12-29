@@ -18,18 +18,17 @@
 
 ## Summary
 
-The IP-based brute-force lockout reset whenever a valid login occurred.
-Once the flaw was clear (**2 min**), a **Pitchfork** attack in Intruder
-(**8 min** due to Community Edition throttling) recovered `carlos`'s
-password.
+The IP block was reset every time I did a valid login. Once I got that (**2
+min**), I used **Pitchfork** in Intruder (**8 min**, Community Edition is
+slow) and found `carlos`'s password.
 
 ## Mechanism & Attack
 
-- **Observation:** alternating valid credentials (`wiener:peter`) with
-  failed guesses kept the lockout off because the successful login
-  cleared the shared IP counter.
-- **Setup:** sequential `Pitchfork` run sending `wiener:peter` every
-  two `carlos:<password>` attempts from the wordlist.
+- **Observation:** alternating the right login (`wiener:peter`) with the wrong ones, the
+  block never started, because the valid login resets the counter tied to
+  the IP.
+- **Setup:** `Pitchfork` in sequence, with `wiener:peter` every two `carlos:<password>`
+  attempts from the wordlist.
 
 ~~~text
 # Sequential pattern (Pitchfork: set 1 = username, set 2 = password)
@@ -41,19 +40,19 @@ password.
 6. carlos : <pwd_4>
 ~~~
 
-- **Note:** 10 min net lab time; total session wall-clock time was
-  extended by setting up local AI in parallel.
+- **Note:** 10 minutes of actual lab (2 min of analysis + 8 min waiting for Intruder).
+  The whole session took longer because I was setting up local AI at the
+  same time.
 
 ## Root Cause & Fix
 
-- **Cause:** a valid login on an arbitrary account (`wiener`) cleared a
-  shared counter governing attempts against other users (`carlos`).
-- **Fix:** track failures per `(account, IP)`, disallow cross-account
-  resets, enforce independent rate limiting/backoff, and require MFA.
+- **Cause:** logging in with my account (`wiener`) also reset the count of attempts
+  made on other users.
+- **Fix:** count errors per `(account, IP)` pair, don't reset them when another
+  account logs in, and add MFA.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> On real targets, probe shared per-IP or per-tenant anti-abuse counters
-> where a legitimate request on your own account resets or weakens limits
-> for actions targeting another user or resource.
+> On real targets I look for limits shared by IP or tenant: if a valid
+> request from my account resets them, I can keep trying on another user.

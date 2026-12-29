@@ -18,22 +18,19 @@
 
 ## Sintesi
 
-Il carrello bloccava il riutilizzo consecutivo dello stesso codice
-sconto, ma ricordava solo l'ultimo coupon applicato anziché lo storico
-dei codici già usati sull'ordine. Alternando `NEWCUST5` (`-$5.00`) e
-`SIGNUP30` (`-$401.10`, 30% di `$1337.00`) cinque volte ciascuno ho
-azzerato il totale della giacca fino a `$0.00`, chiudendo poi l'ordine.
+Il carrello non accettava lo stesso coupon due volte di fila, ma si
+ricordava solo l'ultimo. Ho alternato `NEWCUST5` (`-$5.00`) e `SIGNUP30`
+(`-$401.10`, 30% di `$1337.00`) cinque volte ciascuno, il totale è arrivato
+a `$0.00` e ho chiuso l'ordine.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** il sito esponeva il codice `NEWCUST5` nel banner e
-  offriva il codice `SIGNUP30` (`-$401.10`). Verificando subito se il
-  controllo sullo storico si azzerasse cambiando codice, è emerso che
-  il backend tracciava unicamente l'ultimo coupon inserito.
-- **Setup:** aggiunta al carrello di *Lightweight "l33t" Leather
-  Jacket* (`$1337.00`), applicazione alternata di `NEWCUST5` e
-  `SIGNUP30` direttamente dal form `Coupon` del browser fino a `Total:
-  $0.00`, poi `Place order`.
+- **Osservazione:** `NEWCUST5` era nel banner e il sito dava anche `SIGNUP30` (`-$401.10`). Ho
+  provato subito a cambiare codice per vedere se il controllo si azzerava, e
+  infatti guardava solo l'ultimo inserito.
+- **Setup:** ho messo nel carrello la *Lightweight "l33t" Leather Jacket* (`$1337.00`),
+  ho alternato `NEWCUST5` e `SIGNUP30` nel campo `Coupon` del browser fino a
+  `Total: $0.00`, poi `Place order`.
 
 ~~~text
 # Carrello: 1x Lightweight "l33t" Leather Jacket ($1337.00)
@@ -53,25 +50,21 @@ azzerato il totale della giacca fino a `$0.00`, chiudendo poi l'ordine.
 # Store credit intatto: $100.00 -> Place order
 ~~~
 
-- **Nota:** **50 s** senza nemmeno aprire Burp Suite — esempio puro
-  della lente *FSM / memoria di stato*: il controllo ricorda solo
-  l'ultima transizione invece dell'insieme di coupon già applicati.
+- **Nota:** **50 s** senza nemmeno aprire Burp Suite. Il controllo si ricorda solo
+  l'ultimo passaggio, non tutti i coupon già usati (*FSM / memoria di
+  stato*).
 
 ## Root Cause & Fix
 
-- **Causa:** il server impedisce solo la ripetizione *adiacente* dello
-  stesso codice (confronto con l'ultimo coupon applicato) e ricalcola
-  lo sconto percentuale sempre sul totale pieno anziché tracciare un
-  set univoco di coupon già riscattati.
-- **Fix:** memorizzare lato server l'insieme dei codici già applicati
-  a carrello/ordine/utente con vincolo di unicità (`UNIQUE`), applicare
-  regole esplicite di cumulabilità e limiti di utilizzo per account e
-  ricalcolare l'importo finale in modo idempotente prima dell'addebito.
+- **Causa:** il server confrontava il codice solo con l'ultimo inserito, e il 30% era
+  sempre calcolato sul prezzo pieno.
+- **Fix:** salvare tutti i codici già usati su carrello, ordine e utente (con un
+  vincolo `UNIQUE`), decidere quali si possono sommare e ricalcolare il
+  totale prima di far pagare.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei flussi di promo code, credit voucher, trial extension o referral
-> stacking, non testare solo la doppia applicazione identica `A -> A`:
-> prova sempre la sequenza alternata `A -> B -> A` e verifica se gli
-> sconti percentuali continuano a scalare dal listino pieno.
+> Con promo code, voucher, estensioni di prova o referral non provo solo `A
+> -> A`, ma anche `A -> B -> A`. Poi guardo se la percentuale è calcolata
+> ancora sul prezzo pieno.

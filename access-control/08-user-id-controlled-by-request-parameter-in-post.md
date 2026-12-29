@@ -18,16 +18,16 @@
 
 ## Sintesi
 
-La richiesta `POST` di aggiornamento password accettava un parametro
-identificativo modificabile lato client. Impostando il valore esatto
-atteso dall'applicazione (`administrator`) in Repeater ho chiuso il lab.
+La richiesta `POST` per aggiornare la password si fidava di un campo che
+potevo cambiare io. Con il valore esatto, `administrator`, il lab si è
+chiuso.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** analisi in `Proxy -> HTTP history -> Repeater`
-  della richiesta `POST` di cambio password.
-- **Setup:** scartate modifiche irrilevanti a metodo o host, verifica
-  mirata del solo campo rilevante con il valore esatto `administrator`.
+- **Osservazione:** sono partito dalla richiesta `POST` dell'aggiornamento password in Burp
+  (`Proxy -> HTTP history -> Repeater`).
+- **Setup:** ho lasciato perdere le prove su metodo e host, che non c'entravano, e ho
+  cambiato solo il campo giusto con `administrator`.
 
 ~~~text
 # Rumore evitato durante la sessione
@@ -39,20 +39,22 @@ Traffico switching          -> 101 Switching Protocols
 POST aggiornamento password -> campo impostato su administrator
 ~~~
 
-- **Nota:** bloccato 40 min scrivendo `admin` invece di
-  `administrator`. Controllare sempre ortografia e formato atteso prima
-  di formulare ipotesi complesse.
+- **Nota:** Sono rimasto bloccato per 40 minuti perché continuavo a scrivere `admin`
+  invece di `administrator`. Lezione imparata: controllare sempre
+  l'ortografia esatta prima di fare ipotesi complesse su Repeater. Mantenere
+  pulita la baseline su Repeater e cambiare una cosa alla volta.
 
 ## Root Cause & Fix
 
-- **Causa:** il server applicava la modifica password sull'account
-  indicato nel parametro `POST` senza vincolarlo alla sessione attiva.
-- **Fix:** derivare l'account target esclusivamente dalla sessione
-  autenticata lato server e ignorare identificativi utente dal body.
+- **Causa:** il server cambiava la password dell'account scritto nella `POST`, senza
+  controllare che fosse quello della sessione.
+- **Fix:** prendere l'account dalla sessione e ignorare il nome utente che arriva nel
+  body.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Negli endpoint mutativi (`POST`/`PATCH` cambio password, email o ruoli)
-> basta un singolo valore esatto (`administrator`, ID org reale) per
-> trasformare una prova apparentemente fallita in account takeover.
+> Sulle richieste che cambiano password, email o ruoli (`POST`/`PATCH`) il
+> valore deve essere quello esatto, come `administrator` o un ID org vero.
+> Se è sbagliato, un account takeover che funziona sembra un tentativo
+> fallito.

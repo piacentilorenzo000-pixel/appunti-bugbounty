@@ -3,7 +3,7 @@
 # Glossario Tecnico: Web Security & Protocollo HTTP
 
 > [!NOTE]
-> **Perché questo file:** raccolta pratica dei concetti chiave di architettura web, HTTP, controllo d'accesso e API testing spiegati in modo diretto e operativo, per avere sempre chiaro cosa succede tra client, proxy e server durante l'analisi di un target.
+> **Perché questo file:** qui ci sono i termini che incontro più spesso su architettura web, HTTP, controllo d'accesso e API testing, spiegati in modo semplice. Mi serve per avere chiaro cosa succede tra client, proxy e server mentre faccio i test.
 
 **Indice rapido:** [1. Architettura & HTTP](#1-architettura-web--anatomia-http) · [2. Verbi & Header](#2-verbi-http--header-di-controllo) · [3. Controllo d'Accesso](#3-controllo-daccesso--autenticazione) · [4. API Testing](#4-api-testing--vulnerabilità-applicative)
 
@@ -24,12 +24,12 @@ Cookie: session=xyz123
 ### Componenti principali
 | Termine · Cosa significa in pratica |
 | :--- |
-| **Front-End / Reverse Proxy / WAF**<br>Riceve il traffico da Internet, bilancia il carico e applica filtri perimetrali sugli URL.<br>*Rischio o dettaglio operativo:* Può interpretare path, codifiche o header in modo diverso dal back-end (*parsing discrepancy*). |
-| **Server Applicativo (Back-End)**<br>Esegue la logica di business, interroga il database e gestisce permessi e API.<br>*Rischio o dettaglio operativo:* Se si fida ciecamente dei filtri del front-end o di header interni, lascia varchi diretti. |
-| **Endpoint**<br>Percorso URL preciso (es. `/login`, `/profilo`, `/api/user/carlos`) dietro cui il server espone una risorsa o funzione.<br>*Rischio o dettaglio operativo:* Controlla sempre come risponde a metodi diversi e a variazioni del path. |
-| **Framework (Back-End)**<br>Struttura software lato server (es. *Express*, *Spring*, *Django*, *Laravel*) che gestisce routing, sessioni e parsing JSON.<br>*Rischio o dettaglio operativo:* Il comportamento di default su binding e parametri spesso fa la differenza. |
-| **Stateless (Senza stato)**<br>HTTP non salva memoria tra una richiesta e la successiva; l'identità arriva a ogni chiamata via cookie o token (`Authorization`).<br>*Rischio o dettaglio operativo:* Nei flussi *multi-step*, se l'ultimo step non verifica i precedenti, puoi saltarli. |
-| **Front-end JS Bundle Analysis**<br>Lettura dei file `.js` caricati dal browser nella *HTTP history* per trovare rotte API, campi interni e URL costruiti dal client.<br>*Rischio o dettaglio operativo:* Esempio: `data.result -> /forgot-password?reset_token=`. |
+| **Front-End / Reverse Proxy / WAF**<br>Riceve il traffico da Internet, bilancia il carico e applica filtri perimetrali sugli URL.<br>*Da tenere d'occhio:* Può interpretare path, codifiche o header in modo diverso dal back-end (*parsing discrepancy*). |
+| **Server Applicativo (Back-End)**<br>Esegue la logica di business, interroga il database e gestisce permessi e API.<br>*Da tenere d'occhio:* Se si fida ciecamente dei filtri del front-end o di header interni, lascia varchi diretti. |
+| **Endpoint**<br>Percorso URL preciso (es. `/login`, `/profilo`, `/api/user/carlos`) dietro cui il server espone una risorsa o funzione.<br>*Da tenere d'occhio:* Controlla sempre come risponde a metodi diversi e a variazioni del path. |
+| **Framework (Back-End)**<br>Struttura software lato server (es. *Express*, *Spring*, *Django*, *Laravel*) che gestisce routing, sessioni e parsing JSON.<br>*Da tenere d'occhio:* Il comportamento di default su binding e parametri spesso fa la differenza. |
+| **Stateless (Senza stato)**<br>HTTP non salva memoria tra una richiesta e la successiva; l'identità arriva a ogni chiamata via cookie o token (`Authorization`).<br>*Da tenere d'occhio:* Nei flussi *multi-step*, se l'ultimo step non verifica i precedenti, puoi saltarli. |
+| **Front-end JS Bundle Analysis**<br>Lettura dei file `.js` caricati dal browser nella *HTTP history* per trovare rotte API, campi interni e URL costruiti dal client.<br>*Da tenere d'occhio:* Esempio: `data.result -> /forgot-password?reset_token=`. |
 
 ## 2. Verbi HTTP & Header di Controllo
 

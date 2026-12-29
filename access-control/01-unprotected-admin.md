@@ -18,16 +18,15 @@
 
 ## Sintesi
 
-Il pannello di amministrazione era accessibile senza autenticazione
-né verifica del ruolo: il percorso compariva in chiaro dentro
-`/robots.txt` e consentiva di eliminare `carlos`.
+Il pannello admin era aperto a chiunque, senza login e senza controllo del
+ruolo. Il percorso era scritto in chiaro dentro `/robots.txt`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** `/robots.txt` elencava una direttiva `Disallow`
-  verso il percorso del pannello admin.
-- **Setup:** apertura diretta del path indicato da `Disallow` e
-  rimozione dell'utente target.
+- **Osservazione:** in `/robots.txt` c'era una riga `Disallow` con il percorso del pannello
+  admin.
+- **Setup:** Controllato `/robots.txt`, trovato `Disallow: /administrator-panel-...`,
+  aperto l'URL ed eliminato `carlos`.
 
 ~~~text
 GET /robots.txt               -> Disallow: /administrator-panel-...
@@ -35,20 +34,19 @@ GET /administrator-panel-...  -> 200 OK (pannello admin aperto)
 # Azione finale: eliminazione account carlos
 ~~~
 
-- **Nota:** i file pensati per i crawler non nascondono mai gli
-  endpoint; sono leggibili da chiunque.
+- **Nota:** `/robots.txt` non protegge l'endpoint; servono controlli di autorizzazione
+  lato server.
 
 ## Root Cause & Fix
 
-- **Causa:** assenza di controllo di autorizzazione lato server sul
-  pannello admin, affidato al solo oscuramento tramite `/robots.txt`.
-- **Fix:** verificare autenticazione e ruolo admin lato server su
-  ogni route sensibile; non elencare path privati in `/robots.txt`.
+- **Causa:** il server non controllava chi apriva il pannello admin. L'unica "difesa"
+  era che il percorso stava solo in `/robots.txt`, che però leggono tutti.
+- **Fix:** controllare login e ruolo admin lato server su ogni pagina sensibile, e
+  non scrivere percorsi privati in `/robots.txt`.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei SaaS multi-tenant, route interne o di supporto lasciate esposte
-> in `/robots.txt`, sitemap o configurazioni pubbliche diventano
-> subito bersagli di forced browsing se manca un middleware AuthZ
-> centralizzato.
+> Anche nei SaaS conviene guardare subito `/robots.txt`, sitemap e
+> configurazioni pubbliche: se dentro c'è una pagina interna e il server non
+> controlla i permessi, basta aprirla.

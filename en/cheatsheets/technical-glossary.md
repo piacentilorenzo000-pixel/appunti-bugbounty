@@ -3,7 +3,7 @@
 # Technical Glossary: Web Security & HTTP Protocol
 
 > [!NOTE]
-> **Why this file:** practical reference of core web architecture, HTTP, access control, and API testing concepts explained directly and operationally, keeping clear what happens between client, proxy, and server while testing a target.
+> **Why this file:** these are the terms I run into most on web architecture, HTTP, access control and API testing, explained in a simple way. I use it to keep clear what happens between client, proxy and server while I test.
 
 **Quick navigation:** [1. Architecture & HTTP](#1-web-architecture--http-anatomy) · [2. Verbs & Headers](#2-http-verbs--control-headers) · [3. Access Control](#3-access-control--authentication) · [4. API Testing](#4-api-testing--application-vulnerabilities)
 
@@ -24,12 +24,12 @@ Cookie: session=xyz123
 ### Core Components
 | Term · What it means in practice |
 | :--- |
-| **Front-End / Reverse Proxy / WAF**<br>Receives internet traffic, balances load, and applies perimeter URL filters.<br>*Security risk or operational detail:* May parse paths, encodings, or headers differently from the back-end (*parsing discrepancy*). |
-| **Application Server (Back-End)**<br>Runs business logic, queries the database, and enforces permissions and APIs.<br>*Security risk or operational detail:* Blindly trusting front-end filters or internal headers exposes direct vulnerabilities. |
-| **Endpoint**<br>Specific URL path (e.g., `/login`, `/profile`, `/api/user/carlos`) exposing a resource or function.<br>*Security risk or operational detail:* Always check how it responds to different HTTP methods and path variations. |
-| **Framework (Back-End)**<br>Server-side software structure (e.g., *Express*, *Spring*, *Django*, *Laravel*) handling routing, sessions, and JSON parsing.<br>*Security risk or operational detail:* Default auto-binding and parameter handling behaviors often create edge cases. |
-| **Stateless Protocol**<br>HTTP keeps no memory between requests; identity is sent on every call via session cookies or tokens (`Authorization`).<br>*Security risk or operational detail:* In *multi-step* flows, if the final step fails to verify prior steps, you can skip them. |
-| **Front-end JS Bundle Analysis**<br>Inspecting `.js` files loaded by the browser in *HTTP history* to find API routes, internal fields, and client-built URLs.<br>*Security risk or operational detail:* Example: `data.result -> /forgot-password?reset_token=`. |
+| **Front-End / Reverse Proxy / WAF**<br>Receives internet traffic, balances load, and applies perimeter URL filters.<br>*Watch out for:* May parse paths, encodings, or headers differently from the back-end (*parsing discrepancy*). |
+| **Application Server (Back-End)**<br>Runs business logic, queries the database, and enforces permissions and APIs.<br>*Watch out for:* Blindly trusting front-end filters or internal headers exposes direct vulnerabilities. |
+| **Endpoint**<br>Specific URL path (e.g., `/login`, `/profile`, `/api/user/carlos`) exposing a resource or function.<br>*Watch out for:* Always check how it responds to different HTTP methods and path variations. |
+| **Framework (Back-End)**<br>Server-side software structure (e.g., *Express*, *Spring*, *Django*, *Laravel*) handling routing, sessions, and JSON parsing.<br>*Watch out for:* Default auto-binding and parameter handling behaviors often create edge cases. |
+| **Stateless Protocol**<br>HTTP keeps no memory between requests; identity is sent on every call via session cookies or tokens (`Authorization`).<br>*Watch out for:* In *multi-step* flows, if the final step fails to verify prior steps, you can skip them. |
+| **Front-end JS Bundle Analysis**<br>Inspecting `.js` files loaded by the browser in *HTTP history* to find API routes, internal fields, and client-built URLs.<br>*Watch out for:* Example: `data.result -> /forgot-password?reset_token=`. |
 
 ## 2. HTTP Verbs & Control Headers
 

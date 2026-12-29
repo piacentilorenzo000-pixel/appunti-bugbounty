@@ -18,17 +18,15 @@
 
 ## Sintesi
 
-Dopo il login come `wiener:peter`, l'applicazione inviava un flag
-di ruolo modificabile dal client (`Admin=false`). Portandolo a
-`Admin=true` in Burp Repeater ho aperto `/admin` ed eliminato
-`carlos`.
+Dopo il login il browser mandava un flag di ruolo, `Admin=false`, e il
+server si fidava. È bastato cambiarlo in `Admin=true`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** la richiesta autenticata trasportava il flag
-  `Admin=false` controllabile liberamente dall'utente.
-- **Setup:** richiesta inviata a Burp Repeater, sostituzione del
-  parametro di ruolo e accesso a `/admin`.
+- **Osservazione:** nella richiesta fatta da loggato c'era `Admin=false`, che potevo cambiare
+  io.
+- **Setup:** Login con `wiener:peter`, inviata richiesta a Repeater, cambiato
+  `Admin=false` in `Admin=true`, aperto `/admin` ed eliminato `carlos`.
 
 ~~~text
 # Baseline con credenziali wiener:peter
@@ -38,19 +36,19 @@ Admin=true   -> accesso /admin concesso
 # Azione finale: eliminazione account carlos
 ~~~
 
-- **Nota:** mai dare per scontato che un flag inviato dal browser
-  sia firmato o verificato sul server.
+- **Nota:** Non fidarsi di flag di ruolo inviati dal client; verificare il ruolo lato
+  server dalla sessione.
 
 ## Root Cause & Fix
 
-- **Causa:** il server leggeva il livello di privilegio da un dato
-  fornito dal client invece che dallo stato autorevole di sessione.
-- **Fix:** derivare sempre ruoli e permessi lato server dalla
-  sessione/DB; ignorare o rigettare flag di ruolo dal client.
+- **Causa:** il server decideva se ero admin guardando un valore mandato da me, invece
+  di guardare la sessione.
+- **Fix:** prendere ruoli e permessi dalla sessione o dal DB e ignorare i flag di
+  ruolo che arrivano dal client.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei portali multi-tenant, cookie o parametri tipo `isAdmin`, `role`
-> o `tier` non firmati aprono privilege escalation immediate e bypass
-> di limiti di piano su interi workspace.
+> Se in un SaaS vedo cookie o parametri come `isAdmin`, `role` o `tier` non
+> firmati, provo a cambiarli: possono dare permessi da admin o sbloccare un
+> piano a pagamento.

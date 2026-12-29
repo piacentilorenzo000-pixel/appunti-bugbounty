@@ -18,20 +18,19 @@
 
 ## Summary
 
-The `POST /my-account/change-password` endpoint serves both regular
-users and privileged resets, assuming that omitting `current-password`
-indicates an admin action. By removing that parameter and switching
-`username` from `wiener` to `administrator`, an attacker can set a
-known password, log into the admin panel, and delete `carlos`.
+`POST /my-account/change-password` was used by both users and admins. If
+`current-password` was missing, the server thought the request came from an
+admin. I removed that parameter, changed `username` from `wiener` to
+`administrator`, set a password of mine and deleted `carlos` from the admin
+panel.
 
 ## Mechanism & Attack
 
-- **Observation:** the backend accepts password-change requests that
-  supply only the new password without checking the existing one.
-- **Setup:** sent `POST /my-account/change-password` to Repeater,
-  removed `current-password`, changed `username=administrator`, and
-  set `new-password-1` and `new-password-2` to a chosen value; then
-  logged in as `administrator` and deleted `carlos` from `/admin`.
+- **Observation:** the server changed the password even without the current one.
+- **Setup:** in Repeater, on `POST /my-account/change-password`, I removed
+  `current-password`, set `username=administrator` and the same password in
+  `new-password-1` and `new-password-2`. Then I logged in as `administrator`
+  and deleted `carlos` from `/admin`.
 
 ```http
 POST /my-account/change-password HTTP/2
@@ -48,6 +47,6 @@ csrf=<csrf-token>&username=administrator&new-password-1=<new-password>&new-passw
 
 ## Prevention & VDP Notes
 
-- Split user password-change and admin reset endpoints, and derive
-  identity and privileges strictly from the server-side session rather
-  than the presence or absence of request parameters.
+- Keep the user's password change and the admin's reset separate, and check
+  role and identity from the session, never from a parameter that is or
+  isn't there.

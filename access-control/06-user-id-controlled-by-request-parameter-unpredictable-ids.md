@@ -18,16 +18,16 @@
 
 ## Sintesi
 
-Anche usando identificativi non prevedibili (UUID o stringhe casuali),
-il backend esponeva l'ID del target in risposte pubbliche dell'app e
-non applicava verifiche di autorizzazione sull'endpoint del profilo.
+Gli ID utente erano casuali (tipo UUID), quindi non si potevano indovinare.
+Però l'app li mostrava in altre pagine pubbliche, e il profilo non
+controllava i permessi.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** l'ID utente non era sequenziale né intuibile, ma
-  compariva in chiaro in altre pagine/risposte HTTP dell'applicazione.
-- **Setup:** ricerca sistematica del punto in cui l'app espone gli ID
-  nelle risposte HTTP, poi riuso dell'ID trovato nella richiesta profilo.
+- **Osservazione:** l'ID non era in sequenza, ma compariva in chiaro in altre pagine e
+  risposte HTTP dell'applicazione.
+- **Setup:** ho cercato dove l'app mostrava l'ID nelle risposte HTTP e l'ho usato nella
+  richiesta del profilo.
 
 ~~~text
 # 1. Evitare di indovinare UUID/stringhe casuali
@@ -35,19 +35,21 @@ non applicava verifiche di autorizzazione sull'endpoint del profilo.
 # 3. Riusare l'ID del target sull'endpoint del profilo -> bypass AuthZ
 ~~~
 
-- **Nota:** prima di provare a prevedere o forzare un ID, mappare
-  sempre dove l'applicazione lo restituisce in chiaro.
+- **Nota:** In questo lab ho avuto difficoltà iniziali perché ho pensato in modo
+  troppo lineare e scontato, cercando di prevedere o forzare l'ID invece di
+  analizzare sistematicamente dove l'applicazione stessa lo espone nelle
+  risposte HTTP.
 
 ## Root Cause & Fix
 
-- **Causa:** affidamento sulla sola imprevedibilità dell'UUID (senza
-  AuthZ backend) unito all'esposizione dell'ID su risposte pubbliche.
-- **Fix:** verificare lato server i permessi della sessione su ogni
-  accesso al profilo e non esporre identificativi interni non necessari.
+- **Causa:** ci si affidava solo al fatto che l'UUID fosse difficile da indovinare, ma
+  l'app lo mostrava e il backend non controllava i permessi.
+- **Fix:** controllare i permessi della sessione ogni volta che si apre un profilo e
+  non mostrare ID interni quando non servono.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Gli UUIDv4 non fermano il BOLA se compaiono in commenti, menzioni, URL
-> di condivisione, webhook o risposte API di lista: trovare la sorgente
-> dell'ID trasforma il leak in accesso incrociato.
+> Un UUIDv4 non basta a fermare un BOLA. Prima cerco dove l'app lo fa
+> vedere: commenti, menzioni, URL di condivisione, webhook, API che
+> restituiscono liste.

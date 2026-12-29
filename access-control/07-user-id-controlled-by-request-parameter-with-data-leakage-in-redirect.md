@@ -18,39 +18,37 @@
 
 ## Sintesi
 
-L'applicazione bloccava l'accesso non autorizzato con un redirect HTTP,
-ma includeva comunque i dati sensibili nel corpo della risposta prima
-del reindirizzamento. Manipolando l'ID nel proxy ho letto i dati del
-target.
+Se provavo ad aprire i dati di un altro utente, l'app mi rimandava indietro
+con un redirect. Nel corpo di quella risposta, però, i dati c'erano già.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** cambiando l'ID nell'URL, il browser seguiva il
-  redirect ma il body della risposta HTTP grezza in Burp conteneva già
-  i dati richiesti.
-- **Setup:** ricognizione da loggato e non loggato, poi modifica del
-  parametro ID verso l'utente target leggendo la risposta nel proxy
-  senza seguire il redirect.
+- **Osservazione:** cambiando l'ID nell'URL il browser seguiva il redirect, ma in Burp la
+  risposta conteneva già i dati che cercavo.
+- **Setup:** Ho iniziato facendo una ricognizione veloce su tutte le funzionalità
+  dell'applicazione sia da loggato sia da non loggato. Modificando l'URL e
+  osservando il traffico nel proxy, ho notato che la risposta HTTP generata
+  non applicava alcun controllo reale sui dati restituiti e permetteva di
+  recuperare le informazioni semplicemente inserendo l'ID target.
 
 ~~~text
 # Richiesta con ID target intercettata in Burp (no follow redirect)
 Risposta HTTP -> redirect, ma body valorizzato con i dati sensibili
 ~~~
 
-- **Nota:** il browser nasconde il body dei redirect; ispezionare
-  sempre la risposta HTTP completa in Burp Proxy o Repeater.
+- **Nota:** il browser non fa vedere il corpo dei redirect, quindi la risposta va
+  guardata intera in Burp Proxy o Repeater.
 
 ## Root Cause & Fix
 
-- **Causa:** esecuzione mancata di `exit`/interruzione dopo l'invio
-  dell'header di redirect e assenza di controllo autorizzativo sui dati
-  restituiti.
-- **Fix:** terminare immediatamente l'esecuzione dopo il redirect e
-  verificare i permessi lato server prima di leggere o inviare dati.
+- **Causa:** il server mandava il redirect ma continuava a preparare la pagina (mancava
+  un `exit`), e non controllava i permessi sui dati.
+- **Fix:** controllare i permessi prima di leggere i dati e fermare l'esecuzione
+  subito dopo il redirect.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei portali multi-tenant e nelle API legacy, un `302` o un errore UI
-> non esclude un leak reale: controllare sempre body e lunghezza della
-> risposta raw (senza redirect) quando si testano ID altrui.
+> Un `302` o un errore nella pagina non vuol dire che sia tutto bloccato.
+> Quando provo ID di altri guardo sempre corpo e lunghezza della risposta,
+> senza seguire il redirect.

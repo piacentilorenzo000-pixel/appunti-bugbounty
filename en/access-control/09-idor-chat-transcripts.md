@@ -18,18 +18,19 @@
 
 ## Summary
 
-The Live Chat served transcript files through predictable sequential
-URLs (`/download-transcript/<id>.txt`) with no ownership check. Swapping
-`2.txt` for `1.txt` exposed `carlos`'s plaintext password and led to
-account takeover.
+The Live Chat saved conversations in numbered files,
+`/download-transcript/<id>.txt`, that anyone could download. I changed
+`2.txt` to `1.txt`, found `carlos`'s password in plain text and logged into
+his account.
 
 ## Mechanism & Attack
 
-- **Observation:** during the very first chat session, *View transcript*
-  fetched `2.txt`, hinting that `1.txt` already existed in the same
-  public folder.
-- **Setup:** sent the download request to Burp Repeater and manually
-  replaced `2.txt` with `1.txt` without changing session state.
+- **Observation:** finding the way in was really easy: it was the first time I had written in
+  the chat, but the log file I downloaded already started from `2.txt`. So
+  there had to be at least one earlier file (`1.txt`), created before my
+  session and saved in the same public folder.
+- **Setup:** I sent the request to **Burp Repeater** and changed the URL path by hand,
+  replacing `2.txt` with `1.txt`.
 
 ~~~text
 # Baseline (*View transcript* on first chat)
@@ -40,20 +41,20 @@ Host: <lab-id>.web-security-academy.net
 GET /download-transcript/1.txt HTTP/2  -> 200 OK (carlos password)
 ~~~
 
-- **Note:** the server returned the file without validating the session
-  cookie or ownership of the chat transcript.
+- **Note:** the server gave me the file without looking at the session cookie or at
+  whose chat it was.
 
 ## Root Cause & Fix
 
-- **Cause:** sensitive files exposed via static sequential URLs
-  (`/download-transcript/<id>.txt`) with no server-side authorization.
-- **Fix:** enforce server-side ownership checks before serving files,
-  use high-entropy random identifiers (e.g., UUIDv4), and store private
-  transcripts outside public static web directories.
+- **Cause:** files with private data on numbered URLs
+  (`/download-transcript/<id>.txt`), with no check on who asks for them.
+- **Fix:** check on the server that the transcript belongs to whoever asks for it,
+  use random names (e.g. UUIDv4) and don't keep these files in a public web
+  folder.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> CSV exports, PDF invoices, ticket attachments, and support chat logs in
-> B2B SaaS apps often sit behind sequential paths or static storage—always
-> test `id - 1` or cross-account download URLs.
+> CSV exports, PDF receipts, ticket attachments and chat logs often work the
+> same way. I try `id - 1`, or I use one test account to download the other
+> one's file.

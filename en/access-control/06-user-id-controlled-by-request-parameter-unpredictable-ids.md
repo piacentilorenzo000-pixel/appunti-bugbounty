@@ -18,16 +18,15 @@
 
 ## Summary
 
-Even with unpredictable identifiers (UUIDs or random strings), the app
-leaked the target's ID in public HTTP responses and lacked backend
-authorization checks on the profile endpoint.
+User IDs were random (UUID style), so you couldn't guess them. But the app
+showed them on other public pages, and the profile didn't check permissions.
 
 ## Mechanism & Attack
 
-- **Observation:** the user ID could not be enumerated sequentially,
-  but it appeared in plaintext across other app responses.
-- **Setup:** systematically located where HTTP responses exposed user
-  IDs, then reused the leaked ID in the profile request.
+- **Observation:** the ID wasn't sequential, but it showed up in plain text in other pages
+  and HTTP responses of the app.
+- **Setup:** I looked for where the app showed the ID in its HTTP responses and used it
+  in the profile request.
 
 ~~~text
 # 1. Stop trying to guess UUIDs / random strings
@@ -35,19 +34,19 @@ authorization checks on the profile endpoint.
 # 3. Replay the target ID on the profile endpoint -> AuthZ bypass
 ~~~
 
-- **Note:** before trying to guess or brute-force an identifier, map
-  every endpoint where the application already discloses it.
+- **Note:** I struggled at first in this lab because I was thinking in a way that was
+  too linear and obvious, trying to predict or force the ID instead of
+  looking for where the app itself exposes it in the HTTP responses.
 
 ## Root Cause & Fix
 
-- **Cause:** relying on UUID unpredictability without backend AuthZ,
-  combined with exposing internal IDs in public responses.
-- **Fix:** enforce session authorization server-side on every profile
-  lookup and stop leaking unnecessary internal identifiers.
+- **Cause:** the only protection was that the UUID was hard to guess, but the app
+  showed it and the backend didn't check permissions.
+- **Fix:** check the session's permissions every time a profile is opened, and don't
+  show internal IDs when they aren't needed.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> UUIDv4 IDs do not stop BOLA when they leak inside mentions, comments,
-> share links, webhooks, or list APIs—finding the leak source turns it
-> straight into cross-account access.
+> A UUIDv4 isn't enough to stop a BOLA. First I look for where the app shows
+> it: comments, mentions, share URLs, webhooks, APIs that return lists.

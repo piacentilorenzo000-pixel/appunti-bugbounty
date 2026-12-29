@@ -18,18 +18,18 @@
 
 ## Summary
 
-Access control trusted the HTTP `Referer` header instead of verifying
-server-side role permissions. Capturing the admin-flow `GET` downgrade
-request and swapping `downgrade` for `upgrade` in Repeater with
-`wiener`'s session promoted the account to admin.
+The server decided if I could change roles by looking at the `Referer`
+header, not at my permissions. I took the `downgrade` request, wrote
+`upgrade` instead and promoted `wiener`.
 
 ## Mechanism & Attack
 
-- **Observation:** reusing Lab 12's symmetry approach, downgrading
-  `wiener` from the admin view issued a `GET` request.
-- **Setup:** sent the intercepted `GET` downgrade request to Repeater
-  and flipped `downgrade` to `upgrade` under `wiener`'s standard
-  session.
+- **Observation:** I used the same logic as in Lab 12: I promoted myself to admin from the
+  admin account, then downgraded `wiener` to map the opposite request. The
+  call was a `GET`.
+- **Setup:** by changing the parameter from `downgrade` to `upgrade` directly in
+  Repeater with the normal user's session, I managed to promote `wiener` to
+  admin.
 
 ~~~text
 # 1. Mapped inverse action (downgrade) from admin flow -> GET method
@@ -37,19 +37,19 @@ request and swapping `downgrade` for `upgrade` in Repeater with
 downgrade  ->  upgrade  (account promoted to administrator)
 ~~~
 
-- **Note:** mapping inverse actions quickly exposes unusual HTTP
-  methods (`GET`) and checks tied only to navigation origin.
+- **Note:** the lab was really easy to finish this way, so I'll use the extra time to
+  study the mechanisms behind it better.
 
 ## Root Cause & Fix
 
-- **Cause:** authorization relied on the `Referer` header or expected
-  navigation path, both trivially spoofed by the client.
-- **Fix:** never base AuthZ on `Referer`; always verify authentication
-  and authoritative server-side roles for every action.
+- **Cause:** the permission depended on `Referer`, a header that whoever sends the
+  request can write as they like.
+- **Fix:** don't use `Referer` to decide permissions, and check login and role on the
+  server for every action.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In legacy admin panels and internal endpoints, `Referer`-based checks
-> or UI-only assumptions break immediately once an inverse request is
-> replayed. Bonus time saved goes toward reviewing the underlying logic.
+> In older internal panels the check is sometimes only on `Referer` or in
+> the interface. I take the opposite action, send it back changed and see if
+> it goes through.

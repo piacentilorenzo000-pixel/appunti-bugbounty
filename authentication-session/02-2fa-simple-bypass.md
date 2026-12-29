@@ -18,18 +18,16 @@
 
 ## Sintesi
 
-Il server emetteva una sessione già valida subito dopo il primo step
-(`POST /login`), senza verificare che l'utente avesse completato il
-secondo fattore su `/login2`. Richiedendo direttamente
-`GET /my-account?id=carlos` la 2FA veniva saltata del tutto.
+Dopo il primo passaggio (`POST /login`) ero già dentro. Il server non
+controllava che avessi messo il codice su `/login2`, quindi con `GET
+/my-account?id=carlos` la 2FA si saltava.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** superato il primo login, il reindirizzamento verso
-  `/login2` era solo un passaggio del flusso, non un blocco enforced
-  sugli endpoint protetti.
-- **Setup:** autenticazione al primo step (`POST /login`), poi navigazione
-  o richiesta diretta verso `/my-account?id=carlos` saltando `/login2`.
+- **Osservazione:** dopo il primo login il sito mandava a `/login2`, ma era solo un redirect:
+  le altre pagine si aprivano lo stesso.
+- **Setup:** ho fatto il primo passaggio (`POST /login`) e poi ho aperto direttamente
+  `/my-account?id=carlos`, senza passare da `/login2`.
 
 ~~~text
 # 1. Login primo step (POST /login) -> sessione già emessa
@@ -37,21 +35,18 @@ secondo fattore su `/login2`. Richiedendo direttamente
 GET /my-account?id=carlos  -> accesso senza completare 2FA
 ~~~
 
-- **Nota:** sui flussi multi-step verificare sempre ogni pagina protetta
-  dopo il solo step 1, prima di assumere che la 2FA regga.
+- **Nota:** quando il login ha più passaggi, dopo il primo provo ad aprire le pagine
+  protette prima di dire che la 2FA funziona.
 
 ## Root Cause & Fix
 
-- **Causa:** la sessione veniva promossa a completamente autenticata
-  prima della verifica 2FA, e gli endpoint interni non controllavano
-  lo stato MFA della sessione.
-- **Fix:** rilasciare la sessione autenticata (o il flag `mfa_verified`)
-  solo dopo la validazione del secondo fattore e verificarlo su ogni
-  route protetta.
+- **Causa:** la sessione era già valida prima del codice 2FA e le pagine interne non
+  controllavano se era stato inserito.
+- **Fix:** dare la sessione completa (o il flag `mfa_verified`) solo dopo il codice,
+  e controllarla su ogni pagina protetta.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei SaaS con MFA/SSO opzionale o step-up su azioni critiche, basta che
-> una singola API o vista legacy dimentichi il check `mfa_verified` per
-> aggirare l'intero secondo fattore.
+> Basta una sola API o una vecchia pagina che non controlla `mfa_verified` e
+> la 2FA non serve più. Per questo vanno provate una per una.

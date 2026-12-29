@@ -18,22 +18,18 @@
 
 ## Sintesi
 
-Aggiungendo la giacca al carrello, il form `POST /cart` trasmetteva
-direttamente il parametro `price` dal client senza validazione lato
-server. Impostando `price=1` in Burp Repeater (`302 Found` su
-`/product?productId=1`), il prodotto è entrato nel carrello a un
-centesimo (`$0,01`) permettendo di chiudere l'ordine.
+Quando aggiungevo la giacca al carrello, il browser mandava anche il prezzo
+(`price`) nella `POST /cart` e il server lo prendeva per buono. Con
+`price=1` in Repeater (`302 Found` su `/product?productId=1`) la giacca è
+finita nel carrello a un centesimo (`$0,01`) e ho chiuso l'ordine.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** intercettando l'aggiunta al carrello della giacca
-  (`productId=1`), nel body `application/x-www-form-urlencoded`
-  spiccava il campo `price` controllato dal browser (valore originale
-  in centesimi per la giacca: `133700`, ossia `$1.337,00`).
-- **Setup:** richiesta inviata in Repeater modificando solo il
-  parametro `price=1` (lasciando invariati `productId=1`,
-  `redir=PRODUCT` e `quantity=1`), poi completamento dell'ordine dal
-  carrello.
+- **Osservazione:** nel body della richiesta per la giacca (`productId=1`) c'era `price`, in
+  centesimi: `133700`, cioè `$1.337,00`. Il body era
+  `application/x-www-form-urlencoded`.
+- **Setup:** in Repeater ho cambiato solo `price=1`, lasciando `productId=1`,
+  `redir=PRODUCT` e `quantity=1`. Poi ho completato l'ordine dal carrello.
 
 ~~~text
 POST /cart HTTP/2
@@ -48,22 +44,19 @@ productId=1&redir=PRODUCT&quantity=1&price=1
 # Location: /product?productId=1
 ~~~
 
-- **Nota:** il server ha accettato `price=1` senza confrontarlo con il
-  listino interno. Usare sempre `1` (positivo minimo) al primo test
-  prima di provare `0` o valori negativi.
+- **Nota:** il server ha accettato `price=1` senza confrontarlo con il suo listino. Al
+  primo test conviene usare `1`, e solo dopo provare `0` o valori negativi.
 
 ## Root Cause & Fix
 
-- **Causa:** il back-end si fida di un valore critico (`price`) inviato
-  dal client nei parametri del form invece di leggerlo dal database.
-- **Fix:** accettare dal client solo `productId` e `quantity` (interi
-  positivi validati) e ricavare il prezzo autorevole esclusivamente
-  lato server al momento dell'aggiunta al carrello e del checkout.
+- **Causa:** il server si fida del `price` mandato dal client invece di leggerlo dal
+  database.
+- **Fix:** accettare dal client solo `productId` e `quantity` (interi positivi) e
+  prendere il prezzo dal database, sia nel carrello sia al checkout.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei flussi di upgrade piano, acquisto add-on, preventivi o carrelli
-> e-commerce B2B, verificare sempre se la `POST` iniziale invia campi
-> come `price`, `amount`, `unit_cost`, `currency` o `tier_price`: anche
-> se `hidden` nel DOM, possono alterare il totale fatturato.
+> In upgrade di piano, add-on, preventivi e carrelli guardo se la prima
+> `POST` manda `price`, `amount`, `unit_cost`, `currency` o `tier_price`.
+> Anche se nella pagina sono `hidden`, possono cambiare il totale.

@@ -18,18 +18,18 @@
 
 ## Summary
 
-The front-end blocked `/admin` by checking the request line, while the
-back-end trusted the `X-Original-URL` header. Sending
-`GET /?username=carlos` with `X-Original-URL: /admin/delete` in
-Repeater deleted `carlos`.
+The front-end blocked `/admin` by looking only at the first line of the
+request, but the back-end listened to the `X-Original-URL` header. With `GET
+/?username=carlos` and `X-Original-URL: /admin/delete` I deleted `carlos`.
 
 ## Mechanism & Attack
 
-- **Observation:** direct `/admin` requests were denied by the proxy,
-  whereas `GET /` with `X-Original-URL: /admin` returned the admin HTML
-  exposing `/admin/delete?username=carlos`.
-- **Setup:** split path from query string—keep query params in the
-  request line and only the route path inside `X-Original-URL`.
+- **Observation:** `/admin` was blocked directly. With `GET /` and `X-Original-URL: /admin` I
+  got the panel's HTML instead, and in there I found
+  `/admin/delete?username=carlos`.
+- **Setup:** query string parameters (e.g. `?username=carlos`) always go in the **first
+  line of the HTTP request** (`GET /?username=carlos HTTP/2`), and the
+  `X-Original-URL` header only gets the path.
 
 ~~~text
 # 1. Verify admin panel bypass
@@ -41,21 +41,22 @@ GET /?username=carlos HTTP/2
 X-Original-URL: /admin/delete          -> carlos deleted
 ~~~
 
-- **Note:** keep Repeater headers clean (no quotes or leftover HTML)
-  and never place `?username=...` inside `X-Original-URL`.
+- **Note:** since it was my first *Practitioner* lab, I took some time to read and get
+  used to the new concepts (front-end/back-end architecture) and to the
+  right syntax for HTTP headers in Burp Repeater (no quotes or leftover
+  HTML).
 
 ## Root Cause & Fix
 
-- **Cause:** access control enforced only at the front-end proxy using
-  the request line, while the back-end blindly honored untrusted
-  `X-Original-URL` headers to override internal routing.
-- **Fix:** enforce authorization directly on the back-end application
-  and strip/overwrite internal routing headers (`X-Original-URL`,
-  `X-Rewrite-URL`, etc.) at the reverse proxy.
+- **Cause:** only the front-end did the check, while the back-end accepted
+  `X-Original-URL` from anyone and switched page.
+- **Fix:** check permissions on the back-end too, and make the reverse proxy strip
+  headers like `X-Original-URL` and `X-Rewrite-URL` when they come from
+  outside.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In SaaS stacks behind API gateways or reverse proxies, routing override
-> headers (`X-Original-URL`, `X-Rewrite-URL`) bypass edge policies and
-> reach internal endpoints whenever AuthZ is not enforced server-side.
+> If there's a gateway or reverse proxy in front of the app blocking a page,
+> I try `X-Original-URL` and `X-Rewrite-URL`: if the check is only there,
+> you can skip it.

@@ -18,20 +18,18 @@
 
 ## Sintesi
 
-Il coupon di benvenuto `SIGNUP30` (30% di sconto) è riutilizzabile su
-ogni ordine e si applica anche all'acquisto delle gift card. Comprando
-gift card scontate e riscattandole al valore nominale pieno tramite
-Burp Intruder, il credito sale fino a coprire `Lightweight "l33t"
+Il coupon `SIGNUP30` (30% di sconto) si poteva usare a ogni ordine, anche
+sulle gift card. Le compravo scontate e le riscattavo a prezzo pieno con
+Burp Intruder, finché il credito non è bastato per la `Lightweight "l33t"
 Leather Jacket` (totale `$935.90` con `SIGNUP30`, `-$401.10`).
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** il codice `SIGNUP30` non è monouso e riduce il
-  prezzo delle gift card pur mantenendone intatto il valore al riscatto.
-- **Setup:** acquisto ciclico di gift card da `$10` con sconto `SIGNUP30`,
-  raccolta dei codici e invio in Burp Intruder (attacco *Sniper*,
-  *Simple list*, 91 payload) verso `POST /gift-card` fino a raggiungere
-  il credito necessario per l'ordine finale.
+- **Osservazione:** `SIGNUP30` non era monouso, e la gift card scontata valeva comunque il
+  prezzo pieno quando la riscattavo.
+- **Setup:** ho comprato più volte gift card da `$10` con `SIGNUP30`, ho raccolto i
+  codici e li ho mandati con Intruder (*Sniper*, *Simple list*, 91 payload)
+  a `POST /gift-card` fino ad avere abbastanza credito.
 
 ```http
 POST /gift-card HTTP/2
@@ -49,6 +47,6 @@ csrf=<csrf-token>&gift-card=<gift-card-code>
 
 ## Prevenzione e Note VDP
 
-- Escludere le gift card dagli sconti promozionali, legare i coupon di
-  registrazione a un solo utilizzo per account e verificare la
-  coerenza tra importo pagato e valore accreditato sul ledger.
+- Non far usare gli sconti sulle gift card, permettere il coupon di
+  registrazione una volta sola per account e controllare che il credito dato
+  corrisponda a quello pagato.

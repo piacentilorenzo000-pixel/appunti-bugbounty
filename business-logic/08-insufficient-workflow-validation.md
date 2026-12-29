@@ -18,20 +18,18 @@
 
 ## Sintesi
 
-Il flusso di acquisto non lega l'autorizzazione di spesa allo stato
-effettivo del carrello al momento della conferma: completando prima un
-ordine entro il budget e poi sostituendo nel carrello l'articolo con
-`Lightweight "l33t" Leather Jacket`, la conferma finale accetta il
-nuovo contenuto sul lato sessione.
+Il server non ricontrollava il carrello quando confermava l'ordine. Ho
+comprato un articolo che potevo permettermi, poi ho messo nel carrello la
+`Lightweight "l33t" Leather Jacket` e ho rimandato la conferma: è passata.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** il checkout e il carrello condividono la stessa
-  sessione senza ri-verificare il totale contro il credito residuo.
-- **Setup:** acquisto iniziale di un articolo nel budget, analisi del
-  flusso `POST /cart/checkout` e invio a Repeater della `GET
-  /cart/order-confirmation` che segue, sostituzione del prodotto nel
-  carrello con la giacca e conferma finale.
+- **Osservazione:** checkout e carrello usavano la stessa sessione, ma il totale non veniva
+  riconfrontato con il credito rimasto.
+- **Setup:** ho comprato un articolo nel budget, ho guardato il flusso di `POST
+  /cart/checkout` e ho mandato in Repeater la `GET /cart/order-confirmation`
+  che viene dopo. Poi ho messo la giacca nel carrello e ho rimandato quella
+  conferma.
 
 ```http
 GET /cart/order-confirmation HTTP/2
@@ -45,5 +43,5 @@ Host: <lab-id>.web-security-academy.net
 
 ## Prevenzione e Note VDP
 
-- Ricalcolare e verificare credito, prezzo e integrità del carrello in
-  modo atomico sul server immediatamente prima della conferma ordine.
+- Ricontrollare credito, prezzo e contenuto del carrello sul server, nello
+  stesso momento in cui si conferma l'ordine.

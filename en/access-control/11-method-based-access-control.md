@@ -18,19 +18,17 @@
 
 ## Summary
 
-Access control on `/admin-roles` blocked only `POST` (`401 Unauthorized`),
-while the controller accepted the same parameters over `GET` in the
-query string. Converting the method in Repeater promoted `wiener` using
+On `/admin-roles` the server only blocked `POST` (`401 Unauthorized`), but
+the same action also worked with `GET`. That's how I promoted `wiener` using
 `carlos`'s session.
 
 ## Mechanism & Attack
 
-- **Observation:** as `administrator:admin`, role upgrades sent
-  `POST /admin-roles` with `username=...&action=upgrade`. With
-  `carlos:montoya`'s active cookie, `POST` returned `401`.
-- **Setup:** used `Change request method` (`POST` -> `GET`) in Burp
-  Repeater to move parameters into the query string with `carlos`'s
-  cookie.
+- **Observation:** as `administrator:admin`, the promotion sent `POST /admin-roles` with
+  `username=...&action=upgrade`. With `carlos:montoya`'s cookie the same
+  `POST` gave `401`.
+- **Setup:** in Repeater, right click and `Change request method` (`POST` -> `GET`):
+  the parameters move to the query string, with `carlos`'s active cookie.
 
 ~~~text
 # Baseline POST with carlos cookie -> 401 Unauthorized
@@ -40,21 +38,26 @@ Host: <lab-id>.web-security-academy.net
 Cookie: session=<active-carlos-cookie>
 ~~~
 
-- **Note:** after switching accounts, check the `Cookie` header in
-  Repeater first (the invalidated admin cookie triggered `Set-Cookie`
-  on every response) before questioning the attack idea.
+- **Note:** I had the right idea straight away — going from `POST` to `GET` and moving
+  the parameters to the *query string* — and the request was written
+  correctly, but I kept getting `401 Unauthorized`. Looking at the solution
+  I saw that my logic was right and that I was only stuck on a slip: after
+  logging out of `administrator` to log in as `carlos`, the Repeater tab
+  still had the old admin cookie, already invalidated by the server (every
+  response came with a new `Set-Cookie` header). As soon as I pasted
+  `carlos`'s active cookie, the request worked first time.
 
 ## Root Cause & Fix
 
-- **Cause:** AuthZ rule bound to `(endpoint, HTTP method)` blocking
-  only `POST`, on a *parameter-agnostic* controller executing the same
-  logic on `GET`.
-- **Fix:** enforce authorization at the function/resource level
-  regardless of HTTP verb and explicitly disable unused HTTP methods.
+- **Cause:** the permission was only checked on `POST`, but the code behind it was
+  *parameter-agnostic*: it also read the parameters from a `GET` and did the
+  same thing.
+- **Fix:** check permissions on the action, whatever the HTTP method, and turn off
+  the methods you don't need.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> On *parameter-agnostic* controllers and legacy APIs behind edge rules,
-> always test `GET` alongside `PUT`/`PATCH` on state-changing routes with
-> a low-privileged account—and verify the live session cookie first.
+> When an action is blocked on `POST`, I try it again with `GET`, `PUT` and
+> `PATCH` from a normal account. But first I check I have the right cookie
+> in Repeater.

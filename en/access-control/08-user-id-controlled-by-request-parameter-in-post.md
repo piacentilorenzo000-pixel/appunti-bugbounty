@@ -18,16 +18,15 @@
 
 ## Summary
 
-The password-update `POST` request trusted a client-supplied user
-identifier. Setting the exact value expected by the application
-(`administrator`) in Burp Repeater solved the lab.
+The `POST` request that updates the password trusted a field I could change.
+With the exact value, `administrator`, the lab was solved.
 
 ## Mechanism & Attack
 
-- **Observation:** inspected the password-update `POST` request via
-  `Proxy -> HTTP history -> Repeater`.
-- **Setup:** dropped unrelated method/host tweaks and updated only the
-  relevant identifier field with the exact value `administrator`.
+- **Observation:** I started from the password update `POST` in Burp (`Proxy -> HTTP history
+  -> Repeater`).
+- **Setup:** I dropped the tests on method and host, which had nothing to do with it,
+  and only changed the right field to `administrator`.
 
 ~~~text
 # Noise avoided during testing
@@ -39,20 +38,21 @@ Switching protocols traffic -> 101 Switching Protocols
 POST password update -> target field set to administrator
 ~~~
 
-- **Note:** stalled 40 min typing `admin` instead of `administrator`.
-  Always verify exact spelling and expected format before spinning up
-  complex hypotheses.
+- **Note:** I was stuck for 40 minutes because I kept writing `admin` instead of
+  `administrator`. Lesson learned: always check the exact spelling before
+  making complex guesses in Repeater. Keep the baseline clean in Repeater
+  and change one thing at a time.
 
 ## Root Cause & Fix
 
-- **Cause:** backend updated the account specified in the `POST` body
-  without binding it to the authenticated session user.
-- **Fix:** derive the target account strictly from server-side session
-  state and ignore user identifiers sent in the request body.
+- **Cause:** the server changed the password of the account written in the `POST`,
+  without checking it was the one in the session.
+- **Fix:** take the account from the session and ignore the username that comes in
+  the body.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> On state-changing endpoints (`POST`/`PATCH` for password, email, or
-> roles), testing the exact expected identifier keeps valid BOLA/ATO
-> hypotheses from looking like false negatives.
+> On requests that change passwords, emails or roles (`POST`/`PATCH`) the
+> value has to be exact, like `administrator` or a real org ID. If it's
+> wrong, an account takeover that works looks like a failed attempt.

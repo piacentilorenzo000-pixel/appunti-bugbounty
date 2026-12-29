@@ -18,18 +18,17 @@
 
 ## Summary
 
-The application reuses the same key and block cipher for both the
-authentication cookie (`stay-logged-in`) and the notification
-banner cookie (`notification`). Submitting a crafted email in the
-comment form turns the app into an encryption oracle; stripping the
-raw prefix bytes lets us forge a valid `stay-logged-in` cookie.
+The site used the same key and the same block cipher for the login cookie
+(`stay-logged-in`) and for the message one (`notification`). With an email
+made on purpose in the comment form you get the site to encrypt what you
+want, cut off the first bytes of the fixed prefix and put the result in
+`stay-logged-in`.
 
-Closed via Rana Khalil's walkthrough: I currently lack the applied
-crypto basics to redo it solo and will not spend more time on it,
-as this exact bug is rare on modern SaaS (opaque server-side
-sessions, signed JWTs, or AES-GCM). The useful skill retained is
-recognizing at a glance when two opaque tokens share the same
-encryption format.
+Solved with Rana Khalil's video walkthrough: right now I don't have the
+applied cryptography basics to redo it on my own, and I choose not to put
+more time into it because it's rare in modern SaaS (opaque server-side
+sessions, signed JWTs or AES-GCM). I still take home the eye for noticing
+when two different values are encrypted the same way.
 
 ## Mechanism & Attack
 
@@ -65,10 +64,10 @@ Cookie: stay-logged-in=<forged-stay-logged-in>
 
 ## Prevention & VDP Notes
 
-* **Prevention:** Use authenticated encryption (e.g., AES-GCM) or
-  HMAC, isolate keys per feature, and prefer opaque server-side
-  sessions.
-* **VDP note:** Avoid burning time on manual AES block cutting; on
-  real targets, quickly check in `Decoder` whether tokens across
-  different features share a format and distinguish encoding,
-  encryption, and signing.
+- **Prevention:** use authenticated encryption (e.g. AES-GCM) or HMAC,
+  different keys for different features and, if possible, sessions saved on
+  the server.
+- **VDP note:** don't waste time on AES padding/block cutting by hand; on
+  real targets check in `Decoder` straight away if two tokens from different
+  features have the same format, and whether they are only encoded,
+  encrypted or signed.

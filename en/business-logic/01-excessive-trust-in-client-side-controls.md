@@ -18,20 +18,18 @@
 
 ## Summary
 
-Adding the jacket to the cart sent the `price` parameter directly from
-the client on `POST /cart` without server-side validation. Changing it
-to `price=1` in Burp Repeater (`302 Found` to `/product?productId=1`)
-added the item for one cent (`$0.01`), allowing checkout to succeed.
+When I added the jacket to the cart, the browser also sent the price
+(`price`) in `POST /cart` and the server took it as good. With `price=1` in
+Repeater (`302 Found` to `/product?productId=1`) the jacket went into the
+cart for one cent (`$0.01`) and I finished the order.
 
 ## Mechanism & Attack
 
-- **Observation:** intercepting the add-to-cart call for the jacket
-  (`productId=1`) revealed a browser-controlled `price` field inside
-  the `application/x-www-form-urlencoded` body (in cents: `133700`,
-  i.e., `$1,337.00`).
-- **Setup:** replayed the request in Repeater changing only `price=1`
-  (keeping `productId=1`, `redir=PRODUCT`, and `quantity=1`), then
-  placed the order from the cart.
+- **Observation:** the request body for the jacket (`productId=1`) had `price` in cents:
+  `133700`, so `$1,337.00`. The body was
+  `application/x-www-form-urlencoded`.
+- **Setup:** in Repeater I only changed `price=1`, leaving `productId=1`,
+  `redir=PRODUCT` and `quantity=1`. Then I finished the order from the cart.
 
 ~~~text
 POST /cart HTTP/2
@@ -46,22 +44,20 @@ productId=1&redir=PRODUCT&quantity=1&price=1
 # Location: /product?productId=1
 ~~~
 
-- **Note:** the server accepted `price=1` without verifying it against
-  its catalog. Testing `1` first is a clean baseline check before
-  probing `0` or negative numbers.
+- **Note:** the server accepted `price=1` without comparing it with its own price
+  list. For the first test it's better to use `1`, and only then try `0` or
+  negative values.
 
 ## Root Cause & Fix
 
-- **Cause:** the backend trusted a critical client-supplied parameter
-  (`price`) from the form body instead of looking it up server-side.
-- **Fix:** accept only `productId` and `quantity` (validated positive
-  integers) from the client, and resolve authoritative pricing strictly
-  on the server at cart and checkout time.
+- **Cause:** the server trusts the `price` sent by the client instead of reading it
+  from the database.
+- **Fix:** only accept `productId` and `quantity` (positive integers) from the client
+  and take the price from the database, both in the cart and at checkout.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In B2B plan upgrades, add-on purchases, quote forms, or checkout APIs,
-> always check whether the initial `POST` carries `price`, `amount`,
-> `unit_cost`, `currency`, or `tier_price`: even `hidden` DOM inputs can
-> rewrite the final invoice total.
+> In plan upgrades, add-ons, quotes and carts I check if the first `POST`
+> sends `price`, `amount`, `unit_cost`, `currency` or `tier_price`. Even if
+> they are `hidden` on the page, they can change the total.

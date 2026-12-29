@@ -18,16 +18,15 @@
 
 ## Summary
 
-The admin panel used a randomized path, but the full URL was
-embedded in client-side HTML/JS. After extracting it from HTTP
-history or DevTools, I accessed the panel and deleted `carlos`.
+The admin panel URL looked random, but it was written in the page's HTML/JS
+code. I found it and deleted `carlos`.
 
 ## Mechanism & Attack
 
-- **Observation:** reviewing HTML/JS responses revealed a hardcoded
-  reference to `/admin-...`.
-- **Setup:** inspected client code via Burp HTTP history and
-  DevTools, then navigated directly to the discovered URL.
+- **Observation:** nothing useful at first sight, but the HTML/JS response contained the path
+  `/admin-...`.
+- **Setup:** looked through HTML and JS (HTTP history / DevTools), found the path
+  `/admin-...` and deleted `carlos`.
 
 ~~~text
 # Client-side HTML / JavaScript inspection
@@ -36,19 +35,20 @@ GET /admin-... -> 200 OK (admin panel accessible)
 # Final action: delete user carlos
 ~~~
 
-- **Note:** anything shipped to the browser is user-readable; keep
-  Burp HTTP history from hiding `js` responses during recon.
+- **Note:** client-side code can be read; a random URL doesn't replace a permission
+  check on the server. In Burp it's better to remove the `js` filter if it's
+  on.
 
 ## Root Cause & Fix
 
-- **Cause:** reliance on security through obscurity with a random
-  URL leaked to the client and no server-side role verification.
-- **Fix:** enforce server-side AuthZ on every privileged route and
-  keep internal routes out of public client-side bundles.
+- **Cause:** the panel was only protected by a URL that was hard to guess, but that URL
+  was in the code sent to the browser.
+- **Fix:** check permissions on the server for admin pages and don't put admin paths
+  or flags in code that reaches the client.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> Modern SPA JavaScript bundles routinely expose admin routes, hidden
-> feature flags, and legacy endpoints—turning missing backend role
-> checks into high-impact privilege flaws.
+> In SaaS apps the `.js` files are public and you often find admin pages,
+> feature flags and old endpoints in them. They become a real problem when
+> the backend doesn't check the role.

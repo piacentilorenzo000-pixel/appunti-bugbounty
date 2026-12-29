@@ -18,37 +18,36 @@
 
 ## Summary
 
-The app blocked unauthorized access with an HTTP redirect, yet still
-included sensitive data in the response body before redirecting.
-Tampering with the ID in the proxy revealed the target's data.
+If I tried to open another user's data, the app sent me back with a
+redirect. But the data was already in the body of that response.
 
 ## Mechanism & Attack
 
-- **Observation:** changing the ID in the URL made the browser follow
-  the redirect, while the raw HTTP response body in Burp already held
-  the requested data.
-- **Setup:** quick recon logged in and out, then swapped the ID to the
-  target account and inspected the raw proxy response without following
-  the redirect.
+- **Observation:** when I changed the ID in the URL the browser followed the redirect, but in
+  Burp the response already had the data I was looking for.
+- **Setup:** I started with a quick look at every feature of the app, both logged in
+  and logged out. Changing the URL and watching the traffic in the proxy, I
+  noticed that the HTTP response had no real check on the data it returned,
+  so putting in the target ID was enough to read it.
 
 ~~~text
 # Request with target ID intercepted in Burp (no follow redirect)
 HTTP response -> redirect, body still populated with sensitive data
 ~~~
 
-- **Note:** browsers hide redirect bodies; always inspect the raw HTTP
+- **Note:** the browser doesn't show the body of a redirect, so look at the whole
   response in Burp Proxy or Repeater.
 
 ## Root Cause & Fix
 
-- **Cause:** failing to halt execution after sending the redirect
-  header, combined with missing authorization before returning data.
-- **Fix:** stop execution immediately after issuing a redirect and
-  enforce server-side permission checks before querying or emitting data.
+- **Cause:** the server sent the redirect but kept building the page (an `exit` was
+  missing), and it didn't check permissions on the data.
+- **Fix:** check permissions before reading the data and stop right after the
+  redirect.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In multi-tenant SaaS apps and legacy controllers, a redirect or blocked
-> UI screen does not prove protection—always inspect raw body and length
-> (no auto-redirect) when swapping object IDs.
+> A `302` or an error on the page doesn't mean everything is blocked. When I
+> try other people's IDs I always look at the body and length of the
+> response, without following the redirect.

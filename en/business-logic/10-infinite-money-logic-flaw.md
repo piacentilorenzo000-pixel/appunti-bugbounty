@@ -18,19 +18,18 @@
 
 ## Summary
 
-The `SIGNUP30` welcome coupon (30% off) can be reused on every order,
-including gift card purchases. Buying discounted gift cards and
-redeeming them at full face value via Burp Intruder grows store credit
-until it covers `Lightweight "l33t" Leather Jacket` (`$935.90` total
-with `SIGNUP30`, `-$401.10`).
+The `SIGNUP30` coupon (30% off) could be used on every order, gift cards
+included. I bought them discounted and redeemed them at full value with Burp
+Intruder, until I had enough credit for the `Lightweight "l33t" Leather
+Jacket` (total `$935.90` with `SIGNUP30`, `-$401.10`).
 
 ## Mechanism & Attack
 
-- **Observation:** `SIGNUP30` is not single-use and discounts gift
-  cards while redemption still credits their full nominal value.
-- **Setup:** repeatedly purchased `$10` gift cards with `SIGNUP30`, loaded
-  91 codes into Burp Intruder (*Sniper* attack, *Simple list*) against
-  `POST /gift-card`, and redeemed until reaching the target balance.
+- **Observation:** `SIGNUP30` wasn't single use, and a discounted gift card was still worth
+  the full price when I redeemed it.
+- **Setup:** I bought `$10` gift cards several times with `SIGNUP30`, collected the
+  codes and sent them with Intruder (*Sniper*, *Simple list*, 91 payloads)
+  to `POST /gift-card` until I had enough credit.
 
 ```http
 POST /gift-card HTTP/2
@@ -48,6 +47,5 @@ csrf=<csrf-token>&gift-card=<gift-card-code>
 
 ## Prevention & VDP Notes
 
-- Exclude gift cards from promo discounts, enforce single-use coupon
-  redemption per account server-side, and track paid vs. credited
-  value on the ledger.
+- Don't let discounts apply to gift cards, allow the signup coupon only once
+  per account and check that the credit given matches what was paid.

@@ -18,21 +18,19 @@
 
 ## Sintesi
 
-L'endpoint `POST /my-account/change-password` gestisce sia gli utenti
-standard sia il reset lato amministratore, ma assume che l'assenza del
-parametro `current-password` identifichi una richiesta privilegiata.
-Rimuovendo quel parametro e cambiando `username` da `wiener` ad
-`administrator`, è possibile impostare una nuova password arbitraria,
-accedere al pannello admin ed eliminare `carlos`.
+`POST /my-account/change-password` era usato sia dagli utenti sia dagli
+admin. Se mancava `current-password`, il server pensava che la richiesta
+arrivasse da un admin. Ho tolto quel parametro, ho cambiato `username` da
+`wiener` ad `administrator`, ho messo una password mia e dal pannello admin
+ho eliminato `carlos`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** il backend accetta richieste di cambio password
-  contenenti solo la nuova password (senza verificare quella attuale).
-- **Setup:** inviata `POST /my-account/change-password` in Repeater,
-  rimosso `current-password`, modificato `username=administrator` e
-  impostati `new-password-1` e `new-password-2` con un valore noto;
-  poi login come `administrator` e cancellazione di `carlos` da `/admin`.
+- **Osservazione:** il server cambiava la password anche senza quella attuale.
+- **Setup:** in Repeater, su `POST /my-account/change-password`, ho tolto
+  `current-password`, ho messo `username=administrator` e la stessa password
+  in `new-password-1` e `new-password-2`. Poi login come `administrator` ed
+  eliminato `carlos` da `/admin`.
 
 ```http
 POST /my-account/change-password HTTP/2
@@ -49,6 +47,6 @@ csrf=<csrf-token>&username=administrator&new-password-1=<nuova-password>&new-pas
 
 ## Prevenzione e Note VDP
 
-- Separare gli endpoint di cambio password utente da quelli di reset
-  amministrativo e verificare sempre ruolo e identità dalla sessione
-  lato server, mai dalla presenza o assenza di parametri nella request.
+- Tenere separati il cambio password dell'utente e il reset fatto
+  dall'admin, e controllare ruolo e identità dalla sessione, mai da un
+  parametro che c'è o non c'è.

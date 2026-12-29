@@ -2,18 +2,18 @@
 
 # Server-Side Parameter Pollution (SSPP) & Mappatura API
 
-> **Obiettivo:** manipolare le richieste HTTP interne generate dal back-end iniettando sintassi URL codificata e sfruttare i messaggi di errore dell'API per ricostruire parametri e campi nascosti.
+> **Obiettivo:** cambiare le richieste HTTP interne del back-end mettendo sintassi URL codificata in un campo, e usare i messaggi di errore dell'API per trovare parametri e campi nascosti.
 
 ## Come funziona il flusso interno
 
-Nelle applicazioni moderne, l'endpoint pubblico contattato dal browser spesso non interroga direttamente il database, ma agisce da intermediario verso una micro-API privata:
+Spesso l'endpoint pubblico che chiama il browser non parla direttamente con il database, ma passa la richiesta a una micro-API privata:
 
     [Client]     POST /forgot-password   -->   username = mario
                                                     |
                                                     v  (concatenazione non filtrata)
     [Back-end]   GET /internal/user?name=mario&role=user   -->   [Micro-API Interna]
 
-Se il server intermedio incolla l'input dell'utente dentro la query string senza sanitizzarlo o codificarlo, è possibile alterare la struttura della chiamata interna.
+Se il server intermedio incolla l'input dell'utente dentro la query string senza pulirlo o codificarlo, posso cambiare la chiamata interna.
 
 ## Sintassi URL chiave (sempre URL-encoded)
 

@@ -18,21 +18,18 @@
 
 ## Summary
 
-Registration validates and delivers mail using the full address, but
-the backend silently truncates the stored email to 255 characters. By
-sending `255 - 17 = 238` prefix characters followed by
-`@dontwannacry.com.<your-subdomain>`, confirmation still arrives on
-the controlled mail server while the stored value ends with
-`@dontwannacry.com`, granting admin privileges.
+At registration the confirmation email went to the full address, but the
+site only saved the first 255 characters. I used a prefix of `255 - 17 =
+238` characters followed by `@dontwannacry.com.<your-subdomain>`: the
+confirmation came to me, but the saved email ended with `@dontwannacry.com`
+and gave me admin permissions.
 
 ## Mechanism & Attack
 
-- **Observation:** submitting an oversized local-part before `@`
-  causes no error, yet the account page displays the email truncated
-  at **255 characters**.
-- **Setup:** measured `@dontwannacry.com` (17 chars), prepended `238`
-  padding chars (`255 - 17`), and appended the attacker-controlled
-  email subdomain to receive the verification link.
+- **Observation:** a very long email before the `@` gave no error, but in the profile it
+  showed up cut at **255 characters**.
+- **Setup:** I counted `@dontwannacry.com` (17 chars), made the prefix of `238` chars
+  (`255 - 17`) and added my mail subdomain to receive the confirmation link.
 
 ```http
 POST /register HTTP/2
@@ -48,8 +45,9 @@ username=test&email=<238x 'a'>%40dontwannacry.com.<subdomain>&password=test
 
 ## Prevention & VDP Notes
 
-- Never trust a `200`/`302` `POST` response alone: always diff the
-  **stored** value (`GET` profile/API) and test boundary lengths
-  (`> 100 / 255 / 320`) in Repeater.
-- **Fix:** reject over-length input instead of silently truncating
-  it, and authorize via server-side roles rather than email suffixes.
+- Don't stop at the `200`/`302` of the `POST`: always look at the **saved**
+  value (`GET` profile/API) and try length limits in Repeater (`> 100 / 255
+  / 320`).
+- **Fix:** reject input that is too long instead of cutting it, and give
+  permissions with roles on the server, never by looking at how the email
+  ends.

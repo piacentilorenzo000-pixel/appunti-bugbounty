@@ -18,18 +18,20 @@
 
 ## Sintesi
 
-La Live Chat serviva i file di trascrizione tramite URL statici
-incrementali (`/download-transcript/<id>.txt`) senza controlli di
-proprietà. Sostituendo `2.txt` con `1.txt` ho letto la password di
-`carlos` in chiaro e fatto login nel suo account.
+La Live Chat salvava le conversazioni in file numerati,
+`/download-transcript/<id>.txt`, che poteva scaricare chiunque. Ho cambiato
+`2.txt` in `1.txt`, dentro c'era la password di `carlos` in chiaro e sono
+entrato nel suo account.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** alla prima sessione di chat il pulsante *View
-  transcript* scaricava `2.txt`, suggerendo l'esistenza di `1.txt`
-  nella stessa directory pubblica.
-- **Setup:** richiesta inviata a Burp Repeater e sostituzione manuale
-  di `2.txt` con `1.txt` senza cambiare cookie o sessione.
+- **Osservazione:** È stato estremamente semplice individuare il vettore d'attacco: nonostante
+  fosse la prima volta che scrivevo in chat, il file di log scaricato
+  partiva già dal numero `2.txt`. Questo faceva intuire subito che esistesse
+  almeno un file precedente (`1.txt`) generato prima della mia sessione e
+  salvato nella stessa directory pubblica.
+- **Setup:** Ho inviato la richiesta a **Burp Repeater** e ho modificato manualmente il
+  percorso dell'URL sostituendo `2.txt` con `1.txt`.
 
 ~~~text
 # Baseline (*View transcript* nella prima chat)
@@ -40,20 +42,21 @@ Host: <lab-id>.web-security-academy.net
 GET /download-transcript/1.txt HTTP/2  -> 200 OK (password carlos)
 ~~~
 
-- **Nota:** il server serviva il file senza verificare né il cookie di
-  sessione né la titolarità della conversazione.
+- **Nota:** il server dava il file senza guardare il cookie di sessione né di chi
+  fosse la chat.
 
 ## Root Cause & Fix
 
-- **Causa:** esposizione di file sensibili tramite URL statici
-  sequenziali (`/download-transcript/<id>.txt`) privi di AuthZ.
-- **Fix:** verificare lato server il proprietario del transcript,
-  usare identificativi casuali ad alta entropia (es. UUIDv4) e non
-  salvare file sensibili in directory web statiche pubbliche.
+- **Causa:** file con dati privati a URL numerati in fila
+  (`/download-transcript/<id>.txt`), senza nessun controllo su chi li
+  chiede.
+- **Fix:** controllare lato server che il transcript sia di chi lo chiede, usare nomi
+  casuali (es. UUIDv4) e non tenere questi file in una cartella web
+  pubblica.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Export CSV, ricevute PDF, allegati ticket e log di chat support nei
-> SaaS B2B spesso finiscono dietro path sequenziali o bucket statici:
-> provare sempre `id - 1` o l'export di un secondo account di prova.
+> Export CSV, ricevute PDF, allegati dei ticket e log delle chat spesso
+> funzionano allo stesso modo. Provo `id - 1`, oppure scarico con un account
+> di prova il file dell'altro.

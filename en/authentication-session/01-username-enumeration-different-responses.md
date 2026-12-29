@@ -18,17 +18,15 @@
 
 ## Summary
 
-On `POST /login`, the app returned distinct errors for nonexistent
-users (`Invalid username`) vs valid users with a wrong password
-(`Incorrect password`). After isolating the username, I brute-forced
-the password list with **Sniper**.
+On `POST /login` the message changed: `Invalid username` if the user didn't
+exist, `Incorrect password` if it did. Once I had the username, I tried the
+password list with **Sniper**.
 
 ## Mechanism & Attack
 
-- **Observation:** error wording clearly revealed whether the submitted
-  username existed in the database.
-- **Setup:** Intruder `Sniper` attack first on `username`, then on
-  `password` with the confirmed username fixed.
+- **Observation:** you could tell from the error text whether the username existed or not.
+- **Setup:** `Sniper` in Intruder, first on `username` and then on `password` with the
+  user I had found.
 
 ~~~text
 POST /login
@@ -36,19 +34,19 @@ POST /login
 # Phase 2: username=<VALID_USER>&password=<FUZZ_LIST> (Sniper)
 ~~~
 
-- **Note:** sorting by `Length` or using `Grep - Match` on the error
-  string immediately highlights the outlier.
+- **Note:** if you sort by `Length` or use `Grep - Match` on the error message, the
+  different result stands out straight away.
 
 ## Root Cause & Fix
 
-- **Cause:** asymmetric authentication error messages leaking whether
-  an account exists.
-- **Fix:** return one generic error message for both cases, plus rate
-  limiting and progressive backoff.
+- **Cause:** the login answered differently depending on whether the username was
+  registered.
+- **Fix:** give the same message in both cases (e.g. invalid credentials) and limit
+  the attempts.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In multi-tenant login and password-reset flows, distinct error strings
-> let attackers confirm valid corporate emails before credential stuffing
-> or targeted phishing.
+> If login and reset give different errors, you can find out which company
+> emails really exist, and then use them for credential stuffing or
+> phishing.

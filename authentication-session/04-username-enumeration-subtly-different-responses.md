@@ -18,18 +18,19 @@
 
 ## Sintesi
 
-Su `POST /login` l'errore cambiava di un solo punto finale tra utente
-inesistente (`Invalid username or password.`) e valido (`Invalid
-username or password`). Rilevato il delta con `Grep - Extract/Match`
-o `Length`, ho chiuso il lab con uno **Sniper** sulla password.
+Su `POST /login` i due errori erano quasi uguali: `Invalid username or
+password.` se l'utente non esisteva, `Invalid username or password` senza
+punto se esisteva. La differenza si vede con `Grep - Extract/Match` o
+`Length`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** il flusso era impostato bene fin dall'inizio; solo
-  controllando i primi 5 step come indizio è emerso il punto finale
-  omesso nel filtro grep.
-- **Setup:** doppio attacco `Sniper` in Intruder: prima su `username`,
-  poi su `password` fissando l'utente individuato fino al `302 Found`.
+- **Osservazione:** Avevo già capito e impostato il flusso corretto fin da subito — mi
+  sembrava strano non vedere differenze. Controllando i primi 5 step come
+  indizio ho scoperto il classico errore di battitura nel grep (non avevo
+  messo il punto finale).
+- **Setup:** Appena l'ho notato, mi è bastato tirare uno `Sniper` sulla `password`
+  dello `username` trovato per chiudere il lab (`302 Found`).
 
 ~~~text
 POST /login
@@ -39,19 +40,18 @@ POST /login
 # Fase 2: username=<VALID_USER>&password=<FUZZ_LIST> -> 302 Found
 ~~~
 
-- **Nota:** in assenza di differenze evidenti, confrontare sempre la
-  colonna `Length` e l'esatta punteggiatura delle risposte raw.
+- **Nota:** se le risposte sembrano uguali, guardare la colonna `Length` e la
+  punteggiatura nella risposta raw.
 
 ## Root Cause & Fix
 
-- **Causa:** asimmetria di un singolo carattere nel messaggio di errore
-  che permette di distinguere se uno username esiste.
-- **Fix:** restituire un messaggio identico byte-per-byte in entrambi
-  i casi e abbinare rate limiting e backoff progressivo.
+- **Causa:** un solo carattere di differenza nel messaggio bastava per capire se uno
+  username esisteva.
+- **Fix:** usare lo stesso identico messaggio in tutti e due i casi e mettere un
+  limite ai tentativi.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei login e reset multi-tenant anche uno spazio, un punto o un tag HTML
-> diverso bastano a validare email aziendali reali prima di phishing o
-> credential stuffing.
+> Anche uno spazio, un punto o un tag HTML diverso basta per capire quali
+> email aziendali esistono. Da lì si passa a phishing o credential stuffing.

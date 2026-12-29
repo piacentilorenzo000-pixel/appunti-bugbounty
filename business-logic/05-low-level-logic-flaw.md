@@ -18,25 +18,22 @@
 
 ## Sintesi
 
-L'endpoint `POST /cart` limitava la quantità della singola richiesta
-(`quantity=99`; valori superiori restituivano `Quantity invalid`), ma
-non impediva l'accumulo seriale né proteggeva il totale in centesimi
-da **integer overflow a 32 bit con segno (`int32`)**. Ripetendo `POST
-/cart` con Turbo Intruder il totale ha superato $2^{31}-1$ centesimi,
-ripartendo in negativo fino a permettere di calibrare la somma a
-`$33.71` (sotto i `$100.00` di store credit).
+`POST /cart` accettava al massimo 99 pezzi per richiesta (`quantity=99`,
+oltre dava `Quantity invalid`), ma niente impediva di ripeterla. Il totale
+in centesimi era un **intero a 32 bit con segno (`int32`)**: ripetendo `POST
+/cart` con Turbo Intruder ha superato $2^{31}-1$ ed è ripartito dai
+negativi. Da lì l'ho portato a `$33.71`, sotto i `$100.00` di credito.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** alzando `quantity` nella singola richiesta è
-  comparso l'errore di validazione (`quantity invalid`), segnalando un
-  limite per-request (`99`) ma non sul totale complessivo del carrello.
-- **Setup:** inviata `POST /cart` con `productId=1&quantity=99&redir=CART`
-  a Turbo Intruder in modalità seriale (`concurrentConnections=1`,
-  `requestsPerConnection=100`, `engine=Engine.BURP2`) lanciata a blocchi
-  (es. `COUNT = 20`) fino a far sfondare il limite `int32` (`2.147.483.647`
-  centesimi), riportare il subtotale appena sotto lo zero e risalire con
-  prodotti di prezzo inferiore (`Cheshire Cat Grin`, `$96.59`).
+- **Osservazione:** alzando `quantity` è comparso l'errore (`quantity invalid`). Quindi c'era
+  un limite sulla singola richiesta (`99`), ma non sul totale del carrello.
+- **Setup:** ho mandato `POST /cart` con `productId=1&quantity=99&redir=CART` a Turbo
+  Intruder, una richiesta alla volta (`concurrentConnections=1`,
+  `requestsPerConnection=100`, `engine=Engine.BURP2`) e a blocchi (es.
+  `COUNT = 20`), fino a superare il limite `int32` (`2.147.483.647`
+  centesimi). Ho riportato il totale appena sotto lo zero e sono risalito
+  con un prodotto che costa meno (`Cheshire Cat Grin`, `$96.59`).
 
 ~~~text
 POST /cart HTTP/2
@@ -58,27 +55,22 @@ productId=1&quantity=99&redir=CART
 # Totale: $33.71 | Store credit: $100.00 (-> $66.29 dopo Place order)
 ~~~
 
-- **Nota:** **10 min** netti al primo Practitioner del modulo. Il
-  conteggio di `32123` giacche equivale a `324 × 99 + 47`; la somma
-  esatta con le `13` unità di *Cheshire Cat Grin* porta il totale
-  aritmetico a `4.294.970.667` centesimi (`4.294.970.667 - 2^32 = 3371`,
-  cioè `$33.71`).
+- **Nota:** **10 min** netti al primo Practitioner del modulo. `32123` giacche sono
+  `324 × 99 + 47`. Con le `13` *Cheshire Cat Grin* il totale vero è
+  `4.294.970.667` centesimi (`4.294.970.667 - 2^32 = 3371`, cioè `$33.71`).
 
 ## Root Cause & Fix
 
-- **Causa:** il totale monetario è accumulato come intero a 32 bit con
-  segno senza controlli di overflow aritmetico e senza un tetto massimo
-  di quantità/importo cumulato sul carrello.
-- **Fix:** usare tipi a precisione arbitraria/64 bit sicuri (`BigDecimal`
-  / `NUMERIC` per valute), verificare esplicitamente l'overflow su ogni
-  somma o moltiplicazione (`Math.addExact` / `multiplyExact`), imporre
-  un limite massimo aggregato di unità e rifiutare qualsiasi totale
-  negativo o inferiore al prezzo minimo atteso al checkout.
+- **Causa:** il totale era un intero a 32 bit con segno, senza controlli sull'overflow
+  e senza un tetto alla quantità di tutto il carrello.
+- **Fix:** usare un tipo adatto ai soldi (`BigDecimal` / `NUMERIC`), controllare
+  l'overflow su somme e moltiplicazioni (`Math.addExact` / `multiplyExact`),
+  mettere un tetto ai pezzi nel carrello e rifiutare al checkout i totali
+  negativi o troppo bassi.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Sui billing engine, contatori di quote API, acquisto seat o crediti
-> prepagati, testare sempre **accumulo ripetuto** anche quando la singola
-> richiesta ha un cap (`max=99`): un limite per-request non protegge da
-> overflow su totali, contatori `int32` o accumuli multi-riga.
+> Con fatturazione, quote API, posti o crediti prepagati provo sempre
+> l'**accumulo ripetuto**, anche se la singola richiesta ha un limite
+> (`max=99`): quel limite non protegge il totale o un contatore `int32`.

@@ -18,16 +18,17 @@
 
 ## Summary
 
-The account page selected the user via the `id` request parameter with
-no session-ownership check. Changing it from `wiener` to `carlos`
-exposed the victim's API key and solved the lab.
+The account page picked the user from the `id` parameter, without checking
+whose session it was. I changed `wiener` to `carlos`, read his API key and
+solved the lab.
 
 ## Mechanism & Attack
 
-- **Observation:** logged in as `wiener:peter`, the account request
-  passed the plaintext username inside the `id` parameter.
-- **Setup:** swapped `id=wiener` for `id=carlos` on the account
-  endpoint and extracted the returned API key.
+- **Observation:** I got it when I kept seeing that the name was enough in `id`: I tried
+  changing it to `carlos` and saw straight away that the backend answered
+  without blocking me.
+- **Setup:** logged in with `wiener:peter`, changed `id=wiener` to `id=carlos` in the
+  account request and took the API key from the response.
 
 ~~~text
 # Baseline authenticated as wiener:peter
@@ -36,19 +37,19 @@ id=wiener  -> wiener profile and API key
 id=carlos  -> carlos profile and API key exposed
 ~~~
 
-- **Note:** always verify whether the backend binds the requested
-  identifier to the identity stored in the active session.
+- **Note:** the server has to check that the logged-in user really has the right to
+  access the resource they ask for.
 
 ## Root Cause & Fix
 
-- **Cause:** direct object reference (`id`) served without validating
-  ownership against the authenticated session.
-- **Fix:** resolve the current user from server-side session state, or
-  enforce explicit ownership/authorization checks on every `id`.
+- **Cause:** the server used `id` to pick the account and didn't check it belonged to
+  the person who had logged in.
+- **Fix:** take the user from the session, or check permissions every time an `id`
+  comes in.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In multi-tenant SaaS apps, readable params like `user_id`, `email`, or
-> `accountId` on profile/billing endpoints should always be swapped
-> between two test accounts to catch BOLA/IDOR flaws.
+> When I see readable parameters like `user_id`, `email` or `accountId` on
+> profile or billing, I try them with two accounts of mine: if one sees the
+> other's data, it's BOLA/IDOR.

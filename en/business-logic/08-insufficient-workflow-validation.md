@@ -18,17 +18,18 @@
 
 ## Summary
 
-The checkout flow does not bind prior budget validation to the cart
-contents at order confirmation, allowing a swapped item to complete on
-the same session.
+The server didn't check the cart again when it confirmed the order. I bought
+an item I could afford, then put the `Lightweight "l33t" Leather Jacket` in
+the cart and sent the confirmation again: it went through.
 
 ## Mechanism & Attack
 
-- **Observation:** checkout and cart share session state without
-  re-enforcing store credit on the final transition.
-- **Setup:** complete an in-budget purchase, inspect the `POST
-  /cart/checkout` flow and send the `GET /cart/order-confirmation` that
-  follows to Repeater, replace the cart item with the jacket, and confirm.
+- **Observation:** checkout and cart used the same session, but the total wasn't compared
+  again with the credit left.
+- **Setup:** I bought an item within budget, looked at the `POST /cart/checkout` flow
+  and sent the `GET /cart/order-confirmation` that comes after it to
+  Repeater. Then I put the jacket in the cart and sent that confirmation
+  again.
 
 ```http
 GET /cart/order-confirmation HTTP/2
@@ -42,5 +43,5 @@ Host: <lab-id>.web-security-academy.net
 
 ## Prevention & VDP Notes
 
-- Atomically re-validate cart contents, pricing, and account balance
-  server-side right before committing the order.
+- Check credit, price and cart contents again on the server, at the same
+  moment the order is confirmed.

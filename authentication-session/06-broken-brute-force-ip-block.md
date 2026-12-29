@@ -18,18 +18,16 @@
 
 ## Sintesi
 
-Il blocco anti brute-force basato su IP si azzerava alternando login
-validi e tentativi errati. Individuata la logica (**2 min**), un
-**Pitchfork** in Intruder (**8 min** per i limiti di Community Edition)
-ha trovato la password di `carlos`.
+Il blocco per IP si azzerava ogni volta che facevo un login valido. Capito
+questo (**2 min**), ho usato **Pitchfork** in Intruder (**8 min**, la
+Community Edition è lenta) e ho trovato la password di `carlos`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** alternando credenziali valide (`wiener:peter`) ai
-  tentativi errati, il blocco non scattava perché il login riuscito
-  azzerava il contatore legato all'IP.
-- **Setup:** attacco `Pitchfork` sequenziale inviando `wiener:peter`
-  ogni due tentativi `carlos:<password>` della wordlist.
+- **Osservazione:** alternando il login giusto (`wiener:peter`) a quelli sbagliati il blocco
+  non scattava, perché il login valido azzera il contatore legato all'IP.
+- **Setup:** `Pitchfork` in sequenza, con `wiener:peter` ogni due tentativi
+  `carlos:<password>` presi dalla wordlist.
 
 ~~~text
 # Pattern sequenziale (Pitchfork: set 1 = username, set 2 = password)
@@ -41,19 +39,20 @@ ha trovato la password di `carlos`.
 6. carlos : <pwd_4>
 ~~~
 
-- **Nota:** 10 min netti di lab; durata complessiva della sessione
-  allungata dal setup parallelo dell'AI locale.
+- **Nota:** 10 minuti netti di lab (2 min di analisi + 8 min di attesa su Intruder).
+  Durata complessiva della sessione allungata dal setup parallelo dell'AI
+  locale.
 
 ## Root Cause & Fix
 
-- **Causa:** un login riuscito su un account arbitrario (`wiener`)
-  azzera un contatore condiviso anche per tentativi verso altri utenti.
-- **Fix:** tracciare i fallimenti per coppia `(account, IP)`, vietare
-  reset cross-account, applicare backoff indipendente e MFA.
+- **Causa:** entrare con il mio account (`wiener`) azzerava anche il conto dei
+  tentativi fatti su altri utenti.
+- **Fix:** contare gli errori per coppia `(account, IP)`, non azzerarli quando entra
+  un altro account, e aggiungere la MFA.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Su target reali cercare protezioni anti-abuse condivise per IP o tenant
-> in cui una richiesta valida del proprio account azzera o allenta i
-> limiti sulle azioni rivolte ad altri utenti o risorse.
+> Su target reali cerco limiti condivisi per IP o tenant: se una richiesta
+> valida del mio account li azzera, posso continuare a provare su un altro
+> utente.

@@ -15,7 +15,7 @@ _Conceived, written and prompted by me. Mapped with Claude Code._
 
 ![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: Web & API](assets/badges/Focus-Web_API.svg)
 
-> Personal collection of testing methodologies, technical notes, and structured write-ups for **PortSwigger Web Security Academy** labs.
+> My notes, the methods I use when testing and the write-ups for the **PortSwigger Web Security Academy** labs.
 
 ## If you have 2 minutes
 
@@ -64,10 +64,10 @@ Which labs each technique comes from, and which cheatsheet covers it. Next to ea
 
 | Sheet | What's inside |
 | :--- | :--- |
-| [HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md) | Complete breakdown of properties (*Safe*, *Idempotency*), Burp Repeater tips, and override headers. |
+| [HTTP Methods (Verbs) & Functions](en/cheatsheets/http-methods.md) | What each method does (*Safe*, *Idempotency*), Burp Repeater tips and override headers. |
 | [Technical Glossary: Web Security & HTTP Protocol](en/cheatsheets/technical-glossary.md) | Practical definitions of *Endpoint*, *Framework*, *Stateless*, *Parameter-agnostic*, AuthN/AuthZ, and fragile access controls. |
-| [Server-Side Parameter Pollution (SSPP) & API Mapping](en/cheatsheets/server-side-parameter-pollution.md) | URL-encoded syntax table (`%26`, `%23`), internal flow diagram, and verbose error playbook in Burp Repeater. |
-| [Authentication & Session: Enumeration, 2FA, Cookies & Reset](en/cheatsheets/authentication-session.md) | Burp Intruder modes (*Sniper*, *Pitchfork*, *Grep - Match*) and key vectors for login, sessions, and password reset. |
+| [Server-Side Parameter Pollution (SSPP) & API Mapping](en/cheatsheets/server-side-parameter-pollution.md) | URL-encoded syntax table (`%26`, `%23`), how the internal request travels and how to read the errors in Burp Repeater. |
+| [Authentication & Session: Enumeration, 2FA, Cookies & Reset](en/cheatsheets/authentication-session.md) | Burp Intruder modes (*Sniper*, *Pitchfork*, *Grep - Match*) and the techniques that work best on login, sessions and password reset. |
 
 ---
 

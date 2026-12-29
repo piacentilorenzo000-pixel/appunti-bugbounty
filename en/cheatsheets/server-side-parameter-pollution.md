@@ -2,18 +2,18 @@
 
 # Server-Side Parameter Pollution (SSPP) & API Mapping
 
-> **Goal:** manipulate internal HTTP requests built by the back-end using URL-encoded syntax and leverage verbose API error messages to uncover hidden parameters and fields.
+> **Goal:** change the back-end's internal HTTP requests by putting URL-encoded syntax in a field, and use the API's error messages to find hidden parameters and fields.
 
 ## How the Internal Request Flow Works
 
-In modern architectures, the public endpoint contacted by the browser often does not query the database directly, acting instead as a proxy toward a private microservice API:
+Often the public endpoint the browser calls doesn't talk to the database directly, but passes the request on to a private micro-API:
 
     [Client]     POST /forgot-password   -->   username = mario
                                                     |
                                                     v  (unfiltered concatenation)
     [Back-end]   GET /internal/user?name=mario&role=user   -->   [Internal Micro-API]
 
-If the front-end embeds user input into the internal query string without proper sanitization or encoding, URL syntax characters can alter the back-end call.
+If the front-end embeds user input into the internal query string without cleaning or encoding it, I can change the internal call.
 
 ## Key Query Syntax Characters (Always URL-Encoded)
 

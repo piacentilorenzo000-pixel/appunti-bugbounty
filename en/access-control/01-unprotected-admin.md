@@ -18,16 +18,14 @@
 
 ## Summary
 
-The admin panel was reachable with no authentication or role check:
-its path appeared in plaintext inside `/robots.txt`, allowing
-direct deletion of `carlos`.
+The admin panel was open to anyone, with no login and no role check. Its
+path was written in plain text inside `/robots.txt`.
 
 ## Mechanism & Attack
 
-- **Observation:** `/robots.txt` listed a `Disallow` rule pointing
-  to the admin panel URL.
-- **Setup:** browsed directly to the disclosed path and triggered
-  deletion of the target user.
+- **Observation:** `/robots.txt` had a `Disallow` line with the path of the admin panel.
+- **Setup:** checked `/robots.txt`, found `Disallow: /administrator-panel-...`, opened
+  the URL and deleted `carlos`.
 
 ~~~text
 GET /robots.txt               -> Disallow: /administrator-panel-...
@@ -35,19 +33,20 @@ GET /administrator-panel-...  -> 200 OK (admin panel exposed)
 # Final action: delete user carlos
 ~~~
 
-- **Note:** crawler directive files never protect endpoints; anyone
-  can fetch and read them.
+- **Note:** `/robots.txt` doesn't protect the endpoint; you need authorization checks
+  on the server.
 
 ## Root Cause & Fix
 
-- **Cause:** missing server-side authorization on admin routes,
-  relying only on hiding paths via `/robots.txt`.
-- **Fix:** enforce server-side authentication and admin role checks
-  on every privileged route; omit internal paths from `/robots.txt`.
+- **Cause:** the server didn't check who was opening the admin panel. The only
+  "defence" was that the path was just in `/robots.txt`, which anyone can
+  read.
+- **Fix:** check login and admin role on the server for every sensitive page, and
+  don't write private paths in `/robots.txt`.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In multi-tenant SaaS apps, internal or back-office paths listed in
-> `/robots.txt`, sitemaps, or public configs immediately turn into
-> forced-browsing findings when centralized AuthZ middleware is absent.
+> In SaaS apps too it's worth looking at `/robots.txt`, sitemaps and public
+> config first: if an internal page is in there and the server doesn't check
+> permissions, you just open it.

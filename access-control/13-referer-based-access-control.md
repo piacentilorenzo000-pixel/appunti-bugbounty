@@ -18,18 +18,19 @@
 
 ## Sintesi
 
-Il controllo d'accesso si affidava all'header HTTP `Referer` anziché
-verificare i permessi lato server. Intercettando il `downgrade` in
-`GET` dal flusso admin e sostituendo `downgrade` con `upgrade` in
-Repeater con la sessione di `wiener`, ho promosso l'account ad admin.
+Il server decideva se potevo cambiare ruolo guardando l'header `Referer`,
+non i miei permessi. Ho preso la richiesta di `downgrade`, ho scritto
+`upgrade` al suo posto e ho promosso `wiener`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** applicando la simmetria del Lab 12, il downgrade
-  eseguito dal flusso amministrativo passava da una chiamata `GET`.
-- **Setup:** catturata la richiesta `GET` di downgrade in Repeater e
-  cambiato il parametro da `downgrade` a `upgrade` usando la sessione
-  dell'utente standard `wiener`.
+- **Osservazione:** Ho adottato la stessa logica già vista nel Lab 12: mi sono promosso ad
+  amministratore passando dall'account admin, per poi eseguire il downgrade
+  dell'account `wiener` così da mappare la richiesta inversa. La chiamata
+  era una `GET`.
+- **Setup:** Modificando il parametro da `downgrade` a `upgrade` direttamente in
+  Repeater con la sessione dell'utente standard, sono riuscito a promuovere
+  `wiener` ad amministratore.
 
 ~~~text
 # 1. Mappata azione inversa (downgrade) dal flusso admin -> metodo GET
@@ -37,20 +38,20 @@ Repeater con la sessione di `wiener`, ho promosso l'account ad admin.
 downgrade  ->  upgrade  (account promosso ad administrator)
 ~~~
 
-- **Nota:** osservare le azioni inverse mette subito in luce metodi
-  insoliti (`GET`) e controlli basati solo sulla provenienza del flusso.
+- **Nota:** il laboratorio è stato estremamente semplice da chiudere in questo modo,
+  quindi sfrutterò il tempo extra guadagnato per approfondire meglio i
+  meccanismi sottostanti.
 
 ## Root Cause & Fix
 
-- **Causa:** autorizzazione legata all'header `Referer` o al percorso
-  di navigazione atteso, entrambi falsificabili lato client.
-- **Fix:** ignorare `Referer` per decisioni di sicurezza e verificare
-  sempre autenticazione e ruolo autorevole lato server sull'azione.
+- **Causa:** il permesso dipendeva dal `Referer`, cioè da un header che chi manda la
+  richiesta può scrivere come vuole.
+- **Fix:** non usare `Referer` per decidere i permessi e controllare login e ruolo
+  lato server su ogni azione.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei pannelli interni e negli endpoint amministrativi legacy, controlli
-> su `Referer` o sulla sola UI lasciano passare richieste dirette appena
-> si replica la chiamata inversa. Tempo bonus utile per approfondire i
-> meccanismi sottostanti.
+> Nei pannelli interni un po' vecchi può capitare che il controllo sia solo
+> sul `Referer` o sull'interfaccia. Prendo l'azione inversa, la rimando
+> cambiata e vedo se passa.

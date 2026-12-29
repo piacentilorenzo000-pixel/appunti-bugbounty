@@ -18,17 +18,16 @@
 
 ## Sintesi
 
-La richiesta JSON di aggiornamento profilo accettava un campo di ruolo
-(`roleid`) non filtrato lato server. Impostandolo a `roleid:2` in
-Burp Repeater ho scalato i privilegi, aperto `/admin` ed eliminato
-`carlos`.
+La richiesta JSON per aggiornare il profilo accettava anche il campo del
+ruolo, `roleid`. Con `roleid:2` sono diventato admin, ho aperto `/admin` ed
+eliminato `carlos`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** loggandomi con `wiener:peter`, la risposta JSON
-  del profilo mostrava il campo `roleid`.
-- **Setup:** richiesta di update inviata a Repeater, aggiunto/modificato
-  `roleid:2` nel body JSON, poi ricaricata la pagina e aperto `/admin`.
+- **Osservazione:** dopo il login con `wiener:peter`, nella risposta JSON del profilo si
+  vedeva anche `roleid`.
+- **Setup:** ho mandato la richiesta di aggiornamento in Repeater, ho aggiunto
+  `roleid:2` nel JSON, poi ho ricaricato la pagina e aperto `/admin`.
 
 ~~~text
 # Login wiener:peter -> update profilo in Burp Repeater
@@ -37,20 +36,25 @@ Burp Repeater ho scalato i privilegi, aperto `/admin` ed eliminato
 # Reload browser -> /admin accessibile -> delete carlos
 ~~~
 
-- **Nota:** togliere `js` dal filtro di HTTP history
-  (`js,gif,jpg,png,ico,css,woff,woff2,ttf,svg`) e controllare sempre la
-  sintassi JSON (una virgola mancante ha bloccato a lungo il test).
+- **Nota:** Avevo attivo il filtro `js,gif,jpg,png,ico,css,woff,woff2,ttf,svg` nella
+  HTTP history, che nascondeva i file JavaScript utili a capire meglio cosa
+  stava succedendo. Rimuovere `js` (lasciando pure le immagini e le altre
+  risorse statiche) mi ha permesso di vedere meglio il quadro. Ho perso un
+  sacco di tempo (dopo aver avuto l'idea giusta quasi subito) perché non
+  avevo messo la virgola tra le coppie chiave-valore nel JSON. Controllare
+  sempre la sintassi esatta del payload prima di pensare che l'idea sia
+  sbagliata.
 
 ## Root Cause & Fix
 
-- **Causa:** mass assignment / mancato filtraggio dei campi sensibili
-  nel payload di aggiornamento profilo.
-- **Fix:** allowlist esplicita lato server dei soli campi modificabili
-  dall'utente; escludere `roleid` e attributi di privilegio.
+- **Causa:** mass assignment: il server salvava tutti i campi del JSON senza togliere
+  quelli che l'utente non dovrebbe toccare.
+- **Fix:** tenere lato server una lista dei campi che l'utente può modificare e
+  lasciare fuori `roleid` e tutto quello che dà permessi.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei portali B2B gli endpoint `PATCH /profile` o `PUT /users/me` spesso
-> accettano oggetti JSON passati dritti all'ORM: testare campi visti in
-> risposta (`roleid`, `isAdmin`, `orgRole`) porta spesso a escalation.
+> Endpoint come `PATCH /profile` o `PUT /users/me` a volte salvano il JSON
+> così com'è. Se in una risposta vedo `roleid`, `isAdmin` o `orgRole`, provo
+> a rimandarli nella richiesta.

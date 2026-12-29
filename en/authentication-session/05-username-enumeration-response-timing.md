@@ -18,15 +18,15 @@
 
 ## Summary
 
-IP blocking read the first address from `X-Forwarded-For`. Rotating the
-last octet with **Pitchfork** isolated the valid username via a latency
-spike (`ms > baseline`), followed by a second **Pitchfork** pass over
-passwords until hitting a `302` / `Length` outlier.
+The IP block read the first address in `X-Forwarded-For`, so changing it on
+every attempt was enough. With **Pitchfork** I found the username from the
+slower response, then I ran **Pitchfork** again on the passwords until I got
+a `302` / different `Length`.
 
 ## Mechanism & Attack
 
-- **Observation:** spoofing `X-Forwarded-For` bypassed per-IP throttling;
-  valid users produced noticeably higher response times.
+- **Observation:** changing `X-Forwarded-For` reset the per-IP limit, and with existing users
+  the response was slower.
 - **Setup:** two `Pitchfork` runs:
   - Phase 1 (user enum): Set 1 = `Numbers` (1–N), Set 2 = user wordlist.
   - Phase 2 (pass brute): Set 1 = `Numbers` (1–N), Set 2 = pass wordlist.
@@ -40,20 +40,20 @@ Content-Type: application/x-www-form-urlencoded
 username=§user§&password=§pass§
 ~~~
 
-- **Note:** confirm spikes in Repeater (3 sends or long password) to
-  filter jitter. Past 254 tries rotate the 3rd octet or use Python.
+- **Note:** confirm the spike in Repeater (3 sends or a long password). Over 254
+  attempts, rotate the 3rd octet or use Python stdlib.
 
 ## Root Cause & Fix
 
-- **Cause:** password hashing ran only for existing accounts (timing
-  side-channel), while rate limiting trusted the client-supplied
-  `X-Forwarded-For` header.
-- **Fix:** use constant-time auth checks (dummy hash on unknown user)
-  and derive client IPs strictly from trusted reverse-proxy hops.
+- **Cause:** the password was only checked if the user existed, and you could see that
+  extra time. Also, the limit used `X-Forwarded-For`, which anyone can
+  write.
+- **Fix:** make the login take the same time even if the user doesn't exist (with a
+  fake hash) and only take the IP from trusted proxies.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> Behind load balancers or reverse proxies, backends reading the leftmost
-> `X-Forwarded-For` value (`split(',')[0]`) let attackers reset per-IP
-> limits and run timing-based account enumeration.
+> On real targets it works if the server reads the leftmost IP
+> (`split(',')[0]`) in `X-Forwarded-For`. In that case the IP block doesn't
+> do much.

@@ -18,24 +18,23 @@
 
 ## Summary
 
-`POST /cart` capped per-request quantity (`quantity=99`; larger values
-triggered `Quantity invalid`), yet allowed unlimited serial additions
-and stored the running total in cents as a **signed 32-bit integer
-(`int32`)**. Replaying `POST /cart` with Turbo Intruder wrapped the
-total past $2^{31}-1$ cents into negative territory, then cheaper items
-brought it back up to `$33.71` (under the `$100.00` store credit).
+`POST /cart` accepted at most 99 items per request (`quantity=99`, above
+that it said `Quantity invalid`), but nothing stopped you from repeating it.
+The total in cents was a **signed 32-bit integer (`int32`)**: by repeating
+`POST /cart` with Turbo Intruder it went over $2^{31}-1$ and started again
+from the negatives. From there I brought it to `$33.71`, under the `$100.00`
+of credit.
 
 ## Mechanism & Attack
 
-- **Observation:** raising `quantity` on a single request returned a
-  validation error (`quantity invalid`), pointing to a per-request cap
-  (`99`) rather than a cart-wide aggregate limit.
-- **Setup:** sent `POST /cart` (`productId=1&quantity=99&redir=CART`)
-  to Turbo Intruder serially (`concurrentConnections=1`,
-  `requestsPerConnection=100`, `engine=Engine.BURP2`) in batches
-  (e.g., `COUNT = 20`) until the `int32` counter (`2,147,483,647` cents)
-  overflowed, returned just below zero, and was calibrated back to
-  positive with *Cheshire Cat Grin* (`$96.59`).
+- **Observation:** when I raised `quantity` I got the error (`quantity invalid`). So there
+  was a limit on the single request (`99`), but not on the cart total.
+- **Setup:** I sent `POST /cart` with `productId=1&quantity=99&redir=CART` to Turbo
+  Intruder, one request at a time (`concurrentConnections=1`,
+  `requestsPerConnection=100`, `engine=Engine.BURP2`) and in blocks (e.g.
+  `COUNT = 20`), until it went over the `int32` limit (`2,147,483,647`
+  cents). I brought the total back to just under zero and went up again with
+  a cheaper product (`Cheshire Cat Grin`, `$96.59`).
 
 ~~~text
 POST /cart HTTP/2
@@ -57,25 +56,22 @@ productId=1&quantity=99&redir=CART
 # Total: $33.71 | Store credit: $100.00 (-> $66.29 after Place order)
 ~~~
 
-- **Note:** **10 min** on the first Practitioner lab of the module.
-  `32,123` jackets equal `324 × 99 + 47`; adding `13` *Cheshire Cat
-  Grin* units sums to `4,294,970,667` cents (`4,294,970,667 - 2^32 =
-  3,371`, i.e., `$33.71`).
+- **Note:** **10 min** for the first Practitioner of the module. `32,123` jackets are
+  `324 × 99 + 47`. With the `13` *Cheshire Cat Grin* the real total is
+  `4,294,970,667` cents (`4,294,970,667 - 2^32 = 3,371`, so `$33.71`).
 
 ## Root Cause & Fix
 
-- **Cause:** the monetary total is accumulated in a signed 32-bit
-  integer without arithmetic overflow checks or an aggregate cart cap
-  on total units/value.
-- **Fix:** use safe wide/exact numeric types (`BigDecimal` / `NUMERIC`
-  for money), check every multiplication and addition for overflow
-  (`addExact` / `multiplyExact`), enforce cart-wide quantity limits, and
-  reject negative or anomalous totals at checkout.
+- **Cause:** the total was a signed 32-bit integer, with no overflow checks and no cap
+  on the quantity in the whole cart.
+- **Fix:** use a type made for money (`BigDecimal` / `NUMERIC`), check for overflow
+  on sums and multiplications (`Math.addExact` / `multiplyExact`), cap the
+  items in the cart and reject totals that are negative or too low at
+  checkout.
 
 ## B2B SaaS Takeaway
 
 > [!IMPORTANT]
-> In SaaS billing engines, API usage counters, seat additions, or prepaid
-> credits, always test **repeated accumulation** even when single calls
-> enforce a cap (`max=99`): per-request limits do not stop `int32`
-> wrap-around across cumulative line totals.
+> With billing, API quotas, seats or prepaid credits I always try **repeated
+> accumulation**, even if the single request has a limit (`max=99`): that
+> limit doesn't protect the total or an `int32` counter.

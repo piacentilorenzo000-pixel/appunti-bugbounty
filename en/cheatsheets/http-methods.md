@@ -3,7 +3,7 @@
 # Cheatsheet: HTTP Methods (Verbs) & Functions
 
 > [!NOTE]
-> **Operational reference:** quick lookup covering behavior, properties, and attack vectors of standard HTTP verbs when testing web applications and REST APIs in Burp Suite.
+> **Reminder:** what the main HTTP verbs do, their properties and how to try them in Burp Suite on web apps and REST APIs.
 
 ## Quick Reference Matrix
 

@@ -18,20 +18,25 @@
 
 ## Sintesi
 
-L'assegnazione ruoli su `POST /admin-roles` attraversava più step con
-conferma finale (`confirmed=true`). Con `wiener` lo step diretto dava
-`401`, ma sfruttando il passaggio privo di controlli osservato nel
-flusso di downgrade ho promosso `wiener` ad `administrator`.
+Per cambiare ruolo c'erano più passaggi, con una conferma finale
+(`confirmed=true`). La conferma diretta con `wiener` dava `401`, ma uno dei
+passaggi non controllava i permessi: l'ho trovato facendo il downgrade e ho
+promosso `wiener` ad `administrator`.
 
 ## Meccanismo e Attacco
 
-- **Osservazione:** come `administrator:admin`, il cambio ruolo
-  passava da una conferma finale `POST /admin-roles` (`action`,
-  `confirmed=true`, `username`). Replicandola con `wiener` il server
-  rispondeva `401 Unauthorized`.
-- **Setup:** eseguito il **downgrade** del proprio account per mappare
-  le richieste del flusso, poi rigiocata in Repeater la chiamata di
-  cambio ruolo con la sessione di `wiener` per l'upgrade.
+- **Osservazione:** Ho effettuato l'accesso con l'account amministratore di test
+  (`administrator:admin`) e ho osservato come funziona l'assegnazione dei
+  ruoli nel pannello admin. Inizialmente ho provato a inviare direttamente
+  la richiesta finale di conferma (`POST /admin-roles` con `action`,
+  `confirmed=true` e `username`) usando la sessione di `wiener`, ma il
+  server ha risposto `401 Unauthorized` perché lo step era protetto dai
+  controlli di autorizzazione.
+- **Setup:** Osservando meglio le opzioni disponibili dopo aver modificato i privilegi,
+  ho notato la possibilità di effettuare il **downgrade** del mio stesso
+  account: ho quindi eseguito l'operazione intercettandola e inviando la
+  relativa richiesta a **Burp Repeater**. Da lì ho cambiato i parametri con
+  la sessione di `wiener` e ho fatto l'upgrade.
 
 ~~~text
 # Endpoint multi-step osservato come admin
@@ -41,20 +46,22 @@ POST /admin-roles  (action, confirmed=true, username)
 # Test via step non protetto (da flusso downgrade) -> upgrade riuscito
 ~~~
 
-- **Nota:** quando un flusso è bloccato, mappare sempre anche le azioni
-  inverse o secondarie (es. downgrade) per isolare gli step scoperti.
+- **Nota:** Anche se ho individuato la falla e capito come sfruttarla sul campo,
+  voglio rivedere più nel dettaglio la logica esatta con cui il back-end
+  gestiva gli stati intermedi della sessione tra i vari step.
 
 ## Root Cause & Fix
 
-- **Causa:** controllo di autorizzazione applicato allo step iniziale o
-  di conferma ma assente su uno degli step intermedi del cambio ruolo.
-- **Fix:** verificare privilegi e coerenza dello stato di sessione su
-  ogni singolo step del processo, non solo sul primo o sull'ultimo.
+- **Causa:** i permessi erano controllati su alcuni passaggi, ma uno del cambio ruolo
+  era rimasto scoperto.
+- **Fix:** controllare permessi e stato della sessione a ogni passaggio, non solo al
+  primo o all'ultimo.
 
 ## Riflesso su SaaS B2B
 
 > [!IMPORTANT]
-> Nei workflow multi-step B2B (approvazioni, inviti, billing, cambi di
-> ruolo), gli step finali `confirm=true` sono quasi sempre i più esposti
-> a bypass se il backend presume il passaggio obbligatorio dai precedenti.
-> Promemoria: rivedere la gestione lato server degli stati intermedi.
+> Nei flussi a più passaggi (approvazioni, inviti, fatturazione, cambi di
+> ruolo) provo ogni richiesta da sola, anche quella finale con
+> `confirm=true`. A volte il server dà per scontato che i passaggi prima
+> siano già stati fatti. Se una strada è bloccata guardo l'azione inversa,
+> come il downgrade.
