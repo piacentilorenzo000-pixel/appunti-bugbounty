@@ -10,6 +10,8 @@
 > Index of the 6 **Race Conditions** labs (1 Apprentice · 4 Practitioner · 1 Expert).
 > I add the write-ups as I finish the labs.
 
+[Race Conditions: l'avevo scritta su foglio prima](../../race-conditions/appunti-prima-dei-lab.md) (IT)
+
 ## Lab Order (PortSwigger)
 
 | # | Lab · Level · Status |

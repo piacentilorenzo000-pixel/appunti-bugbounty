@@ -10,6 +10,8 @@
 > Indice dei 6 laboratori **Race Conditions** (1 Apprentice · 4 Practitioner · 1 Expert).
 > I write-up li aggiungo man mano che chiudo i lab.
 
+[Race Conditions: l'avevo scritta su foglio prima](appunti-prima-dei-lab.md)
+
 ## Ordine Lab (PortSwigger)
 
 | # | Lab · Livello · Stato |
