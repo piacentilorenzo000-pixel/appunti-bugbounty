@@ -13,7 +13,7 @@ I study web security and practise on the PortSwigger labs. For every lab I finis
 
 _Solved labs and notes are mine. Claude Code helped me with structure, graphics, text review and some corrections._
 
-![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 37](assets/badges/Labs_Completed-37.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: Web & API](assets/badges/Focus-Web_API.svg)
+![Platform: PortSwigger Academy](assets/badges/Platform-PortSwigger_Academy.svg) ![Labs completed: 38](assets/badges/Labs_Completed-38.svg) ![Docs: IT | EN](assets/badges/Docs-IT_EN.svg) ![License: MIT](assets/badges/License-MIT.svg) ![Focus: Web & API](assets/badges/Focus-Web_API.svg)
 
 > My notes, the methods I use when testing and the write-ups for the **PortSwigger Web Security Academy** labs.
 
@@ -44,7 +44,7 @@ And two results from my other repo, where I measure local and cloud AI models:
 
 ## Progress
 
-**37 labs** completed. Each square is a lab: light for Apprentice, solid for Practitioner, yellow for Expert, dashed for still to do. Click a module for its full index.
+**38 labs** completed. Each square is a lab: light for Apprentice, solid for Practitioner, yellow for Expert, dashed for still to do. Click a module for its full index.
 
 <a href="en/access-control/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/access-control-phone.en.svg"><img src="assets/progress/access-control.en.svg" width="100%" alt="Access Control: 13 of 13 labs, completed"></picture></a>
 
@@ -54,7 +54,7 @@ And two results from my other repo, where I measure local and cloud AI models:
 
 <a href="en/business-logic/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/business-logic-phone.en.svg"><img src="assets/progress/business-logic.en.svg" width="100%" alt="Business Logic: 11 of 12 labs, Expert to do"></picture></a>
 
-<a href="en/race-conditions/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/race-conditions-phone.en.svg"><img src="assets/progress/race-conditions.en.svg" width="100%" alt="Race Conditions: 0 of 6 labs, in progress"></picture></a>
+<a href="en/race-conditions/README.md"><picture><source media="(max-width: 640px)" srcset="assets/progress/race-conditions-phone.en.svg"><img src="assets/progress/race-conditions.en.svg" width="100%" alt="Race Conditions: 1 of 6 labs, in progress"></picture></a>
 
 ## Map
 

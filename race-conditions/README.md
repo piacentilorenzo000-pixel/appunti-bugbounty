@@ -3,7 +3,7 @@
 # Race Conditions
 
 ![Status: In corso](../assets/badges/Status-In_corso.svg)
-![Progress: 0 6](../assets/badges/Progress-0_6.svg)
+![Progress: 1 6](../assets/badges/Progress-1_6.svg)
 ![Platform: PortSwigger](../assets/badges/Platform-PortSwigger.svg)
 ![Docs: IT](../assets/badges/Docs-IT.svg)
 
@@ -16,7 +16,7 @@
 
 | # | Lab · Livello · Stato |
 | :-: | :--- |
-| 01 | Race condition che supera un limite<br><img src="../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> Da fare |
+| 01 | [Race condition che supera un limite](01-limit-overrun-race-conditions.md)<br><img src="../assets/badges/Apprentice.svg" alt="Apprentice" align="absmiddle"> Completato |
 | 02 | Bypass del rate limit tramite race condition<br><img src="../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> Da fare |
 | 03 | Race condition tra più endpoint<br><img src="../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> Da fare |
 | 04 | Race condition su un singolo endpoint<br><img src="../assets/badges/Practitioner.svg" alt="Practitioner" align="absmiddle"> Da fare |
